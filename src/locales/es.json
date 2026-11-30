@@ -93,8 +93,10 @@
     "edit": "Editar",
     "releaseEdit": "Soltar para Editar",
     "editing": "Editando...",
-    "a11yRemove": "Presiona Eliminar o Retroceso para quitar. ",
-    "a11yEdit": "Presiona Enter para editar. "
+    "a11yRemove": "Mantén presionado Suprimir o Retroceso para eliminar. ",
+    "a11yEdit": "Presiona Enter para editar. ",
+    "keepHolding": "Sigue presionando para eliminar esta tarea.",
+    "holdCancelled": "Eliminación cancelada."
   },
   "exhausted": {
     "title": "Has visto todas las tareas de este nivel.",
@@ -118,7 +120,9 @@
       "weeks": "Semanas",
       "months": "Meses",
       "years": "Años"
-    }
+    },
+    "intervalInvalid": "Ingresa un número entero entre 1 y {{max}}.",
+    "recurrenceInterval": "Intervalo de recurrencia"
   },
   "celebration": {
     "low": {
@@ -141,7 +145,12 @@
   "aria": {
     "noTasks": "{{label}}, no hay tareas disponibles",
     "tasksAvailable": "{{label}}, {{count}} tarea disponible",
-    "tasksAvailable_other": "{{label}}, {{count}} tareas disponibles"
+    "tasksAvailable_other": "{{label}}, {{count}} tareas disponibles",
+    "catalogViews": "Vistas del catálogo",
+    "backNavigation": "Navegación de regreso",
+    "catalogNavigation": "Navegación al catálogo",
+    "taskActions": "Acciones de la tarea",
+    "settings": "Configuración"
   },
   "encouragements": [
     "Respira profundo. Tú puedes con esto.",
@@ -211,5 +220,17 @@
     "csv": {
       "title": "CSV"
     }
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "subtitle": "La ruta que buscabas no existe o se ha movido. Respira hondo y regresa al inicio.",
+    "backHome": "Volver al inicio"
+  },
+  "error": {
+    "label": "Error",
+    "title": "Algo salió mal",
+    "subtitle": "Ocurrió un error momentáneo al cargar esta página. Puedes intentarlo de nuevo o regresar al inicio.",
+    "retry": "Intentar de nuevo",
+    "backHome": "Inicio"
   }
 }

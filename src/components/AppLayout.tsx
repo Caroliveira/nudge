@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Settings } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { APP_ROUTES } from '../constants';
 
 interface AppLayoutProps {
@@ -8,6 +9,7 @@ interface AppLayoutProps {
 }
 
 const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
+  const { t } = useTranslation();
   const location = useLocation();
   const isSettingsPage = location.pathname === APP_ROUTES.SETTINGS;
 
@@ -22,7 +24,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         <Link
           to={APP_ROUTES.SETTINGS}
           className="absolute top-6 right-6 p-2 text-soft hover:text-accent transition-colors z-50 rounded-full hover:bg-surface/50"
-          aria-label="Settings"
+          aria-label={t('aria.settings')}
         >
           <Settings className="w-6 h-6" />
         </Link>

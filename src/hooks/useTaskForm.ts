@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Task, EffortLevel, RecurrenceUnit } from '../types';
+import { getRecurrenceMaxInterval } from '../constants';
 
 interface UseTaskFormProps {
   onSubmit: (task: Omit<Task, 'id'>) => void;
@@ -47,7 +48,12 @@ export const useTaskForm = ({ onSubmit, initialValues }: UseTaskFormProps) => {
     }
 
     if (recurrenceUnit !== 'none') {
-      if (recurrenceInterval === '' || recurrenceInterval < 1) {
+      if (
+        recurrenceInterval === '' ||
+        !Number.isInteger(recurrenceInterval) ||
+        recurrenceInterval < 1 ||
+        recurrenceInterval > getRecurrenceMaxInterval(recurrenceUnit)
+      ) {
         newErrors.recurrenceInterval = true;
       }
     }

@@ -30,6 +30,18 @@ describe('csvUtils', () => {
       }
     ];
 
+    it('rejects intervals above the per-unit maximum', () => {
+      const data = [
+        { title: 'Days ok', effort: 'low', interval: '99', unit: 'days' },
+        { title: 'Days too many', effort: 'low', interval: '100', unit: 'days' },
+        { title: 'Years too many', effort: 'low', interval: '1000000000', unit: 'years' },
+      ];
+
+      const result = processImportedTasks(data, existingTasks);
+
+      expect(result.tasksToAdd.map((t) => t.title)).toEqual(['Days ok']);
+    });
+
     it('processes valid tasks correctly', () => {
       const data = [
         { title: 'New Task', effort: 'Low', interval: '1', unit: 'days' },

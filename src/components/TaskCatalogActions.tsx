@@ -62,7 +62,8 @@ export const SwipeAction: React.FC<SwipeActionProps> = ({
         }}
         className="text-white font-bold p-2"
         style={{ scale }}
-        aria-label={`${baseText} task`}
+        // Pointer-only: revealed by swiping. Keyboard users hold Delete/Backspace or press Enter.
+        tabIndex={-1}
       >
         {text}
       </motion.button>

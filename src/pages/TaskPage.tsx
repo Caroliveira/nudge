@@ -36,6 +36,8 @@ const TaskPage: React.FC = () => {
   }, [currentTask?.id, t]);
 
   const handleMarkDone = () => {
+    // Ignore repeat clicks while the completion feedback is showing (prevents duplicate saves).
+    if (isCompleting) return;
     const result = markTaskDone();
     setCompletionResult(result);
     setIsCompleting(true);
@@ -78,17 +80,19 @@ const TaskPage: React.FC = () => {
           </p>
         </header>
 
-        <nav aria-label="Task Actions" className="flex flex-col sm:flex-row items-center gap-4 w-full">
+        <nav aria-label={t('aria.taskActions')} className="flex flex-col sm:flex-row items-center gap-4 w-full">
           <button
             onClick={handleMarkDone}
-            className="w-full py-4 px-8 bg-success text-warm rounded-full text-lg font-medium hover:bg-success-dark transition-colors shadow-sm active:scale-95"
+            disabled={isCompleting}
+            className="w-full py-4 px-8 bg-success text-warm rounded-full text-lg font-medium hover:bg-success-dark transition-colors shadow-sm active:scale-95 disabled:opacity-60 disabled:pointer-events-none"
           >
             {t('task.markComplete')}
           </button>
           {hasAlternatives && (
             <button
               onClick={refreshTask}
-              className="w-full py-4 px-8 bg-transparent border-2 border-surface text-soft rounded-full text-lg font-medium hover:bg-surface hover:text-text transition-all active:scale-95"
+              disabled={isCompleting}
+              className="w-full py-4 px-8 bg-transparent border-2 border-surface text-soft rounded-full text-lg font-medium hover:bg-surface hover:text-text transition-all active:scale-95 disabled:opacity-60 disabled:pointer-events-none"
             >
               {t('task.somethingElse')}
             </button>

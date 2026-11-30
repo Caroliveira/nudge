@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import SwipeableItem from './SwipeableItem';
 import { motion, PanInfo, HTMLMotionProps, animate } from 'framer-motion';
@@ -126,19 +126,60 @@ describe('SwipeableItem', () => {
   });
 
   describe('Keyboard Interactions', () => {
-    it('triggers onSwipeLeft on Delete key', async () => {
-      const user = userEvent.setup();
+    const renderFocused = () => {
       render(
         <SwipeableItem {...defaultProps}>
           <div>Content</div>
         </SwipeableItem>
       );
-
       const element = screen.getByRole('listitem');
       element.focus();
-      await user.keyboard('{Delete}');
+      return element;
+    };
 
-      expect(mockOnSwipeLeft).toHaveBeenCalled();
+    it('does not delete on a quick Delete/Backspace tap', () => {
+      vi.useFakeTimers();
+      const element = renderFocused();
+
+      fireEvent.keyDown(element, { key: 'Backspace' });
+      act(() => vi.advanceTimersByTime(300));
+      fireEvent.keyUp(element, { key: 'Backspace' });
+      act(() => vi.advanceTimersByTime(SWIPE_CONFIG.HOLD_TO_DELETE_MS));
+
+      expect(mockOnSwipeLeft).not.toHaveBeenCalled();
+      expect(screen.getByText('Deletion cancelled.')).toBeInTheDocument();
+      vi.useRealTimers();
+    });
+
+    it('deletes after holding Delete for the full duration, with progress and announcement', () => {
+      vi.useFakeTimers();
+      const element = renderFocused();
+
+      fireEvent.keyDown(element, { key: 'Delete' });
+      expect(screen.getByTestId('hold-to-delete-progress')).toBeInTheDocument();
+      expect(screen.getByText('Keep holding to delete this task.')).toBeInTheDocument();
+
+      // Auto-repeat keydown events while holding must not restart the timer.
+      act(() => vi.advanceTimersByTime(SWIPE_CONFIG.HOLD_TO_DELETE_MS - 100));
+      fireEvent.keyDown(element, { key: 'Delete', repeat: true });
+      expect(mockOnSwipeLeft).not.toHaveBeenCalled();
+
+      act(() => vi.advanceTimersByTime(100));
+      expect(mockOnSwipeLeft).toHaveBeenCalledTimes(1);
+      expect(screen.queryByTestId('hold-to-delete-progress')).not.toBeInTheDocument();
+      vi.useRealTimers();
+    });
+
+    it('cancels the hold when focus leaves the item', () => {
+      vi.useFakeTimers();
+      const element = renderFocused();
+
+      fireEvent.keyDown(element, { key: 'Delete' });
+      fireEvent.blur(element);
+      act(() => vi.advanceTimersByTime(SWIPE_CONFIG.HOLD_TO_DELETE_MS));
+
+      expect(mockOnSwipeLeft).not.toHaveBeenCalled();
+      vi.useRealTimers();
     });
 
     it('triggers onSwipeRight on Enter key', async () => {

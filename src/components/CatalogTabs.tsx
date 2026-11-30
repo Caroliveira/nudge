@@ -12,7 +12,7 @@ const CatalogTabs: React.FC<CatalogTabsProps> = ({ view, onViewChange }) => {
   const { t } = useTranslation();
 
   return (
-    <nav className="bg-surface/30 p-1.5 rounded-2xl flex items-center mb-8 relative" role="tablist" aria-label="Catalog views">
+    <nav className="bg-surface/30 p-1.5 rounded-2xl flex items-center mb-8 relative" role="tablist" aria-label={t('aria.catalogViews')}>
       <button
         onClick={() => onViewChange('tasks')}
         role="tab"

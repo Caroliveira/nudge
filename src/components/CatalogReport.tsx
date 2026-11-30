@@ -14,7 +14,7 @@ const CatalogReport: React.FC = () => {
     return (
       <div className="text-center py-12 px-6 animate-fade-in bg-surface/10 rounded-3xl border border-surface/20 border-dashed">
         <p className="text-soft italic text-lg mb-2">{t('report.noData')}</p>
-        <p className="text-soft text-sm opacity-60">
+        <p className="text-soft text-sm">
           {t('report.addTasks')}
         </p>
       </div>

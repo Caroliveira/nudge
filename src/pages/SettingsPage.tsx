@@ -18,7 +18,7 @@ const SettingsPage: React.FC = () => {
     <section className="w-full max-w-2xl mx-auto p-6 fade-in flex flex-col h-[85dvh]">
       <header className="flex justify-between items-center mb-8">
         <h1 className="text-3xl serif text-text">{t('settings.title')}</h1>
-        <nav aria-label="Settings Back Navigation">
+        <nav aria-label={t('aria.backNavigation')}>
           <button
             onClick={() => navigate(-1)}
             className="text-soft hover:text-accent transition-colors flex items-center gap-2 group"
@@ -71,7 +71,7 @@ const SettingsPage: React.FC = () => {
                 >
                   <div className="font-bold">{lang.label}</div>
                   {i18n.resolvedLanguage === lang.code && (
-                    <div className="text-xs opacity-80 mt-1">{t('settings.language.current')}</div>
+                    <div className="text-xs mt-1">{t('settings.language.current')}</div>
                   )}
                 </button>
               ))}

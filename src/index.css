@@ -16,3 +16,13 @@
     @apply font-serif;
   }
 }
+
+/* Fills the bar shown while Delete/Backspace is held on a catalog item. */
+@keyframes hold-to-delete {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}

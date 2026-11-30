@@ -21,7 +21,7 @@ const TodaysActivity: React.FC<TodaysActivityProps> = ({ stats }) => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
         <div>
           <h3 className="text-sm uppercase tracking-widest text-soft font-bold">{t('report.activity')}</h3>
-          <p className="text-xs text-soft/60 mt-1">{t('report.activitySubtitle')}</p>
+          <p className="text-xs text-soft mt-1">{t('report.activitySubtitle')}</p>
         </div>
 
         {/* Accessible Toggle */}
@@ -74,7 +74,7 @@ const TodaysActivity: React.FC<TodaysActivityProps> = ({ stats }) => {
           className="text-center py-8 border-2 border-dashed border-surface/30 rounded-2xl"
         >
           <p className="text-soft italic">{t('report.noActivity')}</p>
-          <p className="text-xs text-soft/50 mt-1">{t('report.checkOff')}</p>
+          <p className="text-xs text-soft mt-1">{t('report.checkOff')}</p>
         </motion.div>
       ) : (
         <div className="w-full">

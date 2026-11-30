@@ -28,7 +28,7 @@ const CatalogPage: React.FC = () => {
     <section className="w-full max-w-2xl mx-auto p-6 fade-in flex flex-col h-[85dvh]">
       <header className="flex justify-between items-center mb-8">
         <h1 className="text-3xl serif text-text">{t('catalog.title')}</h1>
-        <nav aria-label="Catalog Back Navigation">
+        <nav aria-label={t('aria.backNavigation')}>
           <button
             type="button"
             onClick={backToSelection}

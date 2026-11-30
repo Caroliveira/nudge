@@ -60,7 +60,7 @@ const CatalogTasks: React.FC = () => {
           {t('catalog.addPersonalTask')}
         </button>
         {tasks.length === 0 && (
-          <p className="text-sm text-soft/80 text-center">
+          <p className="text-sm text-soft text-center">
             <Trans
               i18nKey="catalog.empty.quickImportCta"
               defaults="Or <settings>go to settings</settings> and import a CSV file to make your life easier."

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import TaskCatalogItem from './TaskCatalogItem';
 import { EffortLevel, Task } from '../types';
@@ -140,8 +140,8 @@ describe('TaskCatalogItem', () => {
     expect(mockOnEdit).toHaveBeenCalled();
   });
 
-  it('supports keyboard interaction (Delete)', async () => {
-    const user = userEvent.setup();
+  it('supports keyboard interaction (hold Delete)', () => {
+    vi.useFakeTimers();
     render(
       <TaskCatalogItem
         task={mockTask}
@@ -152,7 +152,9 @@ describe('TaskCatalogItem', () => {
 
     const item = screen.getByRole('listitem');
     item.focus();
-    await user.keyboard('{Delete}');
+    fireEvent.keyDown(item, { key: 'Delete' });
+    act(() => vi.advanceTimersByTime(SWIPE_CONFIG.HOLD_TO_DELETE_MS));
+    vi.useRealTimers();
 
     expect(mockOnDelete).toHaveBeenCalledWith('1');
   });

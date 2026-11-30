@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Task, EffortLevel, RecurrenceUnit } from '../types';
 import { useTaskForm } from '../hooks/useTaskForm';
+import { getRecurrenceMaxInterval } from '../constants';
 
 interface TaskFormProps {
   onSubmit: (task: Omit<Task, 'id'>) => void;
@@ -53,6 +54,8 @@ const TaskForm: React.FC<TaskFormProps> = ({ onSubmit, onCancel, initialValues }
   return (
     <form
       onSubmit={handleSubmit}
+      // Validation is done in useTaskForm so errors are shown translated, not as browser tooltips.
+      noValidate
       className="bg-surface p-6 rounded-2xl space-y-6 fade-in border border-soft/20 shadow-sm"
       aria-label={initialValues ? t('form.update') : t('catalog.addPersonalTask')}
     >
@@ -95,6 +98,7 @@ const TaskForm: React.FC<TaskFormProps> = ({ onSubmit, onCancel, initialValues }
                 id="task-recurrence-interval"
                 type="number"
                 min={1}
+                max={getRecurrenceMaxInterval(recurrenceUnit)}
                 animate={errors.recurrenceInterval ? shakeAnimation : {}}
                 className={`w-20 bg-warm border-none rounded-lg p-3 text-text focus:ring-2 outline-none ${errors.recurrenceInterval ? 'ring-2 ring-red-700' : 'focus:ring-accent'
                   }`}
@@ -110,8 +114,9 @@ const TaskForm: React.FC<TaskFormProps> = ({ onSubmit, onCancel, initialValues }
                     }
                   }
                 }}
-                aria-label="Recurrence interval"
+                aria-label={t('form.recurrenceInterval')}
                 aria-invalid={!!errors.recurrenceInterval}
+                aria-describedby={errors.recurrenceInterval ? 'task-recurrence-error' : undefined}
               />
             )}
             <select
@@ -127,6 +132,11 @@ const TaskForm: React.FC<TaskFormProps> = ({ onSubmit, onCancel, initialValues }
               <option value="years">{t('form.units.years')}</option>
             </select>
           </div>
+          {errors.recurrenceInterval && (
+            <p id="task-recurrence-error" role="alert" className="text-xs text-red-700 mt-1.5 pl-1">
+              {t('form.intervalInvalid', { max: getRecurrenceMaxInterval(recurrenceUnit) })}
+            </p>
+          )}
         </div>
       </div>
 

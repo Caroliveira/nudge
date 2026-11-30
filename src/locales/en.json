@@ -93,8 +93,10 @@
     "edit": "Edit",
     "releaseEdit": "Release to Edit",
     "editing": "Editing...",
-    "a11yRemove": "Press Delete or Backspace to remove. ",
-    "a11yEdit": "Press Enter to edit. "
+    "a11yRemove": "Hold Delete or Backspace to remove. ",
+    "a11yEdit": "Press Enter to edit. ",
+    "keepHolding": "Keep holding to delete this task.",
+    "holdCancelled": "Deletion cancelled."
   },
   "exhausted": {
     "title": "You've seen all tasks for this level.",
@@ -118,7 +120,9 @@
       "weeks": "Weeks",
       "months": "Months",
       "years": "Years"
-    }
+    },
+    "intervalInvalid": "Enter a whole number from 1 to {{max}}.",
+    "recurrenceInterval": "Recurrence interval"
   },
   "celebration": {
     "low": {
@@ -141,7 +145,12 @@
   "aria": {
     "noTasks": "{{label}}, no tasks available",
     "tasksAvailable": "{{label}}, {{count}} task available",
-    "tasksAvailable_other": "{{label}}, {{count}} tasks available"
+    "tasksAvailable_other": "{{label}}, {{count}} tasks available",
+    "catalogViews": "Catalog views",
+    "backNavigation": "Back navigation",
+    "catalogNavigation": "Catalog navigation",
+    "taskActions": "Task actions",
+    "settings": "Settings"
   },
   "encouragements": [
     "Take a deep breath. You've got this.",
@@ -211,5 +220,17 @@
       "title": "Appearance"
     },
     "comingSoon": "Coming soon..."
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "subtitle": "The path you were looking for doesn't exist or has moved. Take a gentle breath and return home.",
+    "backHome": "Back to Home"
+  },
+  "error": {
+    "label": "Error",
+    "title": "Something Went Wrong",
+    "subtitle": "A momentary error occurred while loading this page. You can try again or return home.",
+    "retry": "Try Again",
+    "backHome": "Home"
   }
 }

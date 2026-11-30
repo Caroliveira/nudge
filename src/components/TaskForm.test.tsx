@@ -16,6 +16,23 @@ describe('TaskForm', () => {
     vi.useRealTimers();
   });
 
+  it('caps the recurrence interval per unit and says what the maximum is', async () => {
+    const user = userEvent.setup();
+    render(<TaskForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />);
+
+    await user.type(screen.getByPlaceholderText('What needs doing?'), 'Too far');
+    await user.selectOptions(screen.getByLabelText('Recurrence'), 'months');
+
+    const intervalInput = screen.getByLabelText('Recurrence interval');
+    expect(intervalInput).toHaveAttribute('max', '20');
+    await user.clear(intervalInput);
+    await user.type(intervalInput, '21');
+    await user.click(screen.getByText('Save Task'));
+
+    expect(screen.getByText('Enter a whole number from 1 to 20.')).toBeInTheDocument();
+    expect(mockOnSubmit).not.toHaveBeenCalled();
+  });
+
   it('renders correctly for new task', () => {
     render(<TaskForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />);
 

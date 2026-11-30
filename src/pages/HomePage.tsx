@@ -20,7 +20,7 @@ const HomePage: React.FC = () => {
   return (
     <section className="w-full flex flex-col items-center">
       <EffortSelector />
-      <nav aria-label="Catalog Navigation">
+      <nav aria-label={t('aria.catalogNavigation')}>
         <Link
           to={APP_ROUTES.CATALOG}
           className="mt-12 text-soft hover:text-accent transition-colors flex items-center gap-2 group"
@@ -32,7 +32,7 @@ const HomePage: React.FC = () => {
       </nav>
 
       <footer className="fixed bottom-8 text-center w-full z-10">
-        <p className="text-xs text-soft opacity-50 uppercase tracking-widest font-medium">
+        <p className="text-xs text-soft uppercase tracking-widest font-medium">
           {t('footerQuote')}
         </p>
       </footer>

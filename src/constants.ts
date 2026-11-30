@@ -1,4 +1,4 @@
-import { EffortLevel, RecurrenceUnit } from './types';
+import { EffortLevel, RecurrenceUnit, RecurringUnit } from './types';
 
 export const APP_ROUTES = {
   HOME: '/',
@@ -18,6 +18,8 @@ export const SWIPE_CONFIG = {
   THRESHOLD_PX: 150,
   DRAG_CONSTRAINT_PX: 300,
   DRAG_END_TIMEOUT_MS: 50,
+  /** Delete/Backspace must be held this long to delete from the keyboard. */
+  HOLD_TO_DELETE_MS: 1500,
 } as const;
 
 export const EFFORT_LABELS: Record<EffortLevel, string> = {
@@ -72,3 +74,19 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'es', label: 'Español' },
   { code: 'pt', label: 'Português' },
 ] as const;
+
+/**
+ * Maximum recurrence interval per unit. Also keeps date math valid: huge intervals made
+ * date-fns return an Invalid Date, so completing the task silently failed.
+ */
+export const RECURRENCE_MAX_INTERVAL: Record<RecurringUnit, number> = {
+  days: 99,
+  weeks: 52,
+  months: 20,
+  years: 20,
+};
+
+export const RECURRENCE_MAX_ANY_UNIT = Math.max(...Object.values(RECURRENCE_MAX_INTERVAL));
+
+export const getRecurrenceMaxInterval = (unit?: RecurrenceUnit): number =>
+  unit && unit !== 'none' ? RECURRENCE_MAX_INTERVAL[unit] : RECURRENCE_MAX_ANY_UNIT;

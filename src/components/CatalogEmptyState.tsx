@@ -14,7 +14,7 @@ const CatalogEmptyState: React.FC<CatalogEmptyStateProps> = ({ view }) => {
       <div className="max-w-xl mx-auto rounded-2xl border border-surface bg-surface/30 p-6">
         <p className="text-soft italic text-lg mb-2">{t('catalog.empty.quiet')}</p>
         {view === 'tasks' && (
-          <p className="text-soft text-sm opacity-60">
+          <p className="text-soft text-sm">
             {t('catalog.empty.quietSubtitle')}
           </p>
         )}

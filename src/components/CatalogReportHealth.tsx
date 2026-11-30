@@ -23,7 +23,7 @@ const CatalogHealth: React.FC<CatalogHealthProps> = ({ stats }) => {
     <div className="bg-surface/20 p-6 rounded-3xl border border-surface">
       <div className="mb-6">
         <h3 className="text-sm uppercase tracking-widest text-soft font-bold">{t('report.health')}</h3>
-        <p className="text-xs text-soft/60 mt-1">{t('report.healthSubtitle')}</p>
+        <p className="text-xs text-soft mt-1">{t('report.healthSubtitle')}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4">
@@ -45,7 +45,7 @@ const CatalogHealth: React.FC<CatalogHealthProps> = ({ stats }) => {
               </div>
 
               <div className="space-y-2">
-                <div className="flex justify-between text-xs text-soft/80 font-medium">
+                <div className="flex justify-between text-xs text-soft font-medium">
                   <span>{t('report.done', { count: done })}</span>
                   <span>{t('report.left', { count: remaining })}</span>
                 </div>
@@ -71,7 +71,7 @@ const CatalogHealth: React.FC<CatalogHealthProps> = ({ stats }) => {
           </div>
 
           <div className="space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs text-soft/80 font-medium">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs text-soft font-medium">
               <span>{t('report.currentStreak')}: {t('report.streakCount', { count: stats.currentStreak })}</span>
               <span>{t('report.bestStreak')}: {t('report.streakCount', { count: stats.bestStreak })}</span>
             </div>

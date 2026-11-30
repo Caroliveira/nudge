@@ -53,3 +53,7 @@ coverage/
 
 # Cloudflare
 .wrangler
+
+# Local QA reviews and data backups
+review/
+backup/

@@ -219,7 +219,11 @@
     "appearance": {
       "title": "Appearance"
     },
-    "comingSoon": "Coming soon..."
+    "comingSoon": "Coming soon...",
+    "picks": {
+      "title": "Creator's picks",
+      "description": "Things I use and recommend."
+    }
   },
   "notFound": {
     "title": "Page Not Found",
@@ -232,5 +236,15 @@
     "subtitle": "A momentary error occurred while loading this page. You can try again or return home.",
     "retry": "Try Again",
     "backHome": "Home"
+  },
+  "picks": {
+    "title": "Creator's picks",
+    "back": "Back",
+    "subtitle": "Things I actually use every day that help me keep my habits.",
+    "open": "View on {{store}}",
+    "opensInNewTab": "(opens in a new tab)",
+    "empty": "No picks here yet. Check back soon!",
+    "exampleBadge": "Example",
+    "disclosure": "Some links are affiliate links: if you buy through them, I earn a small commission at no extra cost to you. This helps keep Nudge free. Nudge does not track these clicks."
   }
 }

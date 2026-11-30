@@ -219,6 +219,10 @@
     "comingSoon": "Próximamente...",
     "csv": {
       "title": "CSV"
+    },
+    "picks": {
+      "title": "Hallazgos del creador",
+      "description": "Cosas que uso y recomiendo."
     }
   },
   "notFound": {
@@ -232,5 +236,15 @@
     "subtitle": "Ocurrió un error momentáneo al cargar esta página. Puedes intentarlo de nuevo o regresar al inicio.",
     "retry": "Intentar de nuevo",
     "backHome": "Inicio"
+  },
+  "picks": {
+    "title": "Hallazgos",
+    "back": "Volver",
+    "subtitle": "Cosas que realmente uso en mi día a día y que me ayudan a mantener mis hábitos.",
+    "open": "Ver en {{store}}",
+    "opensInNewTab": "(se abre en una nueva pestaña)",
+    "empty": "Aún no hay hallazgos aquí. ¡Vuelve pronto!",
+    "exampleBadge": "Ejemplo",
+    "disclosure": "Algunos enlaces son de afiliado: si compras a través de ellos, recibo una pequeña comisión sin costo extra para ti. Esto ayuda a mantener Nudge gratuito. Nudge no rastrea estos clics."
   }
 }

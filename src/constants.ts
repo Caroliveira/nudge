@@ -5,6 +5,7 @@ export const APP_ROUTES = {
   TASK: '/task',
   CATALOG: '/catalog',
   SETTINGS: '/settings',
+  PICKS: '/picks',
 } as const;
 
 export const STORAGE_KEY = 'nudge_tasks';

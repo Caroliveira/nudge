@@ -1,14 +1,16 @@
 import React from 'react';
-import { ArrowLeft, FileSpreadsheet, Languages } from 'lucide-react';
+import { ArrowLeft, ChevronRight, FileSpreadsheet, Gift, Languages } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import { SUPPORTED_LANGUAGES } from '../constants';
+import { Link, useNavigate } from 'react-router-dom';
+import { APP_ROUTES, SUPPORTED_LANGUAGES } from '../constants';
+import { getVisiblePicks } from '../data/picks';
 import CsvExport from '@/components/CsvExport';
 import CsvImport from '@/components/CsvImport';
 
 const SettingsPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const hasPicks = getVisiblePicks({ language: i18n.resolvedLanguage ?? i18n.language }).length > 0;
 
   const handleLanguageChange = (langCode: string) => {
     i18n.changeLanguage(langCode);
@@ -59,25 +61,41 @@ const SettingsPage: React.FC = () => {
                 {t('settings.language.title')}
               </h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {SUPPORTED_LANGUAGES.map((lang) => (
                 <button
                   key={lang.code}
                   onClick={() => handleLanguageChange(lang.code)}
-                  className={`p-4 rounded-xl border transition-all text-left ${i18n.resolvedLanguage === lang.code
+                  aria-pressed={i18n.resolvedLanguage === lang.code}
+                  className={`px-1 py-3 sm:p-4 rounded-xl border transition-all text-center sm:text-left ${i18n.resolvedLanguage === lang.code
                     ? 'bg-accent text-warm border-accent shadow-md'
                     : 'bg-surface hover:bg-surface/80 border-transparent text-text hover:shadow-sm'
                     }`}
                 >
-                  <div className="font-bold">{lang.label}</div>
+                  <div className="font-bold text-sm sm:text-base">{lang.label}</div>
                   {i18n.resolvedLanguage === lang.code && (
-                    <div className="text-xs mt-1">{t('settings.language.current')}</div>
+                    <div className="hidden sm:block text-xs mt-1">{t('settings.language.current')}</div>
                   )}
                 </button>
               ))}
             </div>
           </section>
         </div>
+        {hasPicks && (
+          <Link
+            to={APP_ROUTES.PICKS}
+            className="bg-surface/30 p-6 rounded-3xl border border-surface flex items-center gap-3 hover:bg-surface/50 transition-colors group"
+          >
+            <div className="w-9 h-9 rounded-xl bg-accent/15 text-accent flex items-center justify-center border border-accent/30">
+              <Gift className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="text-lg sm:text-xl font-semibold tracking-tight text-text">{t('settings.picks.title')}</div>
+              <div className="text-sm text-soft">{t('settings.picks.description')}</div>
+            </div>
+            <ChevronRight className="w-5 h-5 text-soft group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   );

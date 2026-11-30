@@ -219,6 +219,10 @@
     "comingSoon": "Em breve...",
     "csv": {
       "title": "CSV"
+    },
+    "picks": {
+      "title": "Achadinhos do criador",
+      "description": "Coisas que eu uso e recomendo."
     }
   },
   "notFound": {
@@ -232,5 +236,15 @@
     "subtitle": "Um erro momentâneo ocorreu ao carregar a página. Você pode tentar novamente ou retornar ao início.",
     "retry": "Tentar novamente",
     "backHome": "Início"
+  },
+  "picks": {
+    "title": "Achadinhos",
+    "back": "Voltar",
+    "subtitle": "Coisas que eu realmente uso no dia a dia e que me ajudam a manter meus hábitos.",
+    "open": "Ver oferta · {{store}}",
+    "opensInNewTab": "(abre em uma nova aba)",
+    "empty": "Nenhum achadinho por aqui ainda. Volte em breve!",
+    "exampleBadge": "Exemplo",
+    "disclosure": "Alguns links são de associado: se você comprar por eles, eu recebo uma pequena comissão, sem nenhum custo extra para você. Isso ajuda a manter o Nudge gratuito. O Nudge não rastreia esses cliques."
   }
 }

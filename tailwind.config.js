@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
   theme: {
     extend: {
       colors: {
@@ -19,33 +22,35 @@ export default {
         blue: '#268bd2',
         cyan: '#2aa198',
         green: '#859900',
-
-        // Semantic aliases
+        
+        // Semantic aliases. Text colours are darkened from the raw Solarized values (same hue)
+        // so they meet WCAG AA 4.5:1 on both `warm` and `surface`, and `warm` text on
+        // `accent`/`success` buttons does too. Keep it that way when tweaking.
         warm: '#FDF6E3',
         surface: '#eee8d5',
-        soft: '#839496',
+        soft: '#5b6a6c',
         subtle: '#93a1a1',
-        muted: '#657b83',
-        text: '#586e75',
-        accent: '#b58900',
-        success: '#859900',
-        'success-dark': '#718a00',
+        muted: '#576970',
+        text: '#405459',
+        accent: '#8f6c00',
+        success: '#687800',
+        'success-dark': '#586b00',
         info: '#268bd2',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'sans-serif'],
-        serif: ['var(--font-lora)', 'serif'],
+        sans: ['Inter', 'sans-serif'],
+        serif: ['Lora', 'serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.8s ease-out forwards',
       },
       keyframes: {
         fadeIn: {
-          from: { opacity: '0', transform: 'translateY(10px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
+          'from': { opacity: '0', transform: 'translateY(10px)' },
+          'to': { opacity: '1', transform: 'translateY(0)' },
         },
       },
     },
   },
   plugins: [],
-};
+}

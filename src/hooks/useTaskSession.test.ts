@@ -15,42 +15,33 @@ describe('useTaskSession', () => {
     {
       id: '1',
       title: 'Task 1',
-      place: 'Geral',
       level: EffortLevel.LOW,
       isCompleted: false,
       recurrenceUnit: 'none',
-      createdAt: Date.now(),
     },
     {
       id: '2',
       title: 'Task 2',
-      place: 'Geral',
       level: EffortLevel.LOW,
       isCompleted: false,
       recurrenceUnit: 'none',
-      createdAt: Date.now(),
     },
     {
       id: '3',
       title: 'Task 3',
-      place: 'Geral',
       level: EffortLevel.LOW,
       isCompleted: false,
       recurrenceUnit: 'none',
-      createdAt: Date.now(),
     },
   ];
 
   beforeEach(() => {
     vi.clearAllMocks();
-    (useStore as any).mockImplementation((selector?: any) => {
-      const state = {
-        tasks: mockTasks,
-        selectedLevel: EffortLevel.LOW,
-        currentTask: null,
-        setCurrentTask: mockSetCurrentTask,
-      };
-      return selector ? selector(state) : state;
+    (useStore as any).mockReturnValue({
+      tasks: mockTasks,
+      selectedLevel: EffortLevel.LOW,
+      currentTask: null,
+      setCurrentTask: mockSetCurrentTask,
     });
     (getTasksForLevel as any).mockReturnValue(mockTasks);
     (pickRandomTask as any).mockImplementation((tasks: Task[]) => tasks[0] || null);
@@ -62,14 +53,11 @@ describe('useTaskSession', () => {
   });
 
   it('adds currentTask to seenTaskIds on mount if present', () => {
-    (useStore as any).mockImplementation((selector?: any) => {
-      const state = {
-        tasks: mockTasks,
-        selectedLevel: EffortLevel.LOW,
-        currentTask: mockTasks[0],
-        setCurrentTask: mockSetCurrentTask,
-      };
-      return selector ? selector(state) : state;
+    (useStore as any).mockReturnValue({
+      tasks: mockTasks,
+      selectedLevel: EffortLevel.LOW,
+      currentTask: mockTasks[0],
+      setCurrentTask: mockSetCurrentTask,
     });
   });
 

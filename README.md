@@ -11,135 +11,77 @@ simples, fluida e mobile-first.
 O projeto é construído como **Progressive Web App (PWA)** e pode ser
 distribuído como aplicativo Android via **Trusted Web Activity (TWA)**.
 
----
+------------------------------------------------------------------------
 
 ## ✨ Funcionalidades
 
-- Organização de micro-hábitos recorrentes
-- Sistema leve de acompanhamento diário
-- Experiência mobile-first
-- Instalação como aplicativo no Android
-- Suporte offline (PWA)
-- Internacionalização (i18n)
+-   Organização de micro-hábitos recorrentes
+-   Sistema leve de acompanhamento diário
+-   Experiência mobile-first
+-   Instalação como aplicativo no Android
+-   Suporte offline (PWA)
+-   Internacionalização (i18n)
 
----
+------------------------------------------------------------------------
 
 ## 🛠 Stack Técnica
 
-- **React 19 + Vite**
-- **TypeScript (strict mode)**
-- **Zustand** (state management)
-- **React Router v7**
-- **Tailwind CSS**
-- **Framer Motion**
-- **i18next** (internacionalização)
-- **Vitest + Testing Library**
-- **vite-plugin-pwa**
-- **Bubblewrap (TWA Android)**
+-   **React 19 + Vite**
+-   **TypeScript (strict mode)**
+-   **Zustand** (state management)
+-   **React Router v7**
+-   **Tailwind CSS**
+-   **Framer Motion**
+-   **i18next** (internacionalização)
+-   **Vitest + Testing Library**
+-   **vite-plugin-pwa**
+-   **Bubblewrap (TWA Android)**
 
----
+------------------------------------------------------------------------
 
 ## 🚀 Como Rodar Localmente
 
 ### Pré-requisitos
 
-- Node.js 18+
+-   Node.js 18+
 
 ### Instalar dependências
 
-```bash
+``` bash
 npm install
 ```
 
 ### Rodar em modo desenvolvimento
 
-```bash
+``` bash
 npm run dev
 ```
 
----
-
-## 🔐 Autenticação & E-mail (Magic Link)
-
-O Nudge utiliza autenticação passwordless via **Magic Link**.
-
-### Modo Desenvolvimento (Local)
-
-Se a variável `RESEND_API_KEY` não estiver configurada no `.env.local`, a aplicação entra automaticamente em modo de desenvolvimento local:
-
-- O link de autenticação e confirmação de cadastro é **impresso diretamente no seu terminal** onde o `npm run dev` está rodando:
-  ```text
-  =============================================================
-  [Nudge Dev Auth] Confirmação de Cadastro para: seu@email.com
-  URL: http://localhost:3000/auth/verify?token=...
-  =============================================================
-  ```
-- Basta clicar no link ou colá-lo no navegador para acessar ou ativar sua conta instantaneamente.
-
-### Envio Real de E-mail (Resend)
-
-Para enviar e-mails reais para a caixa de entrada:
-
-1. Obtenha uma chave gratuita em [resend.com](https://resend.com).
-2. Adicione ao arquivo `.env.local`:
-   ```env
-   RESEND_API_KEY=re_sua_chave_aqui
-   EMAIL_FROM=Nudge <onboarding@resend.dev>
-   ```
-
----
-
-## 🗄️ Banco de Dados (Amazon DynamoDB)
-
-- **Modo Local:** Sem credenciais da AWS, a aplicação opera com um **fallback em memória**, permitindo testar e desenvolver sem necessidade de banco de dados ativo.
-- **Configuração na AWS:** O Nudge utiliza _Single-Table Design_. O passo a passo completo para criar a tabela, ativar TTL e configurar chaves está documentado em:
-  👉 [Guia de Configuração do DynamoDB](docs/dynamodb-setup.md)
-
----
-
-## ⚙️ Variáveis de Ambiente
-
-Crie um arquivo `.env.local` na raiz com base no template `.env.example`:
-
-| Variável                | Descrição                                 | Padrão / Obrigatório                     |
-| :---------------------- | :---------------------------------------- | :--------------------------------------- |
-| `APP_URL`               | URL base da aplicação                     | `http://localhost:3000`                  |
-| `RESEND_API_KEY`        | Chave de API do Resend                    | Opcional em dev (imprime no terminal)    |
-| `EMAIL_FROM`            | Remetente dos e-mails                     | `Nudge <onboarding@resend.dev>`          |
-| `SESSION_SECRET`        | Chave para assinar cookies de sessão      | Opcional em dev (gerado automaticamente) |
-| `AWS_REGION`            | Região da AWS do DynamoDB                 | `us-east-1`                              |
-| `AWS_ACCESS_KEY_ID`     | Chave de acesso AWS                       | Opcional (ativa DynamoDB real)           |
-| `AWS_SECRET_ACCESS_KEY` | Chave secreta AWS                         | Opcional (ativa DynamoDB real)           |
-| `DYNAMODB_TABLE_NAME`   | Nome da tabela                            | `nudge_tasks`                            |
-| `DYNAMODB_ENDPOINT`     | Endpoint customizado (ex: DynamoDB Local) | Opcional (`http://localhost:8000`)       |
-
----
-
 ### Rodar testes
 
-```bash
+``` bash
 npm run test
 ```
 
 Para cobertura de testes:
 
-```bash
+``` bash
 npm run test:coverage
 ```
 
 ### Gerar build de produção
 
-```bash
+``` bash
 npm run build
 ```
 
 Visualizar build local:
 
-```bash
+``` bash
 npm run preview
 ```
 
----
+------------------------------------------------------------------------
 
 ## 📱 Distribuição Android (TWA)
 
@@ -163,25 +105,25 @@ partir do template com as credenciais apropriadas.
 
 Instale o CLI:
 
-```bash
+``` bash
 npm install -g @google/bubblewrap
 ```
 
 Depois, utilize o Bubblewrap para inicializar ou atualizar o projeto
 Android com base no `twa-manifest.json`.
 
----
+------------------------------------------------------------------------
 
 ## 🌐 PWA
 
 O Nudge é um Progressive Web App com:
 
-- Cache de assets
-- Atualização automática
-- Suporte offline
-- Instalação nativa em dispositivos compatíveis
+-   Cache de assets
+-   Atualização automática
+-   Suporte offline
+-   Instalação nativa em dispositivos compatíveis
 
----
+------------------------------------------------------------------------
 
 ## 📄 Licença
 

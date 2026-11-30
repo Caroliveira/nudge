@@ -3,19 +3,19 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import TotalVictory from './TotalVictory';
 import { useTaskAvailability } from '../hooks/useTaskAvailability';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 
 vi.mock('../hooks/useTaskAvailability');
-vi.mock('next/navigation', () => ({
-  useRouter: vi.fn(),
+vi.mock('react-router-dom', () => ({
+  useNavigate: vi.fn(),
 }));
 
 describe('TotalVictory', () => {
-  const mockPush = vi.fn();
+  const mockNavigate = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
-    (useRouter as any).mockReturnValue({ push: mockPush });
+    (useNavigate as any).mockReturnValue(mockNavigate);
   });
 
   it('renders victory message', () => {
@@ -24,7 +24,7 @@ describe('TotalVictory', () => {
     render(<TotalVictory />);
 
     expect(screen.getByText("You've completed your quest!")).toBeInTheDocument();
-    expect(screen.getByText('Enjoy your rest.')).toBeInTheDocument();
+    expect(screen.getByText("Enjoy your rest.")).toBeInTheDocument();
   });
 
   it('shows next refresh info when available', () => {
@@ -58,6 +58,6 @@ describe('TotalVictory', () => {
     render(<TotalVictory />);
 
     await user.click(screen.getByText('Add New Tasks'));
-    expect(mockPush).toHaveBeenCalledWith('/catalog');
+    expect(mockNavigate).toHaveBeenCalledWith('/catalog');
   });
 });

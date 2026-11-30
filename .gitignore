@@ -10,13 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-.next/
 *.local
-
-# Environment files
-.env
-.env.*
-!.env.example
 
 # Editor directories and files
 .vscode/*
@@ -34,9 +28,9 @@ dist-ssr
 *.jks
 
 # Android / Bubblewrap generated files
-/app/
-/android/
-/.gradle/
+.gradle/
+app/
+build/
 gradle/
 build.gradle
 gradle.properties
@@ -56,11 +50,6 @@ coverage/
 # Agent Config
 .agents/
 .agents
-*.tsbuildinfo
-AGENTS.md
 
-# Cloudflare / OpenNext
-.open-next
+# Cloudflare
 .wrangler
-.dev.vars
-*.cf-build-bak

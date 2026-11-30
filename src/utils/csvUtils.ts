@@ -1,4 +1,5 @@
 import { EffortLevel, RecurrenceUnit, CsvTaskRow, Task } from '../types';
+import { RECURRENCE_MAX_INTERVAL } from '../constants';
 
 export interface ProcessedImport {
   tasksToAdd: Task[];
@@ -56,19 +57,17 @@ export const processImportedTasks = (
       ? (unitRaw as RecurrenceUnit)
       : 'none';
 
-    if (unit !== 'none' && (isNaN(interval) || interval <= 0)) return;
+    if (unit !== 'none' && (isNaN(interval) || interval <= 0 || interval > RECURRENCE_MAX_INTERVAL[unit])) return;
 
     tasksToAdd.push({
       id: crypto.randomUUID(),
       title,
       level,
-      place: taskData.place?.trim() || 'Geral',
       isCompleted: parseBoolean(taskData.iscompleted),
       recurrenceInterval: unit !== 'none' ? interval : undefined,
       recurrenceUnit: unit,
       lastCompletedAt: parseOptionalTimestamp(taskData.lastcompletedat),
       nextAvailableAt: parseOptionalTimestamp(taskData.nextavailableat),
-      createdAt: Date.now(),
     });
   });
 

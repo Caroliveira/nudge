@@ -3,10 +3,7 @@ import { useStore } from '../store/useStore';
 import { getTasksForLevel, pickRandomTask } from '../utils/taskUtils';
 
 export function useTaskSession() {
-  const tasks = useStore((state) => state.tasks);
-  const selectedLevel = useStore((state) => state.selectedLevel);
-  const currentTask = useStore((state) => state.currentTask);
-  const setCurrentTask = useStore((state) => state.setCurrentTask);
+  const { tasks, selectedLevel, currentTask, setCurrentTask } = useStore();
   const [seenTaskIds, setSeenTaskIds] = useState<string[]>([]);
   const [isExhausted, setIsExhausted] = useState(false);
 
@@ -21,12 +18,12 @@ export function useTaskSession() {
     if (!selectedLevel) return;
 
     const allTasksForLevel = getTasksForLevel(tasks, selectedLevel);
-    const candidates = allTasksForLevel.filter((t) => !seenTaskIds.includes(t.id));
+    const candidates = allTasksForLevel.filter(t => !seenTaskIds.includes(t.id));
 
     const picked = pickRandomTask(candidates);
     if (picked) {
       setCurrentTask(picked);
-      setSeenTaskIds((prev) => [...prev, picked.id]);
+      setSeenTaskIds(prev => [...prev, picked.id]);
     } else setIsExhausted(true);
   }, [selectedLevel, tasks, seenTaskIds, setCurrentTask]);
 

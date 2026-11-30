@@ -1,5 +1,4 @@
 import '@testing-library/jest-dom';
-import React from 'react';
 import { vi } from 'vitest';
 import en from './locales/en.json';
 
@@ -13,19 +12,10 @@ if (!global.crypto) {
 
 window.HTMLElement.prototype.scrollIntoView = vi.fn();
 
-export const mockI18n = {
-  changeLanguage: vi.fn(() => Promise.resolve()),
-  language: 'en',
-};
-
 // Mock i18next
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, optionsOrDefault?: any, possibleOptions?: any) => {
-      const options =
-        typeof optionsOrDefault === 'object' && optionsOrDefault !== null
-          ? optionsOrDefault
-          : possibleOptions;
+    t: (key: string, options?: any) => {
       const keys = key.split('.');
       let value: any = en;
       for (const k of keys) {
@@ -56,35 +46,14 @@ vi.mock('react-i18next', () => ({
 
       return value || key;
     },
-    i18n: mockI18n,
+    i18n: {
+      changeLanguage: () => new Promise(() => {}),
+      language: 'en',
+    },
   }),
   initReactI18next: {
     type: '3rdParty',
     init: () => {},
   },
   Trans: ({ children }: { children: React.ReactNode }) => children,
-}));
-
-// Mock Next.js navigation
-vi.mock('next/navigation', () => ({
-  useRouter: () => ({
-    push: vi.fn(),
-    replace: vi.fn(),
-    back: vi.fn(),
-    prefetch: vi.fn(),
-  }),
-  usePathname: () => '/',
-  useSearchParams: () => new URLSearchParams(),
-}));
-
-vi.mock('next/link', () => ({
-  default: ({ children, href, ...props }: any) => {
-    return React.createElement('a', { href, ...props }, children);
-  },
-}));
-
-// Mock Next.js cache
-vi.mock('next/cache', () => ({
-  revalidatePath: vi.fn(),
-  revalidateTag: vi.fn(),
 }));

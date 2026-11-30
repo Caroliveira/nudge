@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import SwipeableItem from './SwipeableItem';
 import { motion, PanInfo, HTMLMotionProps, animate } from 'framer-motion';
@@ -7,39 +7,41 @@ import { SWIPE_CONFIG } from '../constants';
 
 vi.mock('framer-motion', () => ({
   motion: {
-    div: vi.fn(
-      ({
-        children,
-        onKeyDown,
-        drag: _drag,
-        dragConstraints: _dragConstraints,
-        dragElastic: _dragElastic,
-        dragSnapToOrigin: _dragSnapToOrigin,
-        onDragEnd: _onDragEnd,
-        onDrag: _onDrag,
-        onDragStart: _onDragStart,
-        onAnimationStart: _onAnimationStart,
-        style: _style,
-        ...props
-      }: HTMLMotionProps<'div'>) => (
-        <div data-testid="motion-div" onKeyDown={onKeyDown} {...props}>
-          {children as React.ReactNode}
-        </div>
-      ),
-    ),
+    div: vi.fn(({
+      children,
+      onKeyDown,
+      drag: _drag,
+      dragConstraints: _dragConstraints,
+      dragElastic: _dragElastic,
+      dragSnapToOrigin: _dragSnapToOrigin,
+      onDragEnd: _onDragEnd,
+      onDrag: _onDrag,
+      onDragStart: _onDragStart,
+      onAnimationStart: _onAnimationStart,
+      style: _style,
+      ...props
+    }: HTMLMotionProps<"div">) => (
+      <div
+        data-testid="motion-div"
+        onKeyDown={onKeyDown}
+        {...props}
+      >
+        {children as React.ReactNode}
+      </div>
+    ))
   },
   useMotionValue: vi.fn(() => ({
     get: () => 0,
     set: vi.fn(),
     on: vi.fn(),
     onChange: vi.fn(),
-    attach: vi.fn(),
+    attach: vi.fn()
   })),
   useTransform: vi.fn(() => ({
     get: () => 0,
     on: vi.fn(),
     onChange: vi.fn(),
-    attach: vi.fn(),
+    attach: vi.fn()
   })),
   useMotionValueEvent: vi.fn(),
   animate: vi.fn().mockResolvedValue(undefined),
@@ -62,7 +64,7 @@ describe('SwipeableItem', () => {
       render(
         <SwipeableItem {...defaultProps}>
           <div>Test Content</div>
-        </SwipeableItem>,
+        </SwipeableItem>
       );
       expect(screen.getByText('Test Content')).toBeInTheDocument();
     });
@@ -71,7 +73,7 @@ describe('SwipeableItem', () => {
   describe('Drag Interactions', () => {
     const simulateDragEnd = async (offsetX: number) => {
       const mockMotionDiv = vi.mocked(motion.div);
-      const props = mockMotionDiv.mock.lastCall?.[0] as HTMLMotionProps<'div'>;
+      const props = mockMotionDiv.mock.lastCall?.[0] as HTMLMotionProps<"div">;
       const onDragEnd = props.onDragEnd;
 
       if (!onDragEnd) throw new Error('onDragEnd not defined on motion.div');
@@ -85,25 +87,21 @@ describe('SwipeableItem', () => {
       render(
         <SwipeableItem {...defaultProps}>
           <div>Content</div>
-        </SwipeableItem>,
+        </SwipeableItem>
       );
 
       await simulateDragEnd(-(SWIPE_CONFIG.THRESHOLD_PX + 10));
 
       expect(mockOnSwipeLeft).toHaveBeenCalled();
       expect(mockOnSwipeRight).not.toHaveBeenCalled();
-      expect(animate).toHaveBeenCalledWith(
-        expect.anything(),
-        -window.innerWidth,
-        expect.anything(),
-      );
+      expect(animate).toHaveBeenCalledWith(expect.anything(), -window.innerWidth, expect.anything());
     });
 
     it('triggers onSwipeRight when dragged past positive threshold', async () => {
       render(
         <SwipeableItem {...defaultProps}>
           <div>Content</div>
-        </SwipeableItem>,
+        </SwipeableItem>
       );
 
       await simulateDragEnd(SWIPE_CONFIG.THRESHOLD_PX + 10);
@@ -117,7 +115,7 @@ describe('SwipeableItem', () => {
       render(
         <SwipeableItem {...defaultProps}>
           <div>Content</div>
-        </SwipeableItem>,
+        </SwipeableItem>
       );
 
       await simulateDragEnd(SWIPE_CONFIG.THRESHOLD_PX - 10);
@@ -128,19 +126,60 @@ describe('SwipeableItem', () => {
   });
 
   describe('Keyboard Interactions', () => {
-    it('triggers onSwipeLeft on Delete key', async () => {
-      const user = userEvent.setup();
+    const renderFocused = () => {
       render(
         <SwipeableItem {...defaultProps}>
           <div>Content</div>
-        </SwipeableItem>,
+        </SwipeableItem>
       );
-
       const element = screen.getByRole('listitem');
       element.focus();
-      await user.keyboard('{Delete}');
+      return element;
+    };
 
-      expect(mockOnSwipeLeft).toHaveBeenCalled();
+    it('does not delete on a quick Delete/Backspace tap', () => {
+      vi.useFakeTimers();
+      const element = renderFocused();
+
+      fireEvent.keyDown(element, { key: 'Backspace' });
+      act(() => vi.advanceTimersByTime(300));
+      fireEvent.keyUp(element, { key: 'Backspace' });
+      act(() => vi.advanceTimersByTime(SWIPE_CONFIG.HOLD_TO_DELETE_MS));
+
+      expect(mockOnSwipeLeft).not.toHaveBeenCalled();
+      expect(screen.getByText('Deletion cancelled.')).toBeInTheDocument();
+      vi.useRealTimers();
+    });
+
+    it('deletes after holding Delete for the full duration, with progress and announcement', () => {
+      vi.useFakeTimers();
+      const element = renderFocused();
+
+      fireEvent.keyDown(element, { key: 'Delete' });
+      expect(screen.getByTestId('hold-to-delete-progress')).toBeInTheDocument();
+      expect(screen.getByText('Keep holding to delete this task.')).toBeInTheDocument();
+
+      // Auto-repeat keydown events while holding must not restart the timer.
+      act(() => vi.advanceTimersByTime(SWIPE_CONFIG.HOLD_TO_DELETE_MS - 100));
+      fireEvent.keyDown(element, { key: 'Delete', repeat: true });
+      expect(mockOnSwipeLeft).not.toHaveBeenCalled();
+
+      act(() => vi.advanceTimersByTime(100));
+      expect(mockOnSwipeLeft).toHaveBeenCalledTimes(1);
+      expect(screen.queryByTestId('hold-to-delete-progress')).not.toBeInTheDocument();
+      vi.useRealTimers();
+    });
+
+    it('cancels the hold when focus leaves the item', () => {
+      vi.useFakeTimers();
+      const element = renderFocused();
+
+      fireEvent.keyDown(element, { key: 'Delete' });
+      fireEvent.blur(element);
+      act(() => vi.advanceTimersByTime(SWIPE_CONFIG.HOLD_TO_DELETE_MS));
+
+      expect(mockOnSwipeLeft).not.toHaveBeenCalled();
+      vi.useRealTimers();
     });
 
     it('triggers onSwipeRight on Enter key', async () => {
@@ -148,7 +187,7 @@ describe('SwipeableItem', () => {
       render(
         <SwipeableItem {...defaultProps}>
           <div>Content</div>
-        </SwipeableItem>,
+        </SwipeableItem>
       );
 
       const element = screen.getByRole('listitem');

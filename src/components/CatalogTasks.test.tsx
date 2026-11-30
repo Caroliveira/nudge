@@ -22,22 +22,18 @@ vi.mock('react-i18next', () => ({
   }),
   Trans: ({ components }: { components: Record<string, React.ReactElement> }) => (
     <>
-      Or {React.cloneElement(components.settings, {}, 'go to settings')} and import a CSV file to
-      make your life easier.
+      Or {React.cloneElement(components.settings, {}, 'go to settings')} and import a CSV file to make your life easier.
     </>
   ),
 }));
 
 vi.mock('../store/useStore', () => ({
-  useStore: (selector?: (state: any) => any) => {
-    const state = {
-      tasks: storeState.tasks,
-      addTask: mockAddTask,
-      updateTask: mockUpdateTask,
-      deleteTask: mockDeleteTask,
-    };
-    return selector ? selector(state) : state;
-  },
+  useStore: () => ({
+    tasks: storeState.tasks,
+    addTask: mockAddTask,
+    updateTask: mockUpdateTask,
+    deleteTask: mockDeleteTask,
+  }),
 }));
 
 vi.mock('../hooks/useTaskActions', () => ({
@@ -46,10 +42,8 @@ vi.mock('../hooks/useTaskActions', () => ({
   }),
 }));
 
-vi.mock('next/navigation', () => ({
-  useRouter: () => ({
-    push: mockNavigate,
-  }),
+vi.mock('react-router-dom', () => ({
+  useNavigate: () => mockNavigate,
 }));
 
 vi.mock('./TaskForm', () => ({
@@ -124,9 +118,7 @@ describe('CatalogTasks', () => {
   });
 
   it('hides quick-import link when tasks exist', () => {
-    storeState.tasks = [
-      { id: '1', title: 'Task 1', level: 'LOW', isCompleted: false, recurrenceUnit: 'none' },
-    ];
+    storeState.tasks = [{ id: '1', title: 'Task 1', level: 'LOW', isCompleted: false, recurrenceUnit: 'none' }];
     render(<CatalogTasks />);
 
     expect(screen.queryByRole('button', { name: /go to settings/i })).not.toBeInTheDocument();

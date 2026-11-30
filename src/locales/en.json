@@ -41,10 +41,7 @@
     "clearAllFilters": "Clear all filters",
     "search": "Search tasks...",
     "emptySearch": "No tasks found matching your filters.",
-    "addPersonalTask": "Add a personal task",
-    "allPlaces": "All",
-    "filterPlace": "Place",
-    "filterAllPlaces": "All places"
+    "addPersonalTask": "Add a personal task"
   },
   "task": {
     "markComplete": "Mark as complete",
@@ -96,8 +93,10 @@
     "edit": "Edit",
     "releaseEdit": "Release to Edit",
     "editing": "Editing...",
-    "a11yRemove": "Press Delete or Backspace to remove. ",
-    "a11yEdit": "Press Enter to edit. "
+    "a11yRemove": "Hold Delete or Backspace to remove. ",
+    "a11yEdit": "Press Enter to edit. ",
+    "keepHolding": "Keep holding to delete this task.",
+    "holdCancelled": "Deletion cancelled."
   },
   "exhausted": {
     "title": "You've seen all tasks for this level.",
@@ -108,12 +107,6 @@
   "form": {
     "title": "Title",
     "placeholder": "What needs doing?",
-    "place": "Place / Room",
-    "placePlaceholder": "Search or create place...",
-    "createPlace": "Create new place",
-    "noMatchingPlaces": "No other matching places found.",
-    "noPlacesYet": "No places saved yet. Type a name above!",
-    "placeRequired": "Task place is required.",
     "effort": "Effort Level",
     "recurrence": "Recurrence",
     "update": "Update Task",
@@ -127,7 +120,9 @@
       "weeks": "Weeks",
       "months": "Months",
       "years": "Years"
-    }
+    },
+    "intervalInvalid": "Enter a whole number from 1 to {{max}}.",
+    "recurrenceInterval": "Recurrence interval"
   },
   "celebration": {
     "low": {
@@ -150,7 +145,12 @@
   "aria": {
     "noTasks": "{{label}}, no tasks available",
     "tasksAvailable": "{{label}}, {{count}} task available",
-    "tasksAvailable_other": "{{label}}, {{count}} tasks available"
+    "tasksAvailable_other": "{{label}}, {{count}} tasks available",
+    "catalogViews": "Catalog views",
+    "backNavigation": "Back navigation",
+    "catalogNavigation": "Catalog navigation",
+    "taskActions": "Task actions",
+    "settings": "Settings"
   },
   "encouragements": [
     "Take a deep breath. You've got this.",
@@ -210,108 +210,16 @@
     "title": "Settings",
     "back": "Back",
     "csv": {
-      "title": "Backup & CSV",
-      "subtitle": "Import or export your tasks in CSV format",
-      "badge": "Import / Export"
+      "title": "CSV"
     },
     "language": {
       "title": "Language",
-      "subtitle": "Choose the display language for the application",
       "current": "Current"
-    },
-    "account": {
-      "title": "Account",
-      "subtitle": "Manage your profile details and preferences"
     },
     "appearance": {
       "title": "Appearance"
     },
-    "comingSoon": "Coming soon...",
-    "places": {
-      "title": "House Places",
-      "subtitle": "Manage rooms and categories for your tasks",
-      "newPlaceholder": "New place (e.g. Balcony, Garage...)",
-      "addButton": "Add",
-      "emptyError": "Please enter a place name.",
-      "duplicateError": "This place already exists.",
-      "rename": "Rename",
-      "delete": "Delete",
-      "singular": "place",
-      "plural": "places",
-      "taskCount": "{{count}} task",
-      "taskCount_other": "{{count}} tasks",
-      "deleteConfirmTitle": "Delete {{place}}?",
-      "deleteWarningTasks": "There are {{count}} tasks assigned to this place. Choose where to transfer them:",
-      "deleteConfirmMessage": "No tasks assigned. The place will be removed from your list.",
-      "confirmMoveAndDelete": "Transfer & Delete",
-      "confirmDelete": "Delete",
-      "deleteFailed": "Failed to delete place."
-    }
-  },
-  "auth": {
-    "title": "Nudge",
-    "tabLogin": "Sign In",
-    "tabRegister": "Create Account",
-    "subtitle": "Access your task space calmly and with intention.",
-    "registerSubtitle": "Create your gentle, intentional task space.",
-    "nameLabel": "Your name",
-    "namePlaceholder": "What should we call you?",
-    "emailLabel": "Your email",
-    "emailPlaceholder": "you@example.com",
-    "passwordLabel": "Your password",
-    "passwordPlaceholder": "Minimum 6 characters",
-    "confirmPasswordLabel": "Confirm password",
-    "confirmPasswordPlaceholder": "Repeat your password",
-    "loginButton": "Sign In",
-    "loggingIn": "Signing in...",
-    "registerButton": "Create my account",
-    "sendingRegister": "Creating your account...",
-    "forgotPassword": "Forgot password?",
-    "forgotPasswordTitle": "Reset password",
-    "forgotPasswordSubtitle": "Enter your email to receive a password reset link.",
-    "sendRecoveryLink": "Send reset link",
-    "sendingRecoveryLink": "Sending link...",
-    "recoveryLinkSentTitle": "Reset link sent!",
-    "recoveryLinkSentMessage": "We sent reset instructions to {{email}}. Check your inbox.",
-    "checkSpam": "Can't find it? Please check your spam or junk folder.",
-    "backToLogin": "Back to sign in",
-    "tryAnother": "Use another email",
-    "resetPasswordTitle": "Create new password",
-    "resetPasswordSubtitle": "Set a new password for your account.",
-    "newPasswordLabel": "New password",
-    "confirmNewPasswordLabel": "Confirm new password",
-    "resetPasswordButton": "Save new password",
-    "resettingPassword": "Saving password...",
-    "resetPasswordSuccessTitle": "Password updated successfully!",
-    "resetPasswordSuccessMessage": "Your password has been changed. You can now sign in.",
-    "goToLogin": "Go to sign in",
-    "invalidToken": "This reset link has expired or is invalid. Please request a new one.",
-    "invalidEmail": "Please enter a valid email address.",
-    "invalidName": "Please enter your name (at least 2 characters).",
-    "passwordTooShort": "Password must be at least 6 characters.",
-    "passwordsDoNotMatch": "Passwords do not match.",
-    "invalidCredentials": "Incorrect email or password.",
-    "accountNotFound": "No account found with this email. Create your account in the tab above!",
-    "accountAlreadyExists": "An account already exists for this email. Sign in using the tab above!",
-    "account": "Account",
-    "loggedInAs": "Signed in as",
-    "editName": "Edit name",
-    "saveName": "Save",
-    "saving": "Saving...",
-    "nameUpdated": "Name updated!",
-    "nameMinLength": "Name must have at least 2 characters.",
-    "logout": "Sign out",
-    "deleteAccount": "Delete account",
-    "deleteAccountConfirmTitle": "Delete account permanently?",
-    "deleteAccountConfirmMessage": "All your habits, tasks, and history will be permanently deleted. This action cannot be undone.",
-    "deleteAccountConfirmButton": "Yes, delete my account",
-    "deletingAccount": "Deleting...",
-    "cancel": "Cancel"
-  },
-  "common": {
-    "save": "Save",
-    "cancel": "Cancel",
-    "error": "An error occurred"
+    "comingSoon": "Coming soon..."
   },
   "notFound": {
     "title": "Page Not Found",
@@ -319,6 +227,7 @@
     "backHome": "Back to Home"
   },
   "error": {
+    "label": "Error",
     "title": "Something Went Wrong",
     "subtitle": "A momentary error occurred while loading this page. You can try again or return home.",
     "retry": "Try Again",

@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
 import Papa from 'papaparse';
@@ -9,7 +7,7 @@ import { IMPORT_CONFIG } from '../constants';
 
 const CsvExport: React.FC = () => {
   const { t } = useTranslation();
-  const tasks = useStore((state) => state.tasks);
+  const { tasks } = useStore();
   const [exportStatus, setExportStatus] = useState<string | null>(null);
 
   useEffect(() => {
@@ -31,13 +29,11 @@ const CsvExport: React.FC = () => {
         id: task.id,
         title: task.title,
         effort: task.level.toLowerCase(),
-        place: task.place || 'Geral',
         interval: task.recurrenceInterval || 1,
         unit: task.recurrenceUnit || 'none',
         isCompleted: task.isCompleted ?? false,
         lastCompletedAt: task.lastCompletedAt ?? '',
         nextAvailableAt: task.nextAvailableAt ?? '',
-        createdAt: task.createdAt,
       }));
 
       const csvContent = Papa.unparse(exportData);

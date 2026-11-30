@@ -16,6 +16,23 @@ describe('TaskForm', () => {
     vi.useRealTimers();
   });
 
+  it('caps the recurrence interval per unit and says what the maximum is', async () => {
+    const user = userEvent.setup();
+    render(<TaskForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />);
+
+    await user.type(screen.getByPlaceholderText('What needs doing?'), 'Too far');
+    await user.selectOptions(screen.getByLabelText('Recurrence'), 'months');
+
+    const intervalInput = screen.getByLabelText('Recurrence interval');
+    expect(intervalInput).toHaveAttribute('max', '20');
+    await user.clear(intervalInput);
+    await user.type(intervalInput, '21');
+    await user.click(screen.getByText('Save Task'));
+
+    expect(screen.getByText('Enter a whole number from 1 to 20.')).toBeInTheDocument();
+    expect(mockOnSubmit).not.toHaveBeenCalled();
+  });
+
   it('renders correctly for new task', () => {
     render(<TaskForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />);
 
@@ -29,11 +46,15 @@ describe('TaskForm', () => {
       title: 'Existing Task',
       level: EffortLevel.HIGH,
       recurrenceUnit: 'days' as const,
-      recurrenceInterval: 2,
+      recurrenceInterval: 2
     };
 
     render(
-      <TaskForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} initialValues={initialValues} />,
+      <TaskForm
+        onSubmit={mockOnSubmit}
+        onCancel={mockOnCancel}
+        initialValues={initialValues}
+      />
     );
 
     expect(screen.getByLabelText('Update Task')).toBeInTheDocument();
@@ -49,24 +70,18 @@ describe('TaskForm', () => {
     render(<TaskForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />);
 
     await user.type(screen.getByPlaceholderText('What needs doing?'), 'New Task');
-    await user.type(screen.getByPlaceholderText('Search or create place...'), 'Cozinha');
     await user.selectOptions(screen.getByLabelText('Effort Level'), EffortLevel.MEDIUM);
 
     await user.click(screen.getByText('Save Task'));
 
-    await waitFor(
-      () => {
-        expect(mockOnSubmit).toHaveBeenCalledWith({
-          title: 'New Task',
-          place: 'Cozinha',
-          level: EffortLevel.MEDIUM,
-          recurrenceUnit: 'none',
-          recurrenceInterval: undefined,
-          createdAt: expect.any(Number),
-        });
-      },
-      { timeout: 3000 },
-    );
+    await waitFor(() => {
+      expect(mockOnSubmit).toHaveBeenCalledWith({
+        title: 'New Task',
+        level: EffortLevel.MEDIUM,
+        recurrenceUnit: 'none',
+        recurrenceInterval: undefined
+      });
+    });
   });
 
   it('does not submit if title is empty and shows error state', async () => {
@@ -92,34 +107,11 @@ describe('TaskForm', () => {
     });
   });
 
-  it('does not submit if place is empty and shows error state', async () => {
-    const user = userEvent.setup();
-    render(<TaskForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />);
-
-    await user.type(screen.getByPlaceholderText('What needs doing?'), 'Valid Title');
-    const placeInput = screen.getByPlaceholderText('Search or create place...');
-    await user.click(screen.getByText('Save Task'));
-
-    expect(mockOnSubmit).not.toHaveBeenCalled();
-
-    await waitFor(() => {
-      expect(placeInput).toHaveAttribute('aria-invalid', 'true');
-      expect(placeInput).toHaveClass('ring-red-700');
-    });
-
-    await user.type(placeInput, 'Sala');
-    await waitFor(() => {
-      expect(placeInput).toHaveAttribute('aria-invalid', 'false');
-      expect(placeInput).not.toHaveClass('ring-red-700');
-    });
-  });
-
   it('validates recurrence interval when unit is selected', async () => {
     const user = userEvent.setup();
     render(<TaskForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />);
 
     await user.type(screen.getByPlaceholderText('What needs doing?'), 'Recurring Task');
-    await user.type(screen.getByPlaceholderText('Search or create place...'), 'Quarto');
     await user.selectOptions(screen.getByLabelText('Recurrence'), 'days');
 
     // Clear interval (it defaults to 1)
@@ -143,19 +135,12 @@ describe('TaskForm', () => {
 
     await user.click(screen.getByText('Save Task'));
 
-    await waitFor(
-      () => {
-        expect(mockOnSubmit).toHaveBeenCalledWith(
-          expect.objectContaining({
-            title: 'Recurring Task',
-            place: 'Quarto',
-            recurrenceUnit: 'days',
-            recurrenceInterval: 5,
-          }),
-        );
-      },
-      { timeout: 3000 },
-    );
+    await waitFor(() => {
+      expect(mockOnSubmit).toHaveBeenCalledWith(expect.objectContaining({
+        recurrenceUnit: 'days',
+        recurrenceInterval: 5
+      }));
+    }, { timeout: 3000 });
   });
 
   it('calls onCancel when cancel button is clicked', async () => {

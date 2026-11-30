@@ -41,10 +41,7 @@
     "clearAllFilters": "Limpar todos os filtros",
     "search": "Buscar tarefas...",
     "emptySearch": "Nenhuma tarefa encontrada com esses filtros.",
-    "addPersonalTask": "Adicionar uma tarefa pessoal",
-    "allPlaces": "Todos",
-    "filterPlace": "Lugar",
-    "filterAllPlaces": "Todos os lugares"
+    "addPersonalTask": "Adicionar uma tarefa pessoal"
   },
   "task": {
     "markComplete": "Marcar como concluída",
@@ -96,8 +93,10 @@
     "edit": "Editar",
     "releaseEdit": "Solte para Editar",
     "editing": "Editando...",
-    "a11yRemove": "Pressione Delete ou Backspace para remover. ",
-    "a11yEdit": "Pressione Enter para editar. "
+    "a11yRemove": "Segure Delete ou Backspace para remover. ",
+    "a11yEdit": "Pressione Enter para editar. ",
+    "keepHolding": "Continue segurando para excluir esta tarefa.",
+    "holdCancelled": "Exclusão cancelada."
   },
   "exhausted": {
     "title": "Você viu todas as tarefas para este nível.",
@@ -108,12 +107,6 @@
   "form": {
     "title": "Título",
     "placeholder": "O que precisa ser feito?",
-    "place": "Lugar / Cômodo",
-    "placePlaceholder": "Buscar ou criar lugar...",
-    "createPlace": "Criar novo lugar",
-    "noMatchingPlaces": "Nenhum outro lugar encontrado.",
-    "noPlacesYet": "Nenhum lugar cadastrado ainda. Digite um nome acima!",
-    "placeRequired": "O lugar da tarefa é obrigatório.",
     "effort": "Nível de Esforço",
     "recurrence": "Recorrência",
     "update": "Atualizar Tarefa",
@@ -127,7 +120,9 @@
       "weeks": "Semanas",
       "months": "Meses",
       "years": "Anos"
-    }
+    },
+    "intervalInvalid": "Informe um número inteiro entre 1 e {{max}}.",
+    "recurrenceInterval": "Intervalo de recorrência"
   },
   "celebration": {
     "low": {
@@ -150,7 +145,12 @@
   "aria": {
     "noTasks": "{{label}}, nenhuma tarefa disponível",
     "tasksAvailable": "{{label}}, {{count}} tarefa disponível",
-    "tasksAvailable_other": "{{label}}, {{count}} tarefas disponíveis"
+    "tasksAvailable_other": "{{label}}, {{count}} tarefas disponíveis",
+    "catalogViews": "Visualizações do catálogo",
+    "backNavigation": "Navegação de volta",
+    "catalogNavigation": "Navegação para o catálogo",
+    "taskActions": "Ações da tarefa",
+    "settings": "Configurações"
   },
   "encouragements": [
     "Respire fundo. Você consegue.",
@@ -209,109 +209,17 @@
   "settings": {
     "title": "Configurações",
     "back": "Voltar",
-    "csv": {
-      "title": "Backup & CSV",
-      "subtitle": "Importe ou exporte suas tarefas em formato CSV",
-      "badge": "Importar / Exportar"
-    },
     "language": {
       "title": "Idioma",
-      "subtitle": "Escolha o idioma de exibição do aplicativo",
       "current": "Atual"
-    },
-    "account": {
-      "title": "Conta",
-      "subtitle": "Gerencie seus dados e preferências de perfil"
     },
     "appearance": {
       "title": "Aparência"
     },
     "comingSoon": "Em breve...",
-    "places": {
-      "title": "Lugares da Casa",
-      "subtitle": "Gerencie os cômodos e categorias das suas tarefas",
-      "newPlaceholder": "Novo lugar (ex: Varanda, Garagem...)",
-      "addButton": "Adicionar",
-      "emptyError": "Digite um nome para o lugar.",
-      "duplicateError": "Este lugar já existe.",
-      "rename": "Renomear",
-      "delete": "Excluir",
-      "singular": "lugar",
-      "plural": "lugares",
-      "taskCount": "{{count}} tarefa",
-      "taskCount_other": "{{count}} tarefas",
-      "deleteConfirmTitle": "Excluir {{place}}?",
-      "deleteWarningTasks": "Existem {{count}} tarefas neste lugar. Escolha para onde transferi-las:",
-      "deleteConfirmMessage": "Nenhuma tarefa vinculada. O lugar será removido da lista.",
-      "confirmMoveAndDelete": "Transferir e Excluir",
-      "confirmDelete": "Excluir",
-      "deleteFailed": "Não foi possível excluir o lugar."
+    "csv": {
+      "title": "CSV"
     }
-  },
-  "auth": {
-    "title": "Nudge",
-    "tabLogin": "Entrar",
-    "tabRegister": "Criar conta",
-    "subtitle": "Acesse seu espaço de tarefas com calma e foco.",
-    "registerSubtitle": "Crie seu espaço de tarefas com calma e intencionalidade.",
-    "nameLabel": "Seu nome",
-    "namePlaceholder": "Como prefere ser chamado(a)?",
-    "emailLabel": "Seu e-mail",
-    "emailPlaceholder": "seu@email.com",
-    "passwordLabel": "Sua senha",
-    "passwordPlaceholder": "Mínimo de 6 caracteres",
-    "confirmPasswordLabel": "Confirmar senha",
-    "confirmPasswordPlaceholder": "Repita sua senha",
-    "loginButton": "Entrar",
-    "loggingIn": "Entrando...",
-    "registerButton": "Criar minha conta",
-    "sendingRegister": "Criando sua conta...",
-    "forgotPassword": "Esqueceu a senha?",
-    "forgotPasswordTitle": "Recuperar senha",
-    "forgotPasswordSubtitle": "Informe seu e-mail para receber um link de redefinição de senha.",
-    "sendRecoveryLink": "Enviar link de recuperação",
-    "sendingRecoveryLink": "Enviando link...",
-    "recoveryLinkSentTitle": "Link enviado!",
-    "recoveryLinkSentMessage": "Enviamos as instruções de recuperação para {{email}}. Verifique sua caixa de entrada.",
-    "checkSpam": "Não encontrou? Verifique também sua caixa de spam ou lixo eletrônico.",
-    "backToLogin": "Voltar para o login",
-    "tryAnother": "Usar outro e-mail",
-    "resetPasswordTitle": "Criar nova senha",
-    "resetPasswordSubtitle": "Defina uma nova senha para sua conta.",
-    "newPasswordLabel": "Nova senha",
-    "confirmNewPasswordLabel": "Confirmar nova senha",
-    "resetPasswordButton": "Salvar nova senha",
-    "resettingPassword": "Salvando senha...",
-    "resetPasswordSuccessTitle": "Senha alterada com sucesso!",
-    "resetPasswordSuccessMessage": "Sua senha foi atualizada. Você já pode acessar sua conta.",
-    "goToLogin": "Ir para o login",
-    "invalidToken": "Este link de recuperação expirou ou é inválido. Solicite um novo link.",
-    "invalidEmail": "Por favor, insira um e-mail válido.",
-    "invalidName": "Por favor, informe seu nome (mínimo de 2 caracteres).",
-    "passwordTooShort": "A senha deve ter pelo menos 6 caracteres.",
-    "passwordsDoNotMatch": "As senhas não coincidem.",
-    "invalidCredentials": "E-mail ou senha incorretos.",
-    "accountNotFound": "Não encontramos uma conta com este e-mail. Crie uma conta na aba ao lado!",
-    "accountAlreadyExists": "Este e-mail já possui cadastro. Acesse pela aba 'Entrar'!",
-    "account": "Conta",
-    "loggedInAs": "Conectado como",
-    "editName": "Editar nome",
-    "saveName": "Salvar",
-    "saving": "Salvando...",
-    "nameUpdated": "Nome atualizado!",
-    "nameMinLength": "O nome deve ter pelo menos 2 caracteres.",
-    "logout": "Sair da conta",
-    "deleteAccount": "Excluir conta",
-    "deleteAccountConfirmTitle": "Excluir conta permanentemente?",
-    "deleteAccountConfirmMessage": "Todos os seus hábitos, tarefas e histórico serão apagados definitivamente. Esta ação não pode ser desfeita.",
-    "deleteAccountConfirmButton": "Sim, excluir minha conta",
-    "deletingAccount": "Excluindo...",
-    "cancel": "Cancelar"
-  },
-  "common": {
-    "save": "Salvar",
-    "cancel": "Cancelar",
-    "error": "Ocorreu um erro"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -319,6 +227,7 @@
     "backHome": "Voltar ao início"
   },
   "error": {
+    "label": "Erro",
     "title": "Algo inesperado aconteceu",
     "subtitle": "Um erro momentâneo ocorreu ao carregar a página. Você pode tentar novamente ou retornar ao início.",
     "retry": "Tentar novamente",

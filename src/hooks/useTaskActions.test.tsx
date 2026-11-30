@@ -6,10 +6,8 @@ import { EffortLevel, Task } from '../types';
 import { APP_ROUTES } from '../constants';
 
 const mockNavigate = vi.fn();
-vi.mock('next/navigation', () => ({
-  useRouter: () => ({
-    push: mockNavigate,
-  }),
+vi.mock('react-router-dom', () => ({
+  useNavigate: () => mockNavigate,
 }));
 
 describe('useTaskActions', () => {
@@ -17,26 +15,20 @@ describe('useTaskActions', () => {
     {
       id: '1',
       title: 'Task 1',
-      place: 'Geral',
       level: EffortLevel.LOW,
       recurrenceUnit: 'none',
-      createdAt: Date.now(),
     },
     {
       id: '2',
       title: 'Task 2',
-      place: 'Geral',
       level: EffortLevel.LOW,
       recurrenceUnit: 'none',
-      createdAt: Date.now(),
     },
     {
       id: '3',
       title: 'Task 3',
-      place: 'Geral',
       level: EffortLevel.HIGH,
       recurrenceUnit: 'none',
-      createdAt: Date.now(),
     },
   ];
 
@@ -89,7 +81,7 @@ describe('useTaskActions', () => {
   it('backToSelection clears state and navigates home', () => {
     useStore.setState({
       selectedLevel: EffortLevel.LOW,
-      currentTask: mockTasks[0],
+      currentTask: mockTasks[0]
     });
 
     const { result } = renderHook(() => useTaskActions());
@@ -113,7 +105,7 @@ describe('useTaskActions', () => {
     });
 
     const state = useStore.getState();
-    const task = state.tasks.find((t) => t.id === '1');
+    const task = state.tasks.find(t => t.id === '1');
     expect(task?.isCompleted).toBe(true);
   });
 
@@ -133,7 +125,7 @@ describe('useTaskActions', () => {
     });
 
     const state = useStore.getState();
-    const task = state.tasks.find((t) => t.id === '1');
+    const task = state.tasks.find(t => t.id === '1');
     expect(task?.isCompleted).toBe(true);
 
     expect(response).toEqual({ levelCleared: false });
@@ -145,7 +137,11 @@ describe('useTaskActions', () => {
     vi.setSystemTime(today);
 
     useStore.setState({
-      tasks: [mockTasks[0], mockTasks[1], mockTasks[2]],
+      tasks: [
+        mockTasks[0],
+        mockTasks[1],
+        mockTasks[2],
+      ],
       selectedLevel: EffortLevel.LOW,
       currentTask: mockTasks[0],
       currentStreak: 1,
@@ -212,12 +208,15 @@ describe('useTaskActions', () => {
   });
 
   it('markTaskDone returns levelCleared true when last task is finished', () => {
-    const tasks = [{ ...mockTasks[0] }, { ...mockTasks[1], isCompleted: true }];
+    const tasks = [
+      { ...mockTasks[0] },
+      { ...mockTasks[1], isCompleted: true },
+    ];
 
     useStore.setState({
       tasks: tasks,
       selectedLevel: EffortLevel.LOW,
-      currentTask: tasks[0],
+      currentTask: tasks[0]
     });
 
     const { result } = renderHook(() => useTaskActions());
@@ -234,7 +233,7 @@ describe('useTaskActions', () => {
     useStore.setState({
       tasks: mockTasks,
       selectedLevel: EffortLevel.LOW,
-      currentTask: null,
+      currentTask: null
     });
 
     const { result } = renderHook(() => useTaskActions());

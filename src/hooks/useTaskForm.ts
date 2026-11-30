@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Task, EffortLevel, RecurrenceUnit } from '../types';
-import { TaskFormSchema } from '../lib/schemas';
+import { getRecurrenceMaxInterval } from '../constants';
 
 interface UseTaskFormProps {
   onSubmit: (task: Omit<Task, 'id'>) => void;
@@ -10,13 +10,8 @@ interface UseTaskFormProps {
 export const useTaskForm = ({ onSubmit, initialValues }: UseTaskFormProps) => {
   const [title, setTitle] = useState(initialValues?.title || '');
   const [level, setLevel] = useState<EffortLevel>(initialValues?.level || EffortLevel.LOW);
-  const [place, setPlace] = useState(initialValues?.place || '');
-  const [recurrenceInterval, setRecurrenceInterval] = useState<number | ''>(
-    initialValues?.recurrenceInterval || 1,
-  );
-  const [recurrenceUnit, setRecurrenceUnit] = useState<RecurrenceUnit>(
-    initialValues?.recurrenceUnit || 'none',
-  );
+  const [recurrenceInterval, setRecurrenceInterval] = useState<number | ''>(initialValues?.recurrenceInterval || 1);
+  const [recurrenceUnit, setRecurrenceUnit] = useState<RecurrenceUnit>(initialValues?.recurrenceUnit || 'none');
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -26,17 +21,6 @@ export const useTaskForm = ({ onSubmit, initialValues }: UseTaskFormProps) => {
       setErrors((prev) => {
         const next = { ...prev };
         delete next.title;
-        return next;
-      });
-    }
-  };
-
-  const updatePlace = (value: string) => {
-    setPlace(value);
-    if (errors.place) {
-      setErrors((prev) => {
-        const next = { ...prev };
-        delete next.place;
         return next;
       });
     }
@@ -57,20 +41,24 @@ export const useTaskForm = ({ onSubmit, initialValues }: UseTaskFormProps) => {
     e.preventDefault();
     if (isSuccess) return;
 
-    const validation = TaskFormSchema.safeParse({
-      title,
-      place,
-      level,
-      recurrenceUnit,
-      recurrenceInterval,
-    });
+    const newErrors: Record<string, boolean> = {};
 
-    if (!validation.success) {
-      const newErrors: Record<string, boolean> = {};
-      for (const issue of validation.error.issues) {
-        const field = issue.path[0] as string;
-        newErrors[field] = true;
+    if (!title.trim()) {
+      newErrors.title = true;
+    }
+
+    if (recurrenceUnit !== 'none') {
+      if (
+        recurrenceInterval === '' ||
+        !Number.isInteger(recurrenceInterval) ||
+        recurrenceInterval < 1 ||
+        recurrenceInterval > getRecurrenceMaxInterval(recurrenceUnit)
+      ) {
+        newErrors.recurrenceInterval = true;
       }
+    }
+
+    if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
@@ -79,20 +67,14 @@ export const useTaskForm = ({ onSubmit, initialValues }: UseTaskFormProps) => {
 
     setTimeout(() => {
       onSubmit({
-        title: title.trim(),
+        title,
         level,
-        place: place.trim(),
-        recurrenceInterval:
-          recurrenceUnit !== 'none' && recurrenceInterval !== ''
-            ? Number(recurrenceInterval)
-            : undefined,
+        recurrenceInterval: recurrenceUnit !== 'none' && recurrenceInterval !== '' ? Number(recurrenceInterval) : undefined,
         recurrenceUnit,
-        createdAt: initialValues?.createdAt ?? Date.now(),
       });
-
+      
       // Reset form
       setTitle('');
-      setPlace('');
       setRecurrenceInterval(1);
       setRecurrenceUnit('none');
       setErrors({});
@@ -105,8 +87,6 @@ export const useTaskForm = ({ onSubmit, initialValues }: UseTaskFormProps) => {
     updateTitle,
     level,
     updateLevel: setLevel,
-    place,
-    updatePlace,
     recurrenceInterval,
     updateRecurrenceInterval,
     recurrenceUnit,

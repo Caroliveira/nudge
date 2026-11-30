@@ -1,9 +1,7 @@
-'use client';
-
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { Trans, useTranslation } from 'react-i18next';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import TaskForm from './TaskForm';
 import CatalogList from './CatalogList';
 import { APP_ROUTES } from '../constants';
@@ -13,17 +11,14 @@ import { useTaskActions } from '../hooks/useTaskActions';
 
 const CatalogTasks: React.FC = () => {
   const { t } = useTranslation();
-  const router = useRouter();
-  const tasks = useStore((state) => state.tasks);
-  const addTask = useStore((state) => state.addTask);
-  const updateTask = useStore((state) => state.updateTask);
-  const deleteTask = useStore((state) => state.deleteTask);
+  const navigate = useNavigate();
+  const { tasks, addTask, updateTask, deleteTask } = useStore();
   const { toggleTask } = useTaskActions();
   const [isAdding, setIsAdding] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
 
   const handleAddTask = (taskData: Omit<Task, 'id'>) => {
-    addTask({ ...taskData, id: crypto.randomUUID(), createdAt: Date.now() });
+    addTask({ ...taskData, id: crypto.randomUUID() });
     setIsAdding(false);
   };
 
@@ -33,7 +28,12 @@ const CatalogTasks: React.FC = () => {
   };
 
   if (isAdding) {
-    return <TaskForm onSubmit={handleAddTask} onCancel={() => setIsAdding(false)} />;
+    return (
+      <TaskForm
+        onSubmit={handleAddTask}
+        onCancel={() => setIsAdding(false)}
+      />
+    );
   }
 
   if (editingTask) {
@@ -60,7 +60,7 @@ const CatalogTasks: React.FC = () => {
           {t('catalog.addPersonalTask')}
         </button>
         {tasks.length === 0 && (
-          <p className="text-sm text-soft/80 text-center">
+          <p className="text-sm text-soft text-center">
             <Trans
               i18nKey="catalog.empty.quickImportCta"
               defaults="Or <settings>go to settings</settings> and import a CSV file to make your life easier."
@@ -68,7 +68,7 @@ const CatalogTasks: React.FC = () => {
                 settings: (
                   <button
                     type="button"
-                    onClick={() => router.push(APP_ROUTES.SETTINGS)}
+                    onClick={() => navigate(APP_ROUTES.SETTINGS)}
                     className="underline underline-offset-4 hover:text-accent transition-colors"
                   />
                 ),

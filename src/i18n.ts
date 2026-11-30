@@ -7,31 +7,26 @@ import en from './locales/en.json';
 import es from './locales/es.json';
 import pt from './locales/pt.json';
 
-if (!i18n.isInitialized) {
-  i18n
-    .use(LanguageDetector)
-    .use(initReactI18next)
-    .init({
-      resources: {
-        en: {
-          translation: en,
-        },
-        es: {
-          translation: es,
-        },
-        pt: {
-          translation: pt,
-        },
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources: {
+      en: {
+        translation: en,
       },
-      fallbackLng: SUPPORTED_LANGUAGES[0].code,
-      supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
-      interpolation: {
-        escapeValue: false,
+      es: {
+        translation: es,
       },
-      react: {
-        useSuspense: false,
+      pt: {
+        translation: pt,
       },
-    });
-}
+    },
+    fallbackLng: SUPPORTED_LANGUAGES[0].code,
+    supportedLngs: SUPPORTED_LANGUAGES.map((l) => l.code),
+    interpolation: {
+      escapeValue: false,
+    },
+  });
 
 export default i18n;

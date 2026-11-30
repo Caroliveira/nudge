@@ -20,53 +20,43 @@ describe('useCatalogStats', () => {
     {
       id: '1',
       title: 'Low Effort Done Today',
-      place: 'Geral',
       level: EffortLevel.LOW,
       isCompleted: true,
       lastCompletedAt: today.getTime(),
       recurrenceUnit: 'days',
       recurrenceInterval: 1,
-      createdAt: today.getTime(),
     },
     {
       id: '2',
       title: 'Medium Effort Done Yesterday',
-      place: 'Geral',
       level: EffortLevel.MEDIUM,
       isCompleted: true,
       lastCompletedAt: yesterday.getTime(),
       recurrenceUnit: 'weeks',
       recurrenceInterval: 1,
-      createdAt: yesterday.getTime(),
     },
     {
       id: '3',
       title: 'High Effort Incomplete',
-      place: 'Geral',
       level: EffortLevel.HIGH,
       isCompleted: false,
       recurrenceUnit: 'none',
-      createdAt: today.getTime(),
     },
     {
       id: '4',
       title: 'Low Effort Incomplete',
-      place: 'Geral',
       level: EffortLevel.LOW,
       isCompleted: false,
       recurrenceUnit: 'none',
-      createdAt: today.getTime(),
-    },
+    }
   ];
 
   it('calculates stats correctly', () => {
-    const { result } = renderHook(() =>
-      useCatalogStats(mockTasks, {
-        currentStreak: 2,
-        bestStreak: 5,
-      }),
-    );
-
+    const { result } = renderHook(() => useCatalogStats(mockTasks, {
+      currentStreak: 2,
+      bestStreak: 5,
+    }));
+    
     // effortDist (completed today)
     expect(result.current.effortDist[EffortLevel.LOW]).toBe(1);
     expect(result.current.effortDist[EffortLevel.MEDIUM]).toBe(0); // completed yesterday
@@ -99,13 +89,11 @@ describe('useCatalogStats', () => {
   });
 
   it('handles empty tasks', () => {
-    const { result } = renderHook(() =>
-      useCatalogStats([], {
-        currentStreak: 0,
-        bestStreak: 0,
-      }),
-    );
-
+    const { result } = renderHook(() => useCatalogStats([], {
+      currentStreak: 0,
+      bestStreak: 0,
+    }));
+    
     expect(result.current.hasActivityToday).toBe(false);
     expect(result.current.totalDone[EffortLevel.LOW]).toBe(0);
     expect(result.current.totalLeft[EffortLevel.LOW]).toBe(0);
@@ -118,20 +106,16 @@ describe('useCatalogStats', () => {
       {
         id: '1',
         title: 'Done two days ago',
-        place: 'Geral',
         level: EffortLevel.LOW,
         isCompleted: true,
         lastCompletedAt: new Date('2023-12-30T12:00:00Z').getTime(),
-        createdAt: new Date('2023-12-30T12:00:00Z').getTime(),
       },
     ];
 
-    const { result } = renderHook(() =>
-      useCatalogStats(olderTasks, {
-        currentStreak: 0,
-        bestStreak: 0,
-      }),
-    );
+    const { result } = renderHook(() => useCatalogStats(olderTasks, {
+      currentStreak: 0,
+      bestStreak: 0,
+    }));
     expect(result.current.currentStreak).toBe(0);
     expect(result.current.bestStreak).toBe(0);
   });

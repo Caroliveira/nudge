@@ -7,15 +7,11 @@ import { EffortLevel } from '../types';
 vi.mock('../hooks/useCatalogStats');
 const storeState = { tasks: [] as any[] };
 vi.mock('../store/useStore', () => ({
-  useStore: (selector?: any) => {
-    const state = {
-      tasks: storeState.tasks,
-      currentStreak: 0,
-      bestStreak: 0,
-    };
-    return selector ? selector(state) : state;
-  },
+  useStore: () => ({
+    tasks: storeState.tasks,
+  }),
 }));
+
 
 describe('CatalogReport', () => {
   it('renders empty state when no tasks', () => {
@@ -64,6 +60,7 @@ describe('CatalogReport', () => {
     (useCatalogStats as any).mockReturnValue(mockStats);
 
     render(<CatalogReport />);
+
 
     expect(screen.getByText("Today's Activity")).toBeInTheDocument();
     const activityHeader = screen.getByText("Today's Activity");

@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState } from 'react';
 import { motion, useTransform, useMotionValueEvent, MotionValue } from 'framer-motion';
 
@@ -29,18 +27,23 @@ export const SwipeAction: React.FC<SwipeActionProps> = ({
   isConfirmed = false,
 }) => {
   const [dynamicText, setDynamicText] = useState(baseText);
+  
+  const text = (isConfirmed && successText) ? successText : dynamicText;
+  
+  const isTriggered = (val: number) => 
+    threshold < 0 ? val < threshold : val > threshold;
 
-  const text = isConfirmed && successText ? successText : dynamicText;
+  const bg = useTransform(x, (val) => 
+    isTriggered(val) ? activeColor : baseColor
+  );
+  
+  const scale = useTransform(x, (val) => 
+    isTriggered(val) ? 1.1 : 1
+  );
 
-  const isTriggered = (val: number) => (threshold < 0 ? val < threshold : val > threshold);
-
-  const bg = useTransform(x, (val) => (isTriggered(val) ? activeColor : baseColor));
-
-  const scale = useTransform(x, (val) => (isTriggered(val) ? 1.1 : 1));
-
-  useMotionValueEvent(x, 'change', (latest) => {
+  useMotionValueEvent(x, "change", (latest) => {
     if (isConfirmed && successText) return;
-
+    
     if (isTriggered(latest) && dynamicText !== activeText) setDynamicText(activeText);
     if (!isTriggered(latest) && dynamicText !== baseText) setDynamicText(baseText);
   });
@@ -59,7 +62,8 @@ export const SwipeAction: React.FC<SwipeActionProps> = ({
         }}
         className="text-white font-bold p-2"
         style={{ scale }}
-        aria-label={`${baseText} task`}
+        // Pointer-only: revealed by swiping. Keyboard users hold Delete/Backspace or press Enter.
+        tabIndex={-1}
       >
         {text}
       </motion.button>

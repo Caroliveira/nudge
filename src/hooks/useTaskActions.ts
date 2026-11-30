@@ -1,23 +1,20 @@
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { useStore } from '../store/useStore';
 import { EffortLevel } from '../types';
-import {
-  getTasksForLevel,
-  pickRandomTask,
-  isTaskAvailable,
-  calculateTaskCompletion,
-} from '../utils/taskUtils';
+import { getTasksForLevel, pickRandomTask, isTaskAvailable, calculateTaskCompletion } from '../utils/taskUtils';
 import { APP_ROUTES } from '../constants';
 
 export function useTaskActions() {
-  const router = useRouter();
-  const tasks = useStore((state) => state.tasks);
-  const selectedLevel = useStore((state) => state.selectedLevel);
-  const currentTask = useStore((state) => state.currentTask);
-  const setSelectedLevel = useStore((state) => state.setSelectedLevel);
-  const setCurrentTask = useStore((state) => state.setCurrentTask);
-  const updateTask = useStore((state) => state.updateTask);
-  const recordTaskCompletion = useStore((state) => state.recordTaskCompletion);
+  const navigate = useNavigate();
+  const {
+    tasks,
+    selectedLevel,
+    currentTask,
+    setSelectedLevel,
+    setCurrentTask,
+    updateTask,
+    recordTaskCompletion,
+  } = useStore();
 
   const selectLevel = (level: EffortLevel) => {
     const candidates = getTasksForLevel(tasks, level);
@@ -27,7 +24,7 @@ export function useTaskActions() {
       if (picked) {
         setSelectedLevel(level);
         setCurrentTask(picked);
-        router.push(APP_ROUTES.TASK);
+        navigate(APP_ROUTES.TASK);
       }
     }
   };
@@ -35,11 +32,11 @@ export function useTaskActions() {
   const backToSelection = () => {
     setSelectedLevel(null);
     setCurrentTask(null);
-    router.push(APP_ROUTES.HOME);
+    navigate(APP_ROUTES.HOME);
   };
 
   const toggleTask = (id: string) => {
-    const task = tasks.find((t) => t.id === id);
+    const task = tasks.find(t => t.id === id);
     if (task) {
       const updated = calculateTaskCompletion(task, !task.isCompleted);
       updateTask(id, updated);
@@ -61,8 +58,10 @@ export function useTaskActions() {
       const freshTasks = useStore.getState().tasks;
       const now = new Date();
 
-      const remainingInLevel = freshTasks.filter(
-        (t) => t.id !== currentTask.id && t.level === selectedLevel && isTaskAvailable(t, now),
+      const remainingInLevel = freshTasks.filter(t =>
+        t.id !== currentTask.id &&
+        t.level === selectedLevel &&
+        isTaskAvailable(t, now)
       ).length;
 
       return { levelCleared: remainingInLevel === 0 };
@@ -74,6 +73,6 @@ export function useTaskActions() {
     selectLevel,
     markTaskDone,
     backToSelection,
-    toggleTask,
+    toggleTask
   };
 }

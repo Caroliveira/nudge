@@ -1,17 +1,14 @@
-'use client';
-
 import React from 'react';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTaskAvailability } from '../hooks/useTaskAvailability';
-import { APP_ROUTES } from '../constants';
 
 const TotalVictory: React.FC = () => {
   const { t } = useTranslation();
   const { nextRefreshDays } = useTaskAvailability();
-  const router = useRouter();
+  const navigate = useNavigate();
 
-  const handleAddMore = () => router.push(APP_ROUTES.CATALOG);
+  const handleAddMore = () => navigate('/catalog');
 
   return (
     <div className="flex flex-col items-center justify-center max-w-2xl mx-auto px-6 text-center space-y-10 fade-in">

@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { isToday } from 'date-fns';
@@ -7,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { Search, Filter, X } from 'lucide-react';
 import { Task, EffortLevel, RecurrenceUnit } from '../types';
 import { CatalogView, useCatalogFilter } from '../hooks/useCatalogFilter';
-import { useStore } from '../store/useStore';
 import TaskCatalogItem from './TaskCatalogItem';
 import CatalogEmptyState from './CatalogEmptyState';
 
@@ -29,31 +26,29 @@ const removeAccents = (value: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
-const CatalogList: React.FC<CatalogListProps> = ({ tasks, view, onToggle, onDelete, onEdit }) => {
+const CatalogList: React.FC<CatalogListProps> = ({
+  tasks,
+  view,
+  onToggle,
+  onDelete,
+  onEdit,
+}) => {
   const { t } = useTranslation();
   const { sortedTasks } = useCatalogFilter(tasks);
-  const places = useStore((state) => state.places);
-  const selectedPlaceFilter = useStore((state) => state.selectedPlaceFilter);
-  const setSelectedPlaceFilter = useStore((state) => state.setSelectedPlaceFilter);
-
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilterValue>('ALL');
   const [effortFilter, setEffortFilter] = useState<EffortFilterValue>('ALL');
   const [recurrenceFilter, setRecurrenceFilter] = useState<RecurrenceFilterValue>('ALL');
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterContainerRef = useRef<HTMLDivElement | null>(null);
-
   const selectedFilterCount =
     Number(statusFilter !== 'ALL') +
     Number(effortFilter !== 'ALL') +
-    Number(recurrenceFilter !== 'ALL') +
-    Number(!!selectedPlaceFilter);
-
+    Number(recurrenceFilter !== 'ALL');
   const clearAllFilters = () => {
     setStatusFilter('ALL');
     setEffortFilter('ALL');
     setRecurrenceFilter('ALL');
-    setSelectedPlaceFilter(null);
   };
 
   useEffect(() => {
@@ -75,17 +70,13 @@ const CatalogList: React.FC<CatalogListProps> = ({ tasks, view, onToggle, onDele
   const filteredTasks = useMemo(() => {
     const normalizedQuery = removeAccents(searchQuery);
 
-    return sortedTasks.filter((task) => {
+    return sortedTasks.filter(task => {
       const matchesSearch = removeAccents(task.title).includes(normalizedQuery);
       const taskRecurrence = task.recurrenceUnit ?? 'none';
 
       let matchesStatus = true;
       if (statusFilter === 'TODAY') {
-        matchesStatus = !!(
-          task.isCompleted &&
-          task.lastCompletedAt &&
-          isToday(task.lastCompletedAt)
-        );
+        matchesStatus = !!(task.isCompleted && task.lastCompletedAt && isToday(task.lastCompletedAt));
       } else if (statusFilter === 'AVAILABLE') {
         matchesStatus = !task.isCompleted;
       } else if (statusFilter === 'DONE') {
@@ -94,13 +85,10 @@ const CatalogList: React.FC<CatalogListProps> = ({ tasks, view, onToggle, onDele
 
       const matchesEffort = effortFilter === 'ALL' || task.level === effortFilter;
       const matchesRecurrence = recurrenceFilter === 'ALL' || taskRecurrence === recurrenceFilter;
-      const matchesPlace =
-        !selectedPlaceFilter ||
-        (task.place && task.place.toLowerCase() === selectedPlaceFilter.toLowerCase());
 
-      return matchesSearch && matchesStatus && matchesEffort && matchesRecurrence && matchesPlace;
+      return matchesSearch && matchesStatus && matchesEffort && matchesRecurrence;
     });
-  }, [sortedTasks, searchQuery, statusFilter, effortFilter, recurrenceFilter, selectedPlaceFilter]);
+  }, [sortedTasks, searchQuery, statusFilter, effortFilter, recurrenceFilter]);
 
   if (tasks.length === 0) {
     return <CatalogEmptyState view={view} />;
@@ -187,23 +175,6 @@ const CatalogList: React.FC<CatalogListProps> = ({ tasks, view, onToggle, onDele
                   </option>
                 ))}
               </select>
-              {places.length > 0 && (
-                <select
-                  aria-label={t('catalog.filterPlace', 'Lugar')}
-                  value={selectedPlaceFilter || 'ALL'}
-                  onChange={(e) =>
-                    setSelectedPlaceFilter(e.target.value === 'ALL' ? null : e.target.value)
-                  }
-                  className="w-full px-3 py-2 bg-warm text-text rounded-md border border-soft/30 focus:outline-none focus:border-accent appearance-none cursor-pointer text-sm"
-                >
-                  <option value="ALL">{t('catalog.filterAllPlaces', 'Todos os lugares')}</option>
-                  {places.map((place) => (
-                    <option key={place} value={place}>
-                      {place}
-                    </option>
-                  ))}
-                </select>
-              )}
               {selectedFilterCount > 0 && (
                 <button
                   type="button"
@@ -219,7 +190,7 @@ const CatalogList: React.FC<CatalogListProps> = ({ tasks, view, onToggle, onDele
       </div>
 
       <ul className="space-y-3 pb-8 relative mt-2">
-        <AnimatePresence initial={false} mode="popLayout">
+        <AnimatePresence initial={false} mode='popLayout'>
           {filteredTasks.length === 0 ? (
             <motion.li
               key="empty-search"

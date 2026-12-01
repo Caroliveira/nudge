@@ -96,6 +96,15 @@ const SettingsPage: React.FC = () => {
             <ChevronRight className="w-5 h-5 text-soft group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </Link>
         )}
+
+        <p className="text-center">
+          <Link
+            to={APP_ROUTES.PRIVACY}
+            className="text-sm text-soft hover:text-accent underline underline-offset-4 transition-colors"
+          >
+            {t('settings.privacyLink')}
+          </Link>
+        </p>
       </div>
     </section>
   );

@@ -223,7 +223,8 @@
     "picks": {
       "title": "Hallazgos del creador",
       "description": "Cosas que uso y recomiendo."
-    }
+    },
+    "privacyLink": "Política de Privacidad"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -246,5 +247,43 @@
     "empty": "Aún no hay hallazgos aquí. ¡Vuelve pronto!",
     "exampleBadge": "Ejemplo",
     "disclosure": "Todos los enlaces son de afiliado: si compras a través de ellos, recibo una pequeña comisión sin costo extra para ti. Esto ayuda a mantener Nudge gratuito. Nudge no rastrea estos clics."
+  },
+  "privacy": {
+    "title": "Política de Privacidad",
+    "back": "Volver",
+    "updated": "Última actualización: 30 de noviembre de 2026",
+    "summary": "Nudge no recopila, no vende y no comparte tus datos personales. No hay cuenta ni inicio de sesión: todo lo que creas se queda solo en tu dispositivo.",
+    "sections": [
+      {
+        "title": "Tus datos se quedan en tu dispositivo",
+        "body": "Tus tareas y configuraciones se guardan solo en el almacenamiento local de la app, en tu propio dispositivo. Nunca se envían a nuestros servidores. Si exportas un archivo CSV, se genera en tu dispositivo y solo va a donde tú elijas."
+      },
+      {
+        "title": "Sin rastreo",
+        "body": "Nudge no usa herramientas de análisis, no muestra anuncios y no usa cookies de rastreo. No sabemos quién eres ni qué haces en la app."
+      },
+      {
+        "title": "Alojamiento",
+        "body": "La app es servida por Cloudflare. Como ocurre con cualquier sitio web, el proveedor de alojamiento puede registrar datos técnicos de acceso, como la dirección IP y el tipo de navegador, por seguridad y para el funcionamiento del servicio. No usamos estos datos para identificarte."
+      },
+      {
+        "title": "Enlaces de afiliado",
+        "body": "La pantalla de Hallazgos tiene enlaces de afiliado a tiendas como Amazon. Al tocar uno, sales de Nudge y se aplica la política de privacidad de la tienda, que puede usar cookies para registrar que la compra vino de nuestro enlace. Nudge no registra estos clics."
+      },
+      {
+        "title": "Cómo borrar tus datos",
+        "body": "Como tus datos están solo en tu dispositivo, basta con borrar los datos de la app en la configuración del sistema o desinstalarla. No existe ninguna copia en otro lugar."
+      },
+      {
+        "title": "Niños",
+        "body": "Nudge no está dirigido a menores de 13 años y no recopila datos de nadie, incluidos los niños."
+      },
+      {
+        "title": "Cambios en esta política",
+        "body": "Si esta política cambia, la nueva versión se publicará en esta página con su fecha de actualización."
+      }
+    ],
+    "contactTitle": "Contacto",
+    "contactBody": "Preguntas sobre privacidad:"
   }
 }

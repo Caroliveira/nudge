@@ -1,2 +1,2 @@
 User-agent: *
-Sitemap: https://nudge.lina-oliveira.com/sitemap.xml
+Sitemap: https://nudge.linaoliveira.dev/sitemap.xml

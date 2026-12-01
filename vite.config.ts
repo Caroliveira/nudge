@@ -15,11 +15,12 @@ export default defineConfig(() => {
         react(),
         VitePWA({
           registerType: 'autoUpdate',
-          includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
+          includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg', 'maskable-512x512.png'],
           manifest: {
             name: 'Nudge',
             short_name: 'Nudge',
-            description: 'A gentle task management application',
+            description: 'Pequenas tarefas, um passo de cada vez: o Nudge mostra uma tarefa por vez, de acordo com a sua energia, pra você manter seus hábitos sem estresse.',
+            lang: 'pt-BR',
             theme_color: '#FDF6E3',
             background_color: '#FDF6E3',
             display: 'standalone',
@@ -39,7 +40,7 @@ export default defineConfig(() => {
                 purpose: 'any'
               },
               {
-                src: 'pwa-512x512.png',
+                src: 'maskable-512x512.png',
                 sizes: '512x512',
                 type: 'image/png',
                 purpose: 'maskable'

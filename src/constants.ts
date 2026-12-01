@@ -6,7 +6,11 @@ export const APP_ROUTES = {
   CATALOG: '/catalog',
   SETTINGS: '/settings',
   PICKS: '/picks',
+  PRIVACY: '/privacy',
 } as const;
+
+/** Public contact shown in the privacy policy. Leave empty to hide the contact section. */
+export const CONTACT_EMAIL = '';
 
 export const STORAGE_KEY = 'nudge_tasks';
 

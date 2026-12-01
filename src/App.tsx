@@ -7,6 +7,7 @@ const TaskPage = lazy(() => import('./pages/TaskPage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const PicksPage = lazy(() => import('./pages/PicksPage'));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 import { APP_ROUTES } from './constants';
 import { useStore } from './store/useStore';
@@ -29,6 +30,7 @@ const App: React.FC = () => {
             <Route path={APP_ROUTES.CATALOG} element={<CatalogPage />} />
             <Route path={APP_ROUTES.SETTINGS} element={<SettingsPage />} />
             <Route path={APP_ROUTES.PICKS} element={<PicksPage />} />
+            <Route path={APP_ROUTES.PRIVACY} element={<PrivacyPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

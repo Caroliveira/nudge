@@ -1,6 +1,6 @@
 {
   "packageId": "com.lina_oliveira.nudge.twa",
-  "host": "nudge.lina-oliveira.com",
+  "host": "nudge.linaoliveira.dev",
   "name": "Nudge",
   "launcherName": "Nudge",
   "display": "standalone",
@@ -11,20 +11,20 @@
   "navigationDividerColor": "#000000",
   "navigationDividerColorDark": "#000000",
   "backgroundColor": "#FDF6E3",
-  "enableNotifications": true,
+  "enableNotifications": false,
   "startUrl": "/",
-  "iconUrl": "https://nudge.lina-oliveira.com/pwa-512x512.png",
-  "maskableIconUrl": "https://nudge.lina-oliveira.com/pwa-512x512.png",
+  "iconUrl": "https://nudge.linaoliveira.dev/pwa-512x512.png",
+  "maskableIconUrl": "https://nudge.linaoliveira.dev/maskable-512x512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "${KEYSTORE_PATH}",
     "alias": "${KEY_ALIAS}"
   },
-  "appVersionName": "1",
+  "appVersionName": "1.0.0",
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://nudge.lina-oliveira.com/manifest.webmanifest",
+  "webManifestUrl": "https://nudge.linaoliveira.dev/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {
@@ -33,7 +33,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://nudge.lina-oliveira.com/",
+  "fullScopeUrl": "https://nudge.linaoliveira.dev/",
   "minSdkVersion": 21,
   "orientation": "portrait",
   "fingerprints": [
@@ -47,5 +47,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "1"
+  "appVersion": "1.0.0"
 }

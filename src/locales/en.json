@@ -223,7 +223,8 @@
     "picks": {
       "title": "Creator's picks",
       "description": "Things I use and recommend."
-    }
+    },
+    "privacyLink": "Privacy Policy"
   },
   "notFound": {
     "title": "Page Not Found",
@@ -246,5 +247,43 @@
     "empty": "No picks here yet. Check back soon!",
     "exampleBadge": "Example",
     "disclosure": "All links are affiliate links: if you buy through them, I earn a small commission at no extra cost to you. This helps keep Nudge free. Nudge does not track these clicks."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "back": "Back",
+    "updated": "Last updated: November 30, 2026",
+    "summary": "Nudge does not collect, sell or share your personal data. There is no account or login: everything you create stays on your device.",
+    "sections": [
+      {
+        "title": "Your data stays on your device",
+        "body": "Your tasks and settings are saved only in the app's local storage, on your own device. They are never sent to our servers. If you export a CSV file, it is created on your device and only goes where you choose."
+      },
+      {
+        "title": "No tracking",
+        "body": "Nudge uses no analytics tools, shows no ads and uses no tracking cookies. We don't know who you are or what you do in the app."
+      },
+      {
+        "title": "Hosting",
+        "body": "The app is served by Cloudflare. As with any website, the hosting provider may log technical access data, such as IP address and browser type, for security and to run the service. We don't use this data to identify you."
+      },
+      {
+        "title": "Affiliate links",
+        "body": "The Creator's picks screen has affiliate links to stores such as Amazon. When you tap one, you leave Nudge and the store's privacy policy applies; the store may use cookies to record that the purchase came from our link. Nudge does not record these clicks."
+      },
+      {
+        "title": "Deleting your data",
+        "body": "Since your data lives only on your device, just clear the app's data in your system settings or uninstall it. No copy exists anywhere else."
+      },
+      {
+        "title": "Children",
+        "body": "Nudge is not directed at children under 13 and does not collect data from anyone, including children."
+      },
+      {
+        "title": "Changes to this policy",
+        "body": "If this policy changes, the new version will be published on this page with its update date."
+      }
+    ],
+    "contactTitle": "Contact",
+    "contactBody": "Privacy questions:"
   }
 }

@@ -11,8 +11,8 @@ interface AppLayoutProps {
 const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const { t } = useTranslation();
   const location = useLocation();
-  const isSettingsPage =
-    location.pathname === APP_ROUTES.SETTINGS || location.pathname === APP_ROUTES.PICKS;
+  const routesWithoutGear: string[] = [APP_ROUTES.SETTINGS, APP_ROUTES.PICKS, APP_ROUTES.PRIVACY];
+  const isSettingsPage = routesWithoutGear.includes(location.pathname);
 
   return (
     <main className="min-h-dvh w-full flex flex-col items-center justify-center bg-warm px-4 py-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] select-none overflow-x-hidden relative">

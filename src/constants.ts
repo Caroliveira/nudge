@@ -10,7 +10,7 @@ export const APP_ROUTES = {
 } as const;
 
 /** Public contact shown in the privacy policy. Leave empty to hide the contact section. */
-export const CONTACT_EMAIL = '';
+export const CONTACT_EMAIL = 'nudge@linaoliveira.dev';
 
 export const STORAGE_KEY = 'nudge_tasks';
 

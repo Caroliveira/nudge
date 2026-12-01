@@ -53,4 +53,8 @@ describe('getVisiblePicks', () => {
     expect(getVisiblePicks({ language: 'en', picks: [global] })).toHaveLength(1);
     expect(getVisiblePicks({ language: 'es', picks: [global] })).toEqual([]);
   });
+
+  it('hides every pick inside the Play Store app', () => {
+    expect(getVisiblePicks({ language: 'pt', picks: [base], inApp: true })).toEqual([]);
+  });
 });

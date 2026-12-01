@@ -12,7 +12,7 @@
   "navigationDividerColorDark": "#000000",
   "backgroundColor": "#FDF6E3",
   "enableNotifications": false,
-  "startUrl": "/",
+  "startUrl": "/?source=twa",
   "iconUrl": "https://nudge.linaoliveira.dev/pwa-512x512.png",
   "maskableIconUrl": "https://nudge.linaoliveira.dev/maskable-512x512.png",
   "splashScreenFadeOutDuration": 300,

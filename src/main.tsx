@@ -4,6 +4,10 @@ import { BrowserRouter } from 'react-router-dom';
 import './index.css';
 import './i18n';
 import App from './App';
+import { detectAppLaunch } from './utils/platform';
+
+// Must run before the router reads the URL (it strips ?source=twa).
+detectAppLaunch();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

@@ -13,6 +13,8 @@
  * the URL itself.
  */
 
+import { isRunningInApp } from '../utils/platform';
+
 export type PickLanguage = 'pt' | 'en' | 'es';
 
 export type LocalizedText = { pt: string } & Partial<Record<Exclude<PickLanguage, 'pt'>, string>>;
@@ -100,13 +102,20 @@ interface VisiblePicksOptions {
   language: string | undefined;
   picks?: CreatorPick[];
   includeExamples?: boolean;
+  /**
+   * Inside the Play Store app, picks stay hidden: Amazon Associates only pays for links in
+   * mobile apps it has approved. Remove this once the app is an "Aplicativo Móvel Aprovado".
+   */
+  inApp?: boolean;
 }
 
 export const getVisiblePicks = ({
   language,
   picks = PICKS,
   includeExamples = import.meta.env.DEV,
+  inApp = isRunningInApp(),
 }: VisiblePicksOptions): CreatorPick[] => {
+  if (inApp) return [];
   const code = toPickLanguage(language);
   return picks.filter(
     (p) =>

@@ -3,6 +3,9 @@
       "target": {
         "namespace": "android_app",
         "package_name": "com.lina_oliveira.nudge.twa",
-        "sha256_cert_fingerprints": ["6E:CC:F7:A7:CC:32:DC:A1:44:12:84:B3:88:6D:A1:88:7F:4D:5C:BC:CC:92:D8:24:50:21:F1:FF:E2:61:B3:8B"]
+        "sha256_cert_fingerprints": [
+          "6E:CC:F7:A7:CC:32:DC:A1:44:12:84:B3:88:6D:A1:88:7F:4D:5C:BC:CC:92:D8:24:50:21:F1:FF:E2:61:B3:8B",
+          "A9:6D:5D:C8:69:E3:0E:5A:CA:6D:7F:F3:5C:CF:CD:D5:0A:4A:E4:74:64:E7:F0:5E:B3:42:7B:D9:1B:D7:3D:28"
+        ]
       }
     }]

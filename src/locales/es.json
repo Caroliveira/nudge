@@ -240,11 +240,11 @@
   "picks": {
     "title": "Hallazgos",
     "back": "Volver",
-    "subtitle": "Cosas que realmente uso en mi día a día y que me ayudan a mantener mis hábitos.",
+    "subtitle": "Uso Nudge para mantener al día las tareas de la casa, pero sirve para cualquier hábito que quieras cultivar. Aquí están las cosas que facilitan mi rutina.",
     "open": "Ver en {{store}}",
     "opensInNewTab": "(se abre en una nueva pestaña)",
     "empty": "Aún no hay hallazgos aquí. ¡Vuelve pronto!",
     "exampleBadge": "Ejemplo",
-    "disclosure": "Algunos enlaces son de afiliado: si compras a través de ellos, recibo una pequeña comisión sin costo extra para ti. Esto ayuda a mantener Nudge gratuito. Nudge no rastrea estos clics."
+    "disclosure": "Todos los enlaces son de afiliado: si compras a través de ellos, recibo una pequeña comisión sin costo extra para ti. Esto ayuda a mantener Nudge gratuito. Nudge no rastrea estos clics."
   }
 }

@@ -240,11 +240,11 @@
   "picks": {
     "title": "Creator's picks",
     "back": "Back",
-    "subtitle": "Things I actually use every day that help me keep my habits.",
+    "subtitle": "I use Nudge to keep up with housework, but it works for any habit you want to build. Here are the things that make my routine easier.",
     "open": "View on {{store}}",
     "opensInNewTab": "(opens in a new tab)",
     "empty": "No picks here yet. Check back soon!",
     "exampleBadge": "Example",
-    "disclosure": "Some links are affiliate links: if you buy through them, I earn a small commission at no extra cost to you. This helps keep Nudge free. Nudge does not track these clicks."
+    "disclosure": "All links are affiliate links: if you buy through them, I earn a small commission at no extra cost to you. This helps keep Nudge free. Nudge does not track these clicks."
   }
 }

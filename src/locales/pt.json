@@ -240,11 +240,11 @@
   "picks": {
     "title": "Achadinhos",
     "back": "Voltar",
-    "subtitle": "Coisas que eu realmente uso no dia a dia e que me ajudam a manter meus hábitos.",
+    "subtitle": "Eu uso o Nudge pra manter as tarefas da casa em dia, mas ele serve pra qualquer hábito que você queira cultivar. Aqui estão as coisas que facilitam a minha rotina.",
     "open": "Ver oferta · {{store}}",
     "opensInNewTab": "(abre em uma nova aba)",
     "empty": "Nenhum achadinho por aqui ainda. Volte em breve!",
     "exampleBadge": "Exemplo",
-    "disclosure": "Alguns links são de associado: se você comprar por eles, eu recebo uma pequena comissão, sem nenhum custo extra para você. Isso ajuda a manter o Nudge gratuito. O Nudge não rastreia esses cliques."
+    "disclosure": "Todos os links são de associado: se você comprar por eles, eu recebo uma pequena comissão, sem nenhum custo extra para você. Isso ajuda a manter o Nudge gratuito. O Nudge não rastreia esses cliques."
   }
 }

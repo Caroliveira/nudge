@@ -4,6 +4,18 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { getVisiblePicks, localize, type CreatorPick } from '../data/picks';
 
+/** Renders `**text**` as bold. Everything stays plain React text, so nothing is parsed as HTML. */
+const withEmphasis = (text: string): React.ReactNode[] =>
+  text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-semibold text-text">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+
 interface PicksPageProps {
   picks?: CreatorPick[];
 }
@@ -48,15 +60,22 @@ const PicksPage: React.FC<PicksPageProps> = ({ picks: picksOverride }) => {
                 </div>
                 <div className="min-w-0">
                   <h2 className="text-lg font-semibold tracking-tight text-text">
-                    {localize(pick.title, language)}
+                    {localize(pick.headline ?? pick.title, language)}
                     {pick.example && (
                       <span className="ml-2 align-middle text-[10px] uppercase tracking-widest text-soft border border-soft/40 rounded-full px-2 py-0.5">
                         {t('picks.exampleBadge')}
                       </span>
                     )}
                   </h2>
+                  {pick.headline && (
+                    <p className="text-xs uppercase tracking-wide text-accent font-medium mt-0.5">
+                      {localize(pick.title, language)}
+                    </p>
+                  )}
                   {pick.note && (
-                    <p className="text-sm text-soft mt-1 leading-relaxed">{localize(pick.note, language)}</p>
+                    <p className="text-sm text-soft mt-2 leading-relaxed">
+                      {withEmphasis(localize(pick.note, language))}
+                    </p>
                   )}
                 </div>
               </div>

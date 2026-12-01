@@ -19,8 +19,11 @@ export type LocalizedText = { pt: string } & Partial<Record<Exclude<PickLanguage
 
 export interface CreatorPick {
   id: string;
+  /** Product name. Shown small under the headline, or as the heading when there is none. */
   title: LocalizedText;
-  /** Why the creator likes it, in their own words. */
+  /** The problem it solves, e.g. "Pra limpar o vidro do box". Shown as the heading. */
+  headline?: LocalizedText;
+  /** Why the creator likes it, in their own words. Wrap words in **double asterisks** for bold. */
   note?: LocalizedText;
   /** Full affiliate URL (https only). */
   url: string;
@@ -34,35 +37,44 @@ export interface CreatorPick {
 
 export const PICKS: CreatorPick[] = [
   {
-    id: 'example-water-bottle',
-    example: true,
-    title: {
-      pt: 'Garrafa térmica de 1 litro',
-      en: '1-liter insulated bottle',
-      es: 'Botella térmica de 1 litro',
-    },
+    id: 'lysoform-lavanda',
+    headline: { pt: 'Lenço desinfetante caseiro' },
+    title: { pt: 'Desinfetante Lysoform Lavanda 1 litro' },
     note: {
-      pt: 'Fica na mesa o dia todo e me lembra de beber água.',
-      en: 'It sits on my desk all day and reminds me to drink water.',
-      es: 'Está en mi escritorio todo el día y me recuerda beber agua.',
+      pt: 'Meu truque: compre o lenço umedecido mais barato que encontrar e despeje um bocado de Lysoform dentro do pacote. Pronto, vira um **lenço desinfetante pra tudo**: vaso sanitário, pia, bancada, maçaneta, interruptor. Sai bem mais barato que os lenços desinfetantes prontos. Só não misture com outros produtos de limpeza.',
     },
-    url: 'https://www.amazon.com.br/',
+    url: 'https://www.amazon.com.br/dp/B07VVP26S7?tag=tremquesortei-20&linkCode=ll2&linkId=b3398f0be151693229589e5f38abcaf4',
     store: 'Amazon',
   },
   {
-    id: 'example-pill-organizer',
-    example: true,
-    title: {
-      pt: 'Porta-comprimidos semanal',
-      en: 'Weekly pill organizer',
-      es: 'Pastillero semanal',
-    },
+    id: 'pano-scott-duramax',
+    headline: { pt: 'Pra limpar sem deixar pelo' },
+    title: { pt: 'Pano Multiuso Scott Duramax (rolo)' },
     note: {
-      pt: 'Organizo no domingo e nunca mais esqueci as vitaminas.',
-      en: 'I fill it on Sundays and never forget my vitamins anymore.',
+      pt: '**Pra quem tem pet**, nenhum pano de microfibra serve de verdade: sempre deixa pelo. Depois que aprendi a usar esse pano, minha vida ficou com um estresse a menos.',
     },
-    url: 'https://www.mercadolivre.com.br/',
-    store: 'Mercado Livre',
+    url: 'https://www.amazon.com.br/dp/B07V7H5VHK?tag=tremquesortei-20&linkCode=ll2&linkId=dbe49c3f489cea40fa188f768181efe8',
+    store: 'Amazon',
+  },
+  {
+    id: 'esponja-magica-tekbond',
+    headline: { pt: 'Pra limpar o vidro do box' },
+    title: { pt: 'Esponja Mágica Tekbond' },
+    note: {
+      pt: 'A melhor coisa que já usei pra **limpar a gordura do vidro do box sem esforço**. É só seguir a instrução de uso da embalagem e depois puxar a água com um rodinho.',
+    },
+    url: 'https://www.amazon.com.br/dp/B07QTKQDJP?tag=tremquesortei-20&linkCode=ll2&linkId=b87d8505fa73185de36b971ee0702385',
+    store: 'Amazon',
+  },
+  {
+    id: 'querosene-tudo-limpinho',
+    headline: { pt: 'Pra casa ficar com cheirinho de limpeza' },
+    title: { pt: 'Querosene Desengordurante Tudo Limpinho' },
+    note: {
+      pt: 'Puro, o cheiro dele pode ser forte, mas usando diluído sua casa fica com um **cheirinho e sensação de limpeza muito gostoso**.',
+    },
+    url: 'https://www.amazon.com.br/dp/B0GZWKN7M8?tag=tremquesortei-20&linkCode=ll2&linkId=ed42bb4409bec9cb946a382c7242807e',
+    store: 'Amazon',
   },
 ];
 

@@ -46,4 +46,20 @@ describe('PicksPage', () => {
     expect(screen.getByText(/No picks here yet/)).toBeInTheDocument();
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
+
+  it('uses the headline as heading, shows the product name, and bolds **marked** text', () => {
+    renderPage([
+      {
+        ...picks[0],
+        headline: { pt: 'Pra beber mais água', en: 'To drink more water' },
+        note: { pt: 'x', en: 'It **keeps water cold** all day. <b>not html</b>' },
+      },
+    ]);
+
+    expect(screen.getByRole('heading', { name: 'To drink more water' })).toBeInTheDocument();
+    expect(screen.getByText('Bottle')).toBeInTheDocument();
+    const bold = screen.getByText('keeps water cold');
+    expect(bold.tagName).toBe('STRONG');
+    expect(screen.getByText(/<b>not html<\/b>/)).toBeInTheDocument();
+  });
 });

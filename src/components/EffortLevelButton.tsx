@@ -23,7 +23,7 @@ const EffortLevelButton: React.FC<EffortLevelButtonProps> = ({ level, availableC
           ? t('aria.noTasks', { label })
           : t('aria.tasksAvailable', { label, count: availableCount })
       }
-      className={`group relative py-8 px-10 rounded-2xl transition-all duration-300 border shadow-sm active:scale-95 w-full
+      className={`group relative py-8 short:py-5 px-10 rounded-2xl transition-all duration-300 border shadow-sm active:scale-95 w-full
         ${isDisabled
           ? 'bg-transparent border-surface opacity-40 cursor-not-allowed'
           : 'bg-surface hover:bg-subtle hover:text-warm text-muted border-transparent hover:border-soft hover:shadow-md'

@@ -11,7 +11,7 @@ const EffortSelector: React.FC = () => {
   const { availableCounts } = useTaskAvailability();
 
   return (
-    <div className="flex flex-col items-center justify-center space-y-8 fade-in">
+    <div className="flex flex-col items-center justify-center space-y-8 short:space-y-6 fade-in">
       <div className="text-center space-y-2">
         <h1 className="text-4xl md:text-5xl text-text font-light">
           {t('home.whatCanYouHandle')}

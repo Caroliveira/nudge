@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+/* Short viewports (e.g. 360×640 phones): compact the home screen so nothing overlaps. */
+@custom-variant short (@media (max-height: 700px));
+
 @layer base {
   html,
   body,

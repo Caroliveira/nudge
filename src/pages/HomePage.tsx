@@ -18,12 +18,12 @@ const HomePage: React.FC = () => {
   if (totalIncomplete === 0) return <TotalVictory />;
 
   return (
-    <section className="w-full flex flex-col items-center">
+    <section className="w-full flex flex-col items-center short:pt-14">
       <EffortSelector />
       <nav aria-label={t('aria.catalogNavigation')}>
         <Link
           to={APP_ROUTES.CATALOG}
-          className="mt-12 text-soft hover:text-accent transition-colors flex items-center gap-2 group"
+          className="mt-12 short:mt-6 text-soft hover:text-accent transition-colors flex items-center gap-2 group"
         >
           <span className="w-8 h-px bg-soft group-hover:bg-accent transition-colors" />
           {t('taskCatalog')}
@@ -31,7 +31,7 @@ const HomePage: React.FC = () => {
         </Link>
       </nav>
 
-      <footer className="fixed bottom-8 text-center w-full z-10">
+      <footer className="fixed bottom-8 short:static short:mt-6 text-center w-full z-10">
         <p className="text-xs text-soft uppercase tracking-widest font-medium">
           {t('footerQuote')}
         </p>

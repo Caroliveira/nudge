@@ -4,6 +4,70 @@
 /* Short viewports (e.g. 360×640 phones): compact the home screen so nothing overlaps. */
 @custom-variant short (@media (max-height: 700px));
 
+/*
+ * Palette and fonts as variables, so Settings > Appearance can swap the whole app.
+ * `:root` is the classic look (Solarized Light); `[data-ui="deck"]` (set on <html>) is the deck look.
+ * Text colours meet WCAG AA 4.5:1 on `warm` and `surface`; `warm` text meets it on `accent`/`success`.
+ */
+:root {
+  --nudge-warm: #FDF6E3;
+  --nudge-surface: #eee8d5;
+  --nudge-soft: #5b6a6c;
+  --nudge-subtle: #93a1a1;
+  --nudge-muted: #576970;
+  --nudge-text: #405459;
+  --nudge-accent: #8f6c00;
+  --nudge-success: #687800;
+  --nudge-success-dark: #586b00;
+  --nudge-info: #268bd2;
+
+  --nudge-effort-low: oklch(62.7% 0.194 149.214);
+  --nudge-effort-low-soft: oklch(96.2% 0.044 156.743);
+  --nudge-effort-low-bar: oklch(72.3% 0.219 149.579);
+  --nudge-effort-medium: oklch(66.6% 0.179 58.318);
+  --nudge-effort-medium-soft: oklch(96.2% 0.059 95.617);
+  --nudge-effort-medium-bar: oklch(76.9% 0.188 70.08);
+  --nudge-effort-high: oklch(57.7% 0.245 27.325);
+  --nudge-effort-high-soft: oklch(93.6% 0.032 17.717);
+  --nudge-effort-high-bar: oklch(63.7% 0.237 25.331);
+
+  --nudge-font-sans: 'Inter', sans-serif;
+  --nudge-font-serif: 'Lora', serif;
+}
+
+[data-ui="deck"] {
+  --nudge-warm: #f6f5f1;
+  --nudge-surface: #e9e6de;
+  --nudge-soft: #575c60;
+  --nudge-subtle: #9a9c98;
+  --nudge-muted: #464b4f;
+  --nudge-text: #23282b;
+  /* Accent from the same family as the low-energy card, so the app and the decks read as one. */
+  --nudge-accent: #2c5d85;
+  --nudge-success: #357049;
+  --nudge-success-dark: #2a5c3b;
+  --nudge-info: #2c5d85;
+
+  /* The bars are the card colours; text and soft tints are derived from them. */
+  --nudge-effort-low: #2c5d85;
+  --nudge-effort-low-soft: #dde9f3;
+  --nudge-effort-low-bar: #7ea8cc;
+  --nudge-effort-medium: #82580c;
+  --nudge-effort-medium-soft: #f8eacb;
+  --nudge-effort-medium-bar: #ebb04f;
+  --nudge-effort-high: #9e4128;
+  --nudge-effort-high-soft: #f9dcd1;
+  --nudge-effort-high-bar: #e5805e;
+
+  --nudge-font-sans: 'Figtree', 'Inter', sans-serif;
+  --nudge-font-serif: 'Figtree', 'Inter', sans-serif;
+}
+
+/* The deck look has no serif display face: headings stay upright. */
+[data-ui="deck"] :is(h1, h2, h3, .serif) {
+  font-style: normal;
+}
+
 @layer base {
   html,
   body,
@@ -28,4 +92,62 @@
   to {
     width: 100%;
   }
+}
+
+/* ---------- Deck cards (Settings > Appearance > Deck) ---------- */
+
+/*
+ * Card back: the level colour with one lighter circle coming in from the corner. `--c` is set per card.
+ * It is a size container, so the printed level name scales with the card.
+ */
+.deck-back {
+  container-type: inline-size;
+  background:
+    radial-gradient(circle at 88% 118%, color-mix(in srgb, var(--c) 55%, #fff) 0 34%, transparent 34.6%),
+    var(--c);
+  box-shadow: 0 1px 2px rgb(43 48 45 / 0.12), 0 6px 14px -8px rgb(43 48 45 / 0.35);
+}
+
+.deck-back-name {
+  position: absolute;
+  left: 6cqw;
+  bottom: 4.5cqw;
+  font-size: 9cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: color-mix(in srgb, var(--c) 30%, #1f2622);
+}
+
+/* Every now and then the top card of a deck slides a little to the side: the nudge. */
+@keyframes deck-peek {
+  0%, 74%, 100% { transform: translateX(0); }
+  80% { transform: translateX(12px) rotate(1deg); }
+  87% { transform: translateX(-2px); }
+  92% { transform: translateX(0); }
+}
+.deck-peek {
+  animation: deck-peek 5s ease-in-out infinite;
+  animation-delay: var(--peek-delay, 0s);
+}
+.deck-button:not(:disabled):hover .deck-peek,
+.deck-button:focus-visible .deck-peek {
+  animation-play-state: paused;
+  transform: translateX(10px) rotate(1deg);
+  transition: transform 0.25s;
+}
+
+.deck-slot { perspective: 1200px; }
+.deck-card { transform-style: preserve-3d; }
+.deck-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.deck-face-back { transform: rotateY(180deg); }
+.deck-front-tint {
+  background: linear-gradient(color-mix(in srgb, var(--c) 22%, #fff), #fff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-peek { animation: none; }
 }

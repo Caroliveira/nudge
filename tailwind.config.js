@@ -23,23 +23,35 @@ export default {
         cyan: '#2aa198',
         green: '#859900',
         
-        // Semantic aliases. Text colours are darkened from the raw Solarized values (same hue)
-        // so they meet WCAG AA 4.5:1 on both `warm` and `surface`, and `warm` text on
-        // `accent`/`success` buttons does too. Keep it that way when tweaking.
-        warm: '#FDF6E3',
-        surface: '#eee8d5',
-        soft: '#5b6a6c',
-        subtle: '#93a1a1',
-        muted: '#576970',
-        text: '#405459',
-        accent: '#8f6c00',
-        success: '#687800',
-        'success-dark': '#586b00',
-        info: '#268bd2',
+        // Semantic aliases. The values live in src/index.css as CSS variables, so the
+        // Appearance setting can swap the whole palette (`:root` = classic, `[data-ui="deck"]` = deck).
+        // Text colours must meet WCAG AA 4.5:1 on both `warm` and `surface`, and `warm` text on
+        // `accent`/`success` buttons must too, in both palettes. Keep it that way when tweaking.
+        warm: 'var(--nudge-warm)',
+        surface: 'var(--nudge-surface)',
+        soft: 'var(--nudge-soft)',
+        subtle: 'var(--nudge-subtle)',
+        muted: 'var(--nudge-muted)',
+        text: 'var(--nudge-text)',
+        accent: 'var(--nudge-accent)',
+        success: 'var(--nudge-success)',
+        'success-dark': 'var(--nudge-success-dark)',
+        info: 'var(--nudge-info)',
+
+        // Effort levels: tag text, tag background and bar fill.
+        'effort-low': 'var(--nudge-effort-low)',
+        'effort-low-soft': 'var(--nudge-effort-low-soft)',
+        'effort-low-bar': 'var(--nudge-effort-low-bar)',
+        'effort-medium': 'var(--nudge-effort-medium)',
+        'effort-medium-soft': 'var(--nudge-effort-medium-soft)',
+        'effort-medium-bar': 'var(--nudge-effort-medium-bar)',
+        'effort-high': 'var(--nudge-effort-high)',
+        'effort-high-soft': 'var(--nudge-effort-high-soft)',
+        'effort-high-bar': 'var(--nudge-effort-high-bar)',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['Lora', 'serif'],
+        sans: ['var(--nudge-font-sans)'],
+        serif: ['var(--nudge-font-serif)'],
       },
       animation: {
         'fade-in': 'fadeIn 0.8s ease-out forwards',

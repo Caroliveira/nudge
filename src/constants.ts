@@ -55,15 +55,15 @@ export const SWIPE_ACTIONS = {
 } as const;
 
 export const EFFORT_COLORS = {
-  [EffortLevel.LOW]: 'text-green-600 bg-green-100',
-  [EffortLevel.MEDIUM]: 'text-amber-600 bg-amber-100',
-  [EffortLevel.HIGH]: 'text-red-600 bg-red-100',
+  [EffortLevel.LOW]: 'text-effort-low bg-effort-low-soft',
+  [EffortLevel.MEDIUM]: 'text-effort-medium bg-effort-medium-soft',
+  [EffortLevel.HIGH]: 'text-effort-high bg-effort-high-soft',
 };
 
 export const EFFORT_BAR_COLORS = {
-  [EffortLevel.LOW]: 'bg-green-500',
-  [EffortLevel.MEDIUM]: 'bg-amber-500',
-  [EffortLevel.HIGH]: 'bg-red-500',
+  [EffortLevel.LOW]: 'bg-effort-low-bar',
+  [EffortLevel.MEDIUM]: 'bg-effort-medium-bar',
+  [EffortLevel.HIGH]: 'bg-effort-high-bar',
 };
 
 export const RECURRENCE_LABELS: Record<RecurrenceUnit, string> = {

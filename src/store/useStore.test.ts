@@ -41,6 +41,12 @@ describe('useStore', () => {
     expect(useStore.getState().bestStreak).toBe(7);
   });
 
+  it('switches between the classic and deck looks', () => {
+    useStore.setState({ uiVariant: 'classic' });
+    useStore.getState().setUiVariant('deck');
+    expect(useStore.getState().uiVariant).toBe('deck');
+  });
+
   it('records task completions in the streak state', () => {
     useStore.getState().recordTaskCompletion(new Date('2024-01-01T12:00:00Z').getTime());
     useStore.getState().recordTaskCompletion(new Date('2024-01-02T12:00:00Z').getTime());

@@ -214,9 +214,10 @@
       "current": "Actual"
     },
     "appearance": {
-      "title": "Apariencia"
+      "title": "Apariencia",
+      "classic": "Actual",
+      "deck": "Baraja"
     },
-    "comingSoon": "Próximamente...",
     "csv": {
       "title": "CSV"
     },
@@ -285,5 +286,23 @@
     ],
     "contactTitle": "Contacto",
     "contactBody": "Preguntas sobre privacidad:"
+  },
+  "deck": {
+    "level": {
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta"
+    },
+    "chip": {
+      "low": "Energía baja",
+      "medium": "Energía media",
+      "high": "Energía alta"
+    },
+    "empty": "vacía",
+    "done": "Hecho",
+    "other": "Otra",
+    "back": "Volver",
+    "doneToday": "Hechas hoy: {{count}}",
+    "allDone": "Todo hecho"
   }
 }

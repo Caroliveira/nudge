@@ -14,11 +14,13 @@ export const useStore = create<StoreState>()(
       currentStreak: 0,
       bestStreak: 0,
       streakLastUpdatedAt: undefined,
+      uiVariant: 'classic',
 
       setTasks: (tasks) => set({ tasks }),
       setCurrentTask: (currentTask) => set({ currentTask }),
       setSelectedLevel: (selectedLevel) => set({ selectedLevel }),
       setBestStreak: (bestStreak) => set({ bestStreak }),
+      setUiVariant: (uiVariant) => set({ uiVariant }),
       recordTaskCompletion: (completedAt = Date.now()) => set((state) => {
         const previousUpdate = state.streakLastUpdatedAt;
 
@@ -77,6 +79,7 @@ export const useStore = create<StoreState>()(
         currentStreak: state.currentStreak,
         bestStreak: state.bestStreak,
         streakLastUpdatedAt: state.streakLastUpdatedAt,
+        uiVariant: state.uiVariant,
       }),
     }
   )

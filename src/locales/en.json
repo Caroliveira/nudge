@@ -217,9 +217,10 @@
       "current": "Current"
     },
     "appearance": {
-      "title": "Appearance"
+      "title": "Appearance",
+      "classic": "Classic",
+      "deck": "Deck"
     },
-    "comingSoon": "Coming soon...",
     "picks": {
       "title": "Creator's picks",
       "description": "Things I use and recommend."
@@ -285,5 +286,23 @@
     ],
     "contactTitle": "Contact",
     "contactBody": "Privacy questions:"
+  },
+  "deck": {
+    "level": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "chip": {
+      "low": "Low energy",
+      "medium": "Medium energy",
+      "high": "High energy"
+    },
+    "empty": "empty",
+    "done": "Done",
+    "other": "Another",
+    "back": "Back",
+    "doneToday": "Done today: {{count}}",
+    "allDone": "All done"
   }
 }

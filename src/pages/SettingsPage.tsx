@@ -1,15 +1,21 @@
 import React from 'react';
-import { ArrowLeft, ChevronRight, FileSpreadsheet, Gift, Languages } from 'lucide-react';
+import { ArrowLeft, ChevronRight, FileSpreadsheet, Gift, Languages, Palette } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { APP_ROUTES, SUPPORTED_LANGUAGES } from '../constants';
 import { getVisiblePicks } from '../data/picks';
+import { useStore } from '../store/useStore';
+import { UiVariant } from '../types';
+
+const UI_VARIANTS: UiVariant[] = ['classic', 'deck'];
 import CsvExport from '@/components/CsvExport';
 import CsvImport from '@/components/CsvImport';
 
 const SettingsPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const uiVariant = useStore((state) => state.uiVariant);
+  const setUiVariant = useStore((state) => state.setUiVariant);
   const hasPicks = getVisiblePicks({ language: i18n.resolvedLanguage ?? i18n.language }).length > 0;
 
   const handleLanguageChange = (langCode: string) => {
@@ -81,6 +87,34 @@ const SettingsPage: React.FC = () => {
             </div>
           </section>
         </div>
+        <div className="bg-surface/30 p-6 rounded-3xl border border-surface">
+          <section>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-9 h-9 rounded-xl bg-accent/15 text-accent flex items-center justify-center border border-accent/30">
+                <Palette className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h2 className="text-xl font-semibold tracking-tight text-text">
+                {t('settings.appearance.title')}
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:gap-3">
+              {UI_VARIANTS.map((variant) => (
+                <button
+                  key={variant}
+                  onClick={() => setUiVariant(variant)}
+                  aria-pressed={uiVariant === variant}
+                  className={`px-1 py-3 sm:p-4 rounded-xl border transition-all text-center font-bold text-sm sm:text-base ${uiVariant === variant
+                    ? 'bg-accent text-warm border-accent shadow-md'
+                    : 'bg-surface hover:bg-surface/80 border-transparent text-text hover:shadow-sm'
+                    }`}
+                >
+                  {t(`settings.appearance.${variant}`)}
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+
         {hasPicks && (
           <Link
             to={APP_ROUTES.PICKS}

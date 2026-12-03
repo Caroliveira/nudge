@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { APP_ROUTES } from '../constants';
+import { useStore } from '../store/useStore';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -13,6 +14,12 @@ const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const location = useLocation();
   const routesWithoutGear: string[] = [APP_ROUTES.SETTINGS, APP_ROUTES.PICKS, APP_ROUTES.PRIVACY];
   const isSettingsPage = routesWithoutGear.includes(location.pathname);
+  const uiVariant = useStore((state) => state.uiVariant);
+
+  // Palette and fonts follow Settings > Appearance (see the variables in index.css).
+  useLayoutEffect(() => {
+    document.documentElement.dataset.ui = uiVariant;
+  }, [uiVariant]);
 
   return (
     <main className="min-h-dvh w-full flex flex-col items-center justify-center bg-warm px-4 py-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] select-none overflow-x-hidden relative">

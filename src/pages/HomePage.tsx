@@ -7,13 +7,16 @@ import EffortSelector from '../components/EffortSelector';
 import TotalVictory from '../components/TotalVictory';
 import { APP_ROUTES } from '../constants';
 import AddFirstTask from '@/components/AddFirstTask';
+import DeckHome from '@/components/deck/DeckHome';
 
 const HomePage: React.FC = () => {
   const { t } = useTranslation();
-  const { tasks } = useStore();
+  const { tasks, uiVariant } = useStore();
   const { totalIncomplete } = useTaskAvailability();
 
   if (tasks.length === 0) return <AddFirstTask />;
+
+  if (uiVariant === 'deck') return <DeckHome />;
 
   if (totalIncomplete === 0) return <TotalVictory />;
 

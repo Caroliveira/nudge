@@ -247,6 +247,11 @@ export const pt = {
     },
     report: {
       today: "Hoje",
+      ideal: "Ideal: {{count}} por dia",
+      idealLabel: "Ideal: {{count}} carta por dia para manter os montes em dia",
+      idealLabel_other: "Ideal: {{count}} cartas por dia para manter os montes em dia",
+      allSet: "Tudo em dia",
+      allSetLabel: "Tudo em dia por hoje",
       noneToday: "Nenhuma carta feita hoje.",
       cardsDone: "carta feita",
       cardsDone_other: "cartas feitas",

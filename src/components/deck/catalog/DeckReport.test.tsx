@@ -36,6 +36,24 @@ describe('DeckReport', () => {
     expect(legendCount('Média')).toBeUndefined();
   });
 
+  it('shows the daily ideal beside "Hoje", and a check once today got there', () => {
+    useStore.setState({ tasks: tasks.map((task) => ({ ...task, isCompleted: false, lastCompletedAt: undefined })) });
+    const { unmount } = render(<DeckReport />);
+    // Every day + every week ≈ 1.1 a day
+    expect(screen.getByTestId('ideal-tag')).toHaveTextContent('Ideal: 1 por dia');
+    unmount();
+
+    useStore.setState({ tasks });
+    render(<DeckReport />);
+    expect(screen.getByTestId('ideal-tag')).toHaveTextContent('Tudo em dia');
+  });
+
+  it('leaves the ideal out when no card comes back', () => {
+    useStore.setState({ tasks: tasks.filter((task) => task.recurrenceUnit === 'none') });
+    render(<DeckReport />);
+    expect(screen.queryByTestId('ideal-tag')).not.toBeInTheDocument();
+  });
+
   it('undoes a card done today', () => {
     render(<DeckReport />);
 

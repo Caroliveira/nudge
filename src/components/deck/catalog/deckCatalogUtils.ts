@@ -22,6 +22,21 @@ export function getCardState(task: Task, now: Date = new Date()): CardState {
 export const daysSinceDone = (task: Task, now: Date = new Date()) =>
   task.lastCompletedAt === undefined ? undefined : Math.max(1, differenceInCalendarDays(now, task.lastCompletedAt));
 
+const DAYS_PER_UNIT: Record<Exclude<RecurrenceUnit, 'none'>, number> = { days: 1, weeks: 7, months: 30.4, years: 365 };
+
+/**
+ * About how many cards a day keep every deck up to date: each card that comes back adds 1 ÷ its interval in days
+ * (a weekly card adds 1/7). One-time cards add nothing. Undefined when no card comes back.
+ */
+export function dailyIdeal(tasks: Task[]): number | undefined {
+  const perDay = tasks.reduce((sum, task) => {
+    if (isOneTimeTask(task)) return sum;
+    const unit = task.recurrenceUnit as Exclude<RecurrenceUnit, 'none'>;
+    return sum + 1 / (Math.max(1, task.recurrenceInterval ?? 1) * DAYS_PER_UNIT[unit]);
+  }, 0);
+  return perDay > 0 ? Math.max(1, Math.round(perDay)) : undefined;
+}
+
 export type CardFilter = 'all' | 'deck' | 'done' | 'today';
 export const CARD_FILTERS: CardFilter[] = ['all', 'deck', 'done', 'today'];
 

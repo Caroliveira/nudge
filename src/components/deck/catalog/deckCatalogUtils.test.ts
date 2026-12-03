@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { addDays, subDays } from 'date-fns';
 import { EffortLevel, Task } from '../../../types';
-import { getCardState, matchesFilter, normalizeText, recurrenceText } from './deckCatalogUtils';
+import { dailyIdeal, getCardState, matchesFilter, normalizeText, recurrenceText } from './deckCatalogUtils';
 
 const now = new Date(2026, 11, 3, 12);
 const base: Task = { id: 't', title: 'Regar', level: EffortLevel.LOW, recurrenceUnit: 'days', recurrenceInterval: 2 };
@@ -54,5 +54,26 @@ describe('recurrenceText', () => {
 describe('normalizeText', () => {
   it('ignores accents and case', () => {
     expect(normalizeText('Média')).toBe('media');
+  });
+});
+
+describe('dailyIdeal', () => {
+  const card = (id: string, recurrenceUnit: Task['recurrenceUnit'], recurrenceInterval = 1): Task =>
+    ({ id, title: id, level: EffortLevel.LOW, recurrenceUnit, recurrenceInterval });
+
+  it('adds 1 ÷ the interval in days of each card that comes back', () => {
+    // 1 + 1 + 0.5 + 1/7 + 1/7 + 1/14 ≈ 2.9
+    expect(dailyIdeal([
+      card('a', 'days'), card('b', 'days'), card('c', 'days', 2),
+      card('d', 'weeks'), card('e', 'weeks'), card('f', 'weeks', 2), card('g', 'none'),
+    ])).toBe(3);
+  });
+
+  it('is at least 1 when some card comes back', () => {
+    expect(dailyIdeal([card('a', 'months')])).toBe(1);
+  });
+
+  it('is undefined when no card comes back', () => {
+    expect(dailyIdeal([card('a', 'none'), { ...card('b', 'none'), recurrenceUnit: undefined }])).toBeUndefined();
   });
 });

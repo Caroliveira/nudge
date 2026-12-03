@@ -7,17 +7,37 @@ import { useCatalogStats } from '../../../hooks/useCatalogStats';
 import { useTaskActions } from '../../../hooks/useTaskActions';
 import { Task } from '../../../types';
 import { DECK_COLORS, DECK_KEYS, DECK_LEVELS } from '../deckConfig';
-import { recurrenceText } from './deckCatalogUtils';
+import { dailyIdeal, recurrenceText } from './deckCatalogUtils';
 
 /** Cards listed in "Today" before a "Ver mais". */
 const TODAY_MAX_CARDS = 5;
 
-const Panel: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+const Panel: React.FC<{ title: string; aside?: React.ReactNode; children: React.ReactNode }> = ({ title, aside, children }) => (
   <section className="bg-white rounded-2xl p-5 shadow-sm flex flex-col gap-4">
-    <h2 className="text-base font-bold text-text">{title}</h2>
+    <div className="flex items-center justify-between gap-3">
+      <h2 className="text-base font-bold text-text">{title}</h2>
+      {aside}
+    </div>
     {children}
   </section>
 );
+
+/** Beside "Hoje": about how many cards a day keep the decks up to date, and a check once today got there. */
+const IdealTag: React.FC<{ ideal: number; done: number }> = ({ ideal, done }) => {
+  const reached = done >= ideal;
+  return (
+    <span
+      data-testid="ideal-tag"
+      aria-label={reached ? t('deck.report.allSetLabel') : t('deck.report.idealLabel', { count: ideal })}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${
+        reached ? 'bg-success/12 text-success' : 'bg-warm text-soft'
+      }`}
+    >
+      {reached && <Check className="w-3.5 h-3.5" strokeWidth={3} aria-hidden="true" />}
+      {reached ? t('deck.report.allSet') : t('deck.report.ideal', { count: ideal })}
+    </span>
+  );
+};
 
 /** The report in the deck look: today's pile, the streak and how full each deck is. */
 const DeckReport: React.FC = () => {
@@ -44,10 +64,14 @@ const DeckReport: React.FC = () => {
     .sort((a, b) => (b.lastCompletedAt ?? 0) - (a.lastCompletedAt ?? 0));
   const shown = showAll ? doneToday : doneToday.slice(0, TODAY_MAX_CARDS);
   const levelsToday = DECK_LEVELS.filter((level) => stats.effortDist[level] > 0);
+  const ideal = dailyIdeal(tasks);
 
   return (
     <div className="flex flex-col gap-4 pb-4">
-      <Panel title={t('deck.report.today')}>
+      <Panel
+        title={t('deck.report.today')}
+        aside={ideal !== undefined && <IdealTag ideal={ideal} done={doneToday.length} />}
+      >
         {doneToday.length === 0 ? (
           <p className="text-sm text-soft">{t('deck.report.noneToday')}</p>
         ) : (

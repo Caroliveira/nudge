@@ -1,7 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { Upload } from 'lucide-react';
+import { FileDown, Upload } from 'lucide-react';
+import SettingsRow from './SettingsRow';
 import Papa from 'papaparse';
-import { useTranslation } from 'react-i18next';
+import { t } from '@/text';
 import { CsvTaskRow } from '../types';
 import { useStore } from '../store/useStore';
 import { IMPORT_CONFIG } from '../constants';
@@ -9,7 +10,6 @@ import { validateHeaders, processImportedTasks } from '../utils/csvUtils';
 
 
 const CsvImport: React.FC = () => {
-  const { t } = useTranslation();
   const { tasks, addTask } = useStore();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [importStatus, setImportStatus] = useState<string | null>(null);
@@ -75,30 +75,23 @@ const CsvImport: React.FC = () => {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', 'nudge_template.csv');
+    link.setAttribute('download', 'nudge_exemplo.csv');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
+  // Two rows of the list: bring cards in from a file, and the example file to fill in.
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
+    <>
+      <li>
+        <SettingsRow
+          icon={Upload}
+          title={t('import.button')}
+          description={t('import.description')}
           onClick={() => fileInputRef.current?.click()}
-          className="flex-1 py-3 px-4 bg-surface/40 border border-surface rounded-xl text-soft hover:bg-surface hover:text-text transition-all text-sm flex items-center justify-center gap-2"
-        >
-          <Upload className="w-4 h-4" />
-          {t('import.button')}
-        </button>
-        <button
-          type="button"
-          onClick={downloadTemplate}
-          className="py-3 px-4 text-soft hover:text-accent transition-all text-xs underline underline-offset-4"
-        >
-          {t('import.template')}
-        </button>
+        />
+        {importStatus && <p className="pl-16 pr-4 pb-3 -mt-1.5 text-sm text-accent font-medium" role="status">{importStatus}</p>}
         <input
           type="file"
           ref={fileInputRef}
@@ -107,11 +100,16 @@ const CsvImport: React.FC = () => {
           className="hidden"
           aria-label={t('import.ariaLabel')}
         />
-      </div>
-      {importStatus && (
-        <p className="text-center text-accent text-sm font-medium animate-pulse">{importStatus}</p>
-      )}
-    </div>
+      </li>
+      <li>
+        <SettingsRow
+          icon={FileDown}
+          title={t('import.template')}
+          description={t('import.templateDescription')}
+          onClick={downloadTemplate}
+        />
+      </li>
+    </>
   );
 };
 

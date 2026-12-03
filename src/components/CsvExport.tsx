@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
+import SettingsRow from './SettingsRow';
 import Papa from 'papaparse';
-import { useTranslation } from 'react-i18next';
+import { t } from '@/text';
 import { useStore } from '../store/useStore';
 import { IMPORT_CONFIG } from '../constants';
 
 const CsvExport: React.FC = () => {
-  const { t } = useTranslation();
   const { tasks } = useStore();
   const [exportStatus, setExportStatus] = useState<string | null>(null);
 
@@ -54,22 +54,17 @@ const CsvExport: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={handleExportCSV}
-          className="flex-1 py-3 px-4 bg-surface/40 border border-surface rounded-xl text-soft hover:bg-surface hover:text-text transition-all text-sm flex items-center justify-center gap-2"
-          aria-label={t('export.ariaLabel')}
-        >
-          <Download className="w-4 h-4" />
-          {t('export.button')}
-        </button>
-      </div>
-      {exportStatus && (
-        <p className="text-center text-accent text-sm font-medium animate-pulse">{exportStatus}</p>
-      )}
-    </div>
+    <li>
+      <SettingsRow
+        icon={Download}
+        title={t('export.button')}
+        description={t(tasks.length === 0 ? 'export.empty' : 'export.description')}
+        onClick={handleExportCSV}
+        disabled={tasks.length === 0}
+        ariaLabel={t('export.ariaLabel')}
+      />
+      {exportStatus && <p className="pl-16 pr-4 pb-3 -mt-1.5 text-sm text-accent font-medium" role="status">{exportStatus}</p>}
+    </li>
   );
 };
 

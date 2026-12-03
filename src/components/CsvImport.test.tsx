@@ -36,8 +36,8 @@ describe('CsvImport', () => {
 
   it('renders import button and template link', () => {
     render(<CsvImport />);
-    expect(screen.getByText('Import CSV')).toBeInTheDocument();
-    expect(screen.getByText('Get CSV Template')).toBeInTheDocument();
+    expect(screen.getByText('Trazer cartas de um arquivo')).toBeInTheDocument();
+    expect(screen.getByText('Baixar exemplo')).toBeInTheDocument();
   });
 
   it('handles file selection and adds tasks on success', async () => {
@@ -45,7 +45,7 @@ describe('CsvImport', () => {
     render(<CsvImport />);
 
     const file = new File(['content'], 'tasks.csv', { type: 'text/csv' });
-    const input = screen.getByLabelText('Import CSV file');
+    const input = screen.getByLabelText('Importar arquivo CSV');
 
     (Papa.parse as any).mockImplementation((file: any, config: any) => {
       expect(file).toBeDefined();
@@ -70,7 +70,7 @@ describe('CsvImport', () => {
         recurrenceInterval: 1,
         recurrenceUnit: 'days'
       }));
-      expect(screen.getByText(/Successfully imported 1 tasks/)).toBeInTheDocument();
+      expect(screen.getByText(/1 carta importada/)).toBeInTheDocument();
     });
   });
 
@@ -79,7 +79,7 @@ describe('CsvImport', () => {
     render(<CsvImport />);
 
     const file = new File(['content'], 'tasks.csv', { type: 'text/csv' });
-    const input = screen.getByLabelText('Import CSV file');
+    const input = screen.getByLabelText('Importar arquivo CSV');
 
     (Papa.parse as any).mockImplementation((file: any, config: any) => {
       config.complete({
@@ -93,7 +93,7 @@ describe('CsvImport', () => {
     await user.upload(input, file);
 
     await waitFor(() => {
-      expect(screen.getByText(/Invalid CSV format/)).toBeInTheDocument();
+      expect(screen.getByText(/Formato CSV inválido/)).toBeInTheDocument();
       expect(mockAddTask).not.toHaveBeenCalled();
     });
   });
@@ -103,7 +103,7 @@ describe('CsvImport', () => {
     render(<CsvImport />);
 
     const file = new File(['content'], 'tasks.csv', { type: 'text/csv' });
-    const input = screen.getByLabelText('Import CSV file');
+    const input = screen.getByLabelText('Importar arquivo CSV');
 
     (Papa.parse as any).mockImplementation((file: any, config: any) => {
       if (config.error) config.error({ message: 'Malformed CSV' });
@@ -119,7 +119,7 @@ describe('CsvImport', () => {
     await user.upload(input, file);
 
     await waitFor(() => {
-      expect(screen.getByText(/Import failed: Malformed CSV/)).toBeInTheDocument();
+      expect(screen.getByText(/Falha na importação: Malformed CSV/)).toBeInTheDocument();
       expect(mockAddTask).not.toHaveBeenCalled();
     });
   });
@@ -129,7 +129,7 @@ describe('CsvImport', () => {
     render(<CsvImport />);
 
     const file = new File(['content'], 'tasks.csv', { type: 'text/csv' });
-    const input = screen.getByLabelText('Import CSV file');
+    const input = screen.getByLabelText('Importar arquivo CSV');
 
     (Papa.parse as any).mockImplementation((file: any, config: any) => {
       config.complete({
@@ -140,12 +140,12 @@ describe('CsvImport', () => {
 
     fireEvent.change(input, { target: { files: [file] } });
 
-    expect(screen.getByText(/Successfully imported/)).toBeInTheDocument();
+    expect(screen.getByText(/importada/)).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(IMPORT_CONFIG.STATUS_MESSAGE_DURATION_MS);
     });
 
-    expect(screen.queryByText(/Successfully imported/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/importada/)).not.toBeInTheDocument();
   });
 });

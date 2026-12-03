@@ -11,6 +11,7 @@ describe('useStore', () => {
       currentStreak: 0,
       bestStreak: 0,
       streakLastUpdatedAt: undefined,
+      streakBeforeToday: undefined,
     });
     vi.clearAllMocks();
   });
@@ -41,12 +42,6 @@ describe('useStore', () => {
     expect(useStore.getState().bestStreak).toBe(7);
   });
 
-  it('switches between the classic and deck looks', () => {
-    useStore.setState({ uiVariant: 'classic' });
-    useStore.getState().setUiVariant('deck');
-    expect(useStore.getState().uiVariant).toBe('deck');
-  });
-
   it('records task completions in the streak state', () => {
     useStore.getState().recordTaskCompletion(new Date('2024-01-01T12:00:00Z').getTime());
     useStore.getState().recordTaskCompletion(new Date('2024-01-02T12:00:00Z').getTime());
@@ -62,6 +57,30 @@ describe('useStore', () => {
 
     expect(useStore.getState().currentStreak).toBe(1);
     expect(useStore.getState().bestStreak).toBe(1);
+  });
+
+  it('takes the day back out of the streak when its only card is undone', () => {
+    const yesterday = new Date('2024-01-01T12:00:00Z').getTime();
+    const today = new Date('2024-01-02T12:00:00Z').getTime();
+    useStore.getState().recordTaskCompletion(yesterday);
+    useStore.setState({ tasks: [{ id: 'a', title: 'A', level: EffortLevel.LOW, isCompleted: true, lastCompletedAt: today }] });
+    useStore.getState().recordTaskCompletion(today);
+    expect(useStore.getState()).toMatchObject({ currentStreak: 2, bestStreak: 2 });
+
+    useStore.setState({ tasks: [{ id: 'a', title: 'A', level: EffortLevel.LOW, isCompleted: false }] });
+    useStore.getState().undoTaskCompletion(today);
+
+    expect(useStore.getState()).toMatchObject({ currentStreak: 1, bestStreak: 1, streakLastUpdatedAt: yesterday });
+  });
+
+  it('keeps the day in the streak while another card of that day is still done', () => {
+    const today = new Date('2024-01-02T12:00:00Z').getTime();
+    useStore.getState().recordTaskCompletion(today);
+    useStore.setState({ tasks: [{ id: 'b', title: 'B', level: EffortLevel.LOW, isCompleted: true, lastCompletedAt: today }] });
+
+    useStore.getState().undoTaskCompletion(today);
+
+    expect(useStore.getState()).toMatchObject({ currentStreak: 1, streakLastUpdatedAt: today });
   });
 
   it('adds a task correctly', () => {

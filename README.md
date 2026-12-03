@@ -20,7 +20,6 @@ distribuído como aplicativo Android via **Trusted Web Activity (TWA)**.
 -   Experiência mobile-first
 -   Instalação como aplicativo no Android
 -   Suporte offline (PWA)
--   Internacionalização (i18n)
 
 ------------------------------------------------------------------------
 
@@ -32,7 +31,6 @@ distribuído como aplicativo Android via **Trusted Web Activity (TWA)**.
 -   **React Router v7**
 -   **Tailwind CSS**
 -   **Framer Motion**
--   **i18next** (internacionalização)
 -   **Vitest + Testing Library**
 -   **vite-plugin-pwa**
 -   **Bubblewrap (TWA Android)**

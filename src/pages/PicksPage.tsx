@@ -1,8 +1,9 @@
 import React from 'react';
-import { ArrowLeft, ExternalLink, Gift } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import { getVisiblePicks, localize, type CreatorPick } from '../data/picks';
+import { ExternalLink } from 'lucide-react';
+import { t } from '@/text';
+import { APP_ROUTES } from '../constants';
+import PageHeader from '../components/PageHeader';
+import { getVisiblePicks, type CreatorPick } from '../data/picks';
 
 /** Renders `**text**` as bold. Everything stays plain React text, so nothing is parsed as HTML. */
 const withEmphasis = (text: string): React.ReactNode[] =>
@@ -21,71 +22,43 @@ interface PicksPageProps {
 }
 
 const PicksPage: React.FC<PicksPageProps> = ({ picks: picksOverride }) => {
-  const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
-  const language = i18n.resolvedLanguage ?? i18n.language;
-  const picks = picksOverride ?? getVisiblePicks({ language });
+  const picks = picksOverride ?? getVisiblePicks();
 
   return (
-    <section className="w-full max-w-2xl mx-auto p-6 fade-in flex flex-col min-h-[85dvh]">
-      <header className="flex justify-between items-center mb-4 gap-4">
-        <h1 className="text-3xl serif text-text">{t('picks.title')}</h1>
-        <nav aria-label={t('aria.backNavigation')}>
-          <button
-            onClick={() => navigate(-1)}
-            className="text-soft hover:text-accent transition-colors flex items-center gap-2 group"
-          >
-            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-            <span className="underline underline-offset-4">{t('picks.back')}</span>
-          </button>
-        </nav>
-      </header>
+    <section className="w-full max-w-2xl mx-auto self-start min-h-[calc(100dvh-2rem)] pt-4 pb-6 fade-in flex flex-col">
+      <PageHeader title={t('picks.title')} backTo={APP_ROUTES.SETTINGS} withIcons={false} />
 
-      <p className="text-soft mb-6 leading-relaxed">{t('picks.subtitle')}</p>
+      <p className="text-soft leading-relaxed mb-6 -mt-2">
+        {t('picks.subtitle')} {t('picks.shortDisclosure')}
+      </p>
 
       {picks.length === 0 ? (
-        <div className="bg-surface/30 p-8 rounded-3xl border border-surface text-center text-soft">
-          {t('picks.empty')}
-        </div>
+        <p className="bg-white rounded-2xl shadow-sm p-6 text-center text-soft">{t('picks.empty')}</p>
       ) : (
-        <ul className="space-y-4">
+        <ul className="flex flex-col gap-3">
           {picks.map((pick) => (
-            <li
-              key={pick.id}
-              className="bg-surface/30 p-5 rounded-3xl border border-surface flex flex-col gap-3"
-            >
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 shrink-0 rounded-xl bg-accent/15 text-accent flex items-center justify-center border border-accent/30">
-                  <Gift className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="text-lg font-semibold tracking-tight text-text">
-                    {localize(pick.headline ?? pick.title, language)}
-                    {pick.example && (
-                      <span className="ml-2 align-middle text-[10px] uppercase tracking-widest text-soft border border-soft/40 rounded-full px-2 py-0.5">
-                        {t('picks.exampleBadge')}
-                      </span>
-                    )}
-                  </h2>
-                  {pick.headline && (
-                    <p className="text-xs uppercase tracking-wide text-accent font-medium mt-0.5">
-                      {localize(pick.title, language)}
-                    </p>
+            <li key={pick.id} className="bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-3">
+              <div>
+                <h2 className="text-lg font-semibold tracking-tight text-text leading-snug">
+                  {pick.headline ?? pick.title}
+                  {pick.example && (
+                    <span className="ml-2 align-middle text-[10px] uppercase tracking-widest text-soft border border-soft/40 rounded-full px-2 py-0.5">
+                      {t('picks.exampleBadge')}
+                    </span>
                   )}
-                  {pick.note && (
-                    <p className="text-sm text-soft mt-2 leading-relaxed">
-                      {withEmphasis(localize(pick.note, language))}
-                    </p>
-                  )}
-                </div>
+                </h2>
+                {pick.headline && <p className="text-sm text-soft mt-0.5">{pick.title}</p>}
+                {pick.note && (
+                  <p className="text-sm text-text/80 mt-3 leading-relaxed">{withEmphasis(pick.note)}</p>
+                )}
               </div>
               <a
                 href={pick.url}
                 target="_blank"
                 rel="sponsored noopener noreferrer"
-                className="self-start inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-accent text-warm hover:bg-accent/90 transition-all text-sm font-medium shadow-sm"
+                className="self-start inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-warm hover:bg-accent/90 transition-colors text-sm font-medium"
               >
-                <span>{t('picks.open', { store: pick.store })}</span>
+                <span>{t(pick.storeIsMasculine ? 'picks.openMasc' : 'picks.open', { store: pick.store })}</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 <span className="sr-only">{t('picks.opensInNewTab')}</span>
               </a>

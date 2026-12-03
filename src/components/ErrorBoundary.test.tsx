@@ -26,14 +26,14 @@ describe('ErrorBoundary', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText('Something Went Wrong')).toBeInTheDocument();
+    expect(screen.getByText('Algo inesperado aconteceu')).toBeInTheDocument();
     expect(
-      screen.getByText('A momentary error occurred while loading this page. You can try again or return home.'),
+      screen.getByText('Um erro momentâneo ocorreu ao carregar a página. Você pode tentar novamente ou retornar ao início.'),
     ).toBeInTheDocument();
     expect(consoleErrorSpy).toHaveBeenCalledWith('Unhandled application error:', expect.any(Error));
 
     shouldThrow = false;
-    fireEvent.click(screen.getByRole('button', { name: /Try Again/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Tentar novamente/i }));
 
     expect(screen.getByText('Recovered content')).toBeInTheDocument();
   });
@@ -48,7 +48,7 @@ describe('ErrorBoundary', () => {
         </ErrorBoundary>
       </MemoryRouter>,
     );
-    expect(screen.getByText('Something Went Wrong')).toBeInTheDocument();
+    expect(screen.getByText('Algo inesperado aconteceu')).toBeInTheDocument();
 
     shouldThrow = false;
     rerender(

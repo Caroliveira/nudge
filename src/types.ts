@@ -8,9 +8,6 @@ export enum EffortLevel {
 export type RecurrenceUnit = 'days' | 'weeks' | 'months' | 'years' | 'none';
 export type RecurringUnit = Exclude<RecurrenceUnit, 'none'>;
 
-/** Which home/task look is active: today's screens or the card-deck one. */
-export type UiVariant = 'classic' | 'deck';
-
 export interface Task {
   id: string;
   title: string;
@@ -22,6 +19,12 @@ export interface Task {
   nextAvailableAt?: number;
 }
 
+export interface StreakSnapshot {
+  currentStreak: number;
+  bestStreak: number;
+  streakLastUpdatedAt?: number;
+}
+
 export interface StoreState {
   // State
   tasks: Task[];
@@ -30,20 +33,24 @@ export interface StoreState {
   currentStreak: number;
   bestStreak: number;
   streakLastUpdatedAt?: number;
-  uiVariant: UiVariant;
+  /** The streak as it was before the first card of the day, so undoing that day can put it back. */
+  streakBeforeToday?: StreakSnapshot;
 
   // Actions
   setTasks: (tasks: Task[]) => void;
   setCurrentTask: (task: Task | null) => void;
   setSelectedLevel: (level: EffortLevel | null) => void;
   setBestStreak: (bestStreak: number) => void;
-  setUiVariant: (uiVariant: UiVariant) => void;
   recordTaskCompletion: (completedAt?: number) => void;
+  /** After a card is undone: if no card is left done that day, the day stops counting in the streak. */
+  undoTaskCompletion: (now?: number) => void;
 
   addTask: (task: Task) => void;
   updateTask: (id: string, updates: Partial<Omit<Task, 'id'>>) => void;
   deleteTask: (id: string) => void;
   refreshRecurringTasks: () => void;
+  /** Every card and the streak, gone. */
+  resetAll: () => void;
 }
 
 export interface CsvTaskRow {

@@ -3,18 +3,20 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import AppLayout from './components/AppLayout';
 import ErrorBoundary from './components/ErrorBoundary';
 const HomePage = lazy(() => import('./pages/HomePage'));
-const TaskPage = lazy(() => import('./pages/TaskPage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
+const ReportPage = lazy(() => import('./pages/ReportPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const PicksPage = lazy(() => import('./pages/PicksPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 import { APP_ROUTES } from './constants';
 import { useStore } from './store/useStore';
+import { useScrollToTop } from './hooks/useScrollToTop';
 
 const App: React.FC = () => {
   const { refreshRecurringTasks } = useStore();
   const location = useLocation();
+  useScrollToTop();
 
   useEffect(() => {
     refreshRecurringTasks();
@@ -23,11 +25,11 @@ const App: React.FC = () => {
   return (
     <AppLayout>
       <ErrorBoundary resetKey={location.pathname}>
-        <Suspense fallback={<div className="flex h-full items-center justify-center p-4">Loading...</div>}>
+        <Suspense fallback={<div className="flex h-full items-center justify-center p-4">Carregando...</div>}>
           <Routes>
             <Route path={APP_ROUTES.HOME} element={<HomePage />} />
-            <Route path={APP_ROUTES.TASK} element={<TaskPage />} />
             <Route path={APP_ROUTES.CATALOG} element={<CatalogPage />} />
+            <Route path={APP_ROUTES.REPORT} element={<ReportPage />} />
             <Route path={APP_ROUTES.SETTINGS} element={<SettingsPage />} />
             <Route path={APP_ROUTES.PICKS} element={<PicksPage />} />
             <Route path={APP_ROUTES.PRIVACY} element={<PrivacyPage />} />

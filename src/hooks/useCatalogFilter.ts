@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { Task } from '../types';
 
-export type CatalogView = 'tasks' | 'report';
 
 export function useCatalogFilter(tasks: Task[]) {
   const sortedTasks = useMemo(() => {

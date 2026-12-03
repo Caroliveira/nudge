@@ -8,11 +8,17 @@ export { isTaskAvailable };
 
 export function useTaskAvailability() {
   const tasks = useStore((state) => state.tasks);
-  const { availableCounts, totalIncomplete, nextRefreshDays } = useMemo(() => {
+  const { availableCounts, totalIncomplete, nextRefreshDays, nextRefreshByLevel } = useMemo(() => {
     const counts = {
       [EffortLevel.LOW]: 0,
       [EffortLevel.MEDIUM]: 0,
       [EffortLevel.HIGH]: 0,
+    };
+    // Days until a done card of each level comes back (null: none will come back on its own).
+    const byLevel: Record<EffortLevel, number | null> = {
+      [EffortLevel.LOW]: null,
+      [EffortLevel.MEDIUM]: null,
+      [EffortLevel.HIGH]: null,
     };
     let total = 0;
     let minDays = Infinity;
@@ -31,6 +37,9 @@ export function useTaskAvailability() {
         hasRecurring = true;
         const diff = differenceInCalendarDays(task.nextAvailableAt, now);
         if (diff < minDays) minDays = diff;
+        const days = Math.max(1, diff);
+        const current = byLevel[task.level];
+        if (current === null || days < current) byLevel[task.level] = days;
       }
     }
 
@@ -39,9 +48,10 @@ export function useTaskAvailability() {
     return { 
       availableCounts: counts, 
       totalIncomplete: total,
-      nextRefreshDays: refreshDays
+      nextRefreshDays: refreshDays,
+      nextRefreshByLevel: byLevel,
     };
   }, [tasks]);
 
-  return { isTaskAvailable, availableCounts, totalIncomplete, nextRefreshDays };
+  return { isTaskAvailable, availableCounts, totalIncomplete, nextRefreshDays, nextRefreshByLevel };
 }

@@ -1,57 +1,36 @@
 import { describe, it, expect, vi } from 'vitest';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { render, screen } from '@testing-library/react';
 import CatalogPage from './CatalogPage';
 
-vi.mock('../hooks/useTaskActions', () => ({
-  useTaskActions: () => ({
-    backToSelection: vi.fn(),
-  }),
+vi.mock('../components/deck/catalog/DeckCards', () => ({
+  default: () => <div data-testid="cards">Cards</div>,
 }));
 
-vi.mock('../components/CatalogTasks', () => ({
-  default: () => <div data-testid="catalog-tasks-panel">Tasks Panel</div>,
-}));
+const renderAt = (url: string) =>
+  render(
+    <MemoryRouter initialEntries={[url]}>
+      <Routes>
+        <Route path="/" element={<p>Home</p>} />
+        <Route path="/catalog" element={<CatalogPage />} />
+        <Route path="/report" element={<p>Report page</p>} />
+      </Routes>
+    </MemoryRouter>,
+  );
 
-vi.mock('../components/CatalogReport', () => ({
-  default: () => <div data-testid="catalog-report">Report</div>,
-}));
+describe('CatalogPage', () => {
+  it('shows the cards under a one-line header that goes back home', () => {
+    renderAt('/catalog');
 
-describe('CatalogPage query-tab sync', () => {
-  const LocationSearch = () => {
-    const location = useLocation();
-    return <div data-testid="location-search">{location.search}</div>;
-  };
-
-  it('starts in report view from URL query', () => {
-    render(
-      <MemoryRouter initialEntries={['/catalog?view=report']}>
-        <Routes>
-          <Route path="/catalog" element={<><CatalogPage /><LocationSearch /></>} />
-        </Routes>
-      </MemoryRouter>
-    );
-
-    expect(screen.getByTestId('catalog-report')).toBeInTheDocument();
-    expect(screen.queryByTestId('catalog-tasks-panel')).not.toBeInTheDocument();
-    expect(screen.getByTestId('location-search')).toHaveTextContent('?view=report');
+    expect(screen.getByRole('heading', { level: 1, name: 'Cartas' })).toBeInTheDocument();
+    expect(screen.getByTestId('cards')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Voltar' })).toHaveAttribute('href', '/');
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
   });
 
-  it('updates URL and content when switching tabs', () => {
-    render(
-      <MemoryRouter initialEntries={['/catalog']}>
-        <Routes>
-          <Route path="/catalog" element={<><CatalogPage /><LocationSearch /></>} />
-        </Routes>
-      </MemoryRouter>
-    );
+  it('sends the old report link to the report page', () => {
+    renderAt('/catalog?view=report');
 
-    fireEvent.click(screen.getByRole('tab', { name: /report/i }));
-    expect(screen.getByTestId('catalog-report')).toBeInTheDocument();
-    expect(screen.getByTestId('location-search')).toHaveTextContent('?view=report');
-
-    fireEvent.click(screen.getByRole('tab', { name: /tasks/i }));
-    expect(screen.getByTestId('catalog-tasks-panel')).toBeInTheDocument();
-    expect(screen.getByTestId('location-search')).toHaveTextContent('');
+    expect(screen.getByText('Report page')).toBeInTheDocument();
   });
 });

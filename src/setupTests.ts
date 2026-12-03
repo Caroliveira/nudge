@@ -1,6 +1,5 @@
 import '@testing-library/jest-dom';
 import { vi } from 'vitest';
-import en from './locales/en.json';
 
 if (!global.crypto) {
   Object.defineProperty(global, 'crypto', {
@@ -12,48 +11,3 @@ if (!global.crypto) {
 
 window.HTMLElement.prototype.scrollIntoView = vi.fn();
 
-// Mock i18next
-vi.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, options?: any) => {
-      const keys = key.split('.');
-      let value: any = en;
-      for (const k of keys) {
-        value = value?.[k];
-      }
-
-      // Handle pluralization (basic)
-      if (options?.count !== undefined && typeof options.count === 'number') {
-        const suffix = options.count === 1 ? '' : '_other';
-        const pluralKey = `${key}${suffix}`;
-        // Try to find plural key in en.json
-        const pluralKeys = pluralKey.split('.');
-        let pluralValue: any = en;
-        for (const k of pluralKeys) {
-          pluralValue = pluralValue?.[k];
-        }
-        if (pluralValue) {
-          value = pluralValue;
-        }
-      }
-
-      // Handle interpolation
-      if (typeof value === 'string' && options) {
-        Object.keys(options).forEach((optKey) => {
-          value = value.replace(`{{${optKey}}}`, options[optKey]);
-        });
-      }
-
-      return value || key;
-    },
-    i18n: {
-      changeLanguage: () => new Promise(() => {}),
-      language: 'en',
-    },
-  }),
-  initReactI18next: {
-    type: '3rdParty',
-    init: () => {},
-  },
-  Trans: ({ children }: { children: React.ReactNode }) => children,
-}));

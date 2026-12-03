@@ -79,7 +79,7 @@ export const useTaskForm = ({ onSubmit, initialValues }: UseTaskFormProps) => {
       setRecurrenceUnit('none');
       setErrors({});
       setIsSuccess(false);
-    }, 1000);
+    }, 0);
   };
 
   return {

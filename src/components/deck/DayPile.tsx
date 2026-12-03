@@ -1,5 +1,8 @@
 import React, { useEffect, useMemo, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
+import { t } from '@/text';
+import { APP_ROUTES } from '../../constants';
 import { isSameDay } from 'date-fns';
 import { useStore } from '../../store/useStore';
 import { DECK_COLORS, PILE, pileOffset, pileTilt, play } from './deckConfig';
@@ -10,7 +13,6 @@ interface DayPileProps {
 
 /** The cards finished today, laid in a small pile. `ref` points at the pile area, the target of "Done". */
 const DayPile: React.FC<DayPileProps> = ({ ref }) => {
-  const { t } = useTranslation();
   const tasks = useStore((state) => state.tasks);
   const lastCardRef = useRef<HTMLDivElement>(null);
   const previousCount = useRef<number | null>(null);
@@ -36,8 +38,8 @@ const DayPile: React.FC<DayPileProps> = ({ ref }) => {
     previousCount.current = count;
   }, [count, doneToday]);
 
-  return (
-    <div className="flex flex-col items-center gap-3">
+  const content = (
+    <>
       <div ref={ref} className="relative" style={{ width: PILE.width, height: PILE.cardHeight + 8 }}>
         {doneToday.map((task, i) => (
           <div
@@ -59,8 +61,25 @@ const DayPile: React.FC<DayPileProps> = ({ ref }) => {
           </div>
         ))}
       </div>
-      <p className="text-sm text-soft">{t('deck.doneToday', { count })}</p>
-    </div>
+      <p className="flex items-center gap-0.5 text-sm text-soft group-hover:text-accent transition-colors">
+        {t('deck.doneToday', { count })}
+        <ChevronRight className="w-4 h-4" aria-hidden="true" />
+      </p>
+    </>
+  );
+
+  // Before the first card is written there is nothing to report; the pile area stays, it is where "Done" sends the card.
+  if (tasks.length === 0) return <div ref={ref} style={{ width: PILE.width, height: PILE.cardHeight + 8 }} aria-hidden="true" />;
+
+  // The pile is today's work: tapping it opens the report, which starts with "Hoje".
+  return (
+    <Link
+      to={APP_ROUTES.REPORT}
+      aria-label={t('aria.openReport', { count })}
+      className="group flex flex-col items-center gap-3 rounded-2xl px-3 pt-2 pb-1 -mx-3 -mt-2 hover:bg-surface/50 transition-colors"
+    >
+      {content}
+    </Link>
   );
 };
 

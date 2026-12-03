@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { differenceInCalendarDays, isSameDay } from 'date-fns';
+import { differenceInCalendarDays, isSameDay, subDays } from 'date-fns';
 import { StoreState } from '../types';
 import { STORAGE_KEY } from '../constants';
 
@@ -14,13 +14,15 @@ export const useStore = create<StoreState>()(
       currentStreak: 0,
       bestStreak: 0,
       streakLastUpdatedAt: undefined,
-      uiVariant: 'classic',
 
       setTasks: (tasks) => set({ tasks }),
+      resetAll: () => set({
+        tasks: [], currentTask: null, selectedLevel: null, currentStreak: 0, bestStreak: 0,
+        streakLastUpdatedAt: undefined, streakBeforeToday: undefined,
+      }),
       setCurrentTask: (currentTask) => set({ currentTask }),
       setSelectedLevel: (selectedLevel) => set({ selectedLevel }),
       setBestStreak: (bestStreak) => set({ bestStreak }),
-      setUiVariant: (uiVariant) => set({ uiVariant }),
       recordTaskCompletion: (completedAt = Date.now()) => set((state) => {
         const previousUpdate = state.streakLastUpdatedAt;
 
@@ -39,6 +41,30 @@ export const useStore = create<StoreState>()(
           currentStreak,
           bestStreak: Math.max(state.bestStreak, currentStreak),
           streakLastUpdatedAt: completedAt,
+          streakBeforeToday: {
+            currentStreak: state.currentStreak,
+            bestStreak: state.bestStreak,
+            streakLastUpdatedAt: state.streakLastUpdatedAt,
+          },
+        };
+      }),
+
+      undoTaskCompletion: (now = Date.now()) => set((state) => {
+        const updated = state.streakLastUpdatedAt;
+        if (!updated || !isSameDay(updated, now)) return {};
+        const stillDoneToday = state.tasks.some(
+          (task) => task.lastCompletedAt !== undefined && isSameDay(task.lastCompletedAt, now),
+        );
+        if (stillDoneToday) return {};
+
+        if (state.streakBeforeToday) {
+          return { ...state.streakBeforeToday, streakBeforeToday: undefined };
+        }
+        // Saved before the snapshot existed: the best guess is one day less, ending yesterday.
+        const currentStreak = Math.max(0, state.currentStreak - 1);
+        return {
+          currentStreak,
+          streakLastUpdatedAt: currentStreak > 0 ? subDays(now, 1).getTime() : undefined,
         };
       }),
 
@@ -79,7 +105,7 @@ export const useStore = create<StoreState>()(
         currentStreak: state.currentStreak,
         bestStreak: state.bestStreak,
         streakLastUpdatedAt: state.streakLastUpdatedAt,
-        uiVariant: state.uiVariant,
+        streakBeforeToday: state.streakBeforeToday,
       }),
     }
   )

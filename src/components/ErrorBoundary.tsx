@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, RotateCcw, Home } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { t } from '@/text';
 import { APP_ROUTES } from '../constants';
 
 interface ErrorViewProps {
@@ -9,7 +9,6 @@ interface ErrorViewProps {
 }
 
 export const ErrorView: React.FC<ErrorViewProps> = ({ onRetry }) => {
-  const { t } = useTranslation();
 
   return (
     <section className="min-h-[80dvh] flex flex-col items-center justify-center px-6 text-center fade-in">
@@ -19,13 +18,13 @@ export const ErrorView: React.FC<ErrorViewProps> = ({ onRetry }) => {
       <span className="text-xs uppercase tracking-widest text-red-700 font-semibold mb-2">
         {t('error.label')}
       </span>
-      <h1 className="text-3xl sm:text-4xl serif text-text mb-3">{t('error.title')}</h1>
+      <h1 className="text-3xl sm:text-4xl text-text mb-3">{t('error.title')}</h1>
       <p className="text-sm text-soft max-w-md mb-8 leading-relaxed">{t('error.subtitle')}</p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-accent text-warm hover:bg-accent/90 transition-all text-sm font-medium shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-warm hover:bg-accent/90 transition-all text-sm font-medium shadow-sm cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" />
           <span>{t('error.retry')}</span>

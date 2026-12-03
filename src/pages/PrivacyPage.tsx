@@ -1,55 +1,42 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
-import { CONTACT_EMAIL } from '../constants';
+import { Mail } from 'lucide-react';
+import { t, tList } from '@/text';
+import { APP_ROUTES, CONTACT_EMAIL } from '../constants';
+import PageHeader from '../components/PageHeader';
+import SettingsRow, { SettingsGroup } from '../components/SettingsRow';
 
 interface PolicySection {
   title: string;
   body: string;
 }
 
+/** The summary on a card (what most people read), then each section, the contact and the date. */
 const PrivacyPage: React.FC = () => {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  const sections = t('privacy.sections', { returnObjects: true }) as PolicySection[];
+  const sections = tList<PolicySection[]>('privacy.sections');
 
   return (
-    <article className="w-full max-w-2xl mx-auto p-6 fade-in flex flex-col min-h-[85dvh]">
-      <header className="flex justify-between items-start mb-2 gap-4">
-        <h1 className="text-3xl serif text-text">{t('privacy.title')}</h1>
-        <nav aria-label={t('aria.backNavigation')}>
-          <button
-            onClick={() => navigate(-1)}
-            className="text-soft hover:text-accent transition-colors flex items-center gap-2 group mt-2"
-          >
-            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-            <span className="underline underline-offset-4">{t('privacy.back')}</span>
-          </button>
-        </nav>
-      </header>
-      <p className="text-xs text-soft mb-6">{t('privacy.updated')}</p>
+    <article className="w-full max-w-2xl mx-auto self-start min-h-[calc(100dvh-2rem)] pt-4 pb-6 fade-in flex flex-col">
+      <PageHeader title={t('privacy.title')} backTo={APP_ROUTES.SETTINGS} withIcons={false} />
 
-      <p className="text-text leading-relaxed mb-6">{t('privacy.summary')}</p>
+      <p className="bg-white rounded-2xl shadow-sm p-5 text-text font-medium leading-relaxed mb-7">{t('privacy.summary')}</p>
 
-      <div className="space-y-5">
+      <div className="flex flex-col gap-6">
         {sections.map((section) => (
           <section key={section.title}>
-            <h2 className="text-lg font-semibold tracking-tight text-text mb-1">{section.title}</h2>
-            <p className="text-sm text-soft leading-relaxed">{section.body}</p>
+            <h2 className="text-lg font-semibold tracking-tight text-text mb-1.5">{section.title}</h2>
+            <p className="text-[15px] text-text/80 leading-relaxed">{section.body}</p>
           </section>
         ))}
+
         {CONTACT_EMAIL && (
-          <section>
-            <h2 className="text-lg font-semibold tracking-tight text-text mb-1">{t('privacy.contactTitle')}</h2>
-            <p className="text-sm text-soft leading-relaxed">
-              {t('privacy.contactBody')}{' '}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent underline underline-offset-4">
-                {CONTACT_EMAIL}
-              </a>
-            </p>
-          </section>
+          <SettingsGroup title={t('privacy.contactTitle')}>
+            <li>
+              <SettingsRow icon={Mail} title={CONTACT_EMAIL} description={t('privacy.contactBody')} href={`mailto:${CONTACT_EMAIL}`} />
+            </li>
+          </SettingsGroup>
         )}
+
+        <p className="text-xs text-soft">{t('privacy.updated')}</p>
       </div>
     </article>
   );

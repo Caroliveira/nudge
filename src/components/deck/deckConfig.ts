@@ -2,14 +2,14 @@ import { EffortLevel } from '../../types';
 
 export const DECK_LEVELS: EffortLevel[] = [EffortLevel.LOW, EffortLevel.MEDIUM, EffortLevel.HIGH];
 
-/** Card colour per level: the effort bar colours of the active palette (see index.css). */
+/** Card colour per level (see index.css). */
 export const DECK_COLORS: Record<EffortLevel, string> = {
-  [EffortLevel.LOW]: 'var(--nudge-effort-low-bar)',
-  [EffortLevel.MEDIUM]: 'var(--nudge-effort-medium-bar)',
-  [EffortLevel.HIGH]: 'var(--nudge-effort-high-bar)',
+  [EffortLevel.LOW]: 'var(--nudge-card-low)',
+  [EffortLevel.MEDIUM]: 'var(--nudge-card-medium)',
+  [EffortLevel.HIGH]: 'var(--nudge-card-high)',
 };
 
-/** i18n key suffix per level (`deck.level.low`, `deck.chip.low`...). */
+/** Text key suffix per level (`deck.level.low`, `deck.chip.low`...). */
 export const DECK_KEYS: Record<EffortLevel, 'low' | 'medium' | 'high'> = {
   [EffortLevel.LOW]: 'low',
   [EffortLevel.MEDIUM]: 'medium',

@@ -6,9 +6,9 @@ import DeckHome from './DeckHome';
 import { useStore } from '../../store/useStore';
 import { EffortLevel, Task } from '../../types';
 
-const water: Task = { id: 'low-1', title: 'Water plants', level: EffortLevel.LOW, recurrenceUnit: 'none' };
-const trash: Task = { id: 'low-2', title: 'Take out the recycling', level: EffortLevel.LOW, recurrenceUnit: 'none' };
-const bathroom: Task = { id: 'high-1', title: 'Clean the bathroom', level: EffortLevel.HIGH, recurrenceUnit: 'none' };
+const water: Task = { id: 'low-1', title: 'Regar as plantas', level: EffortLevel.LOW, recurrenceUnit: 'none' };
+const trash: Task = { id: 'low-2', title: 'Separar o lixo', level: EffortLevel.LOW, recurrenceUnit: 'none' };
+const bathroom: Task = { id: 'high-1', title: 'Faxina no banheiro', level: EffortLevel.HIGH, recurrenceUnit: 'weeks', recurrenceInterval: 1 };
 
 const renderHome = () =>
   render(
@@ -17,27 +17,21 @@ const renderHome = () =>
     </MemoryRouter>,
   );
 
-const lowDeck = () => screen.getByRole('button', { name: /^Low, \d+ tasks? available$/ });
+const lowDeck = () => screen.getByRole('button', { name: /^Baixa, \d+ cartas?$/ });
 
 describe('DeckHome', () => {
   beforeEach(() => {
-    useStore.setState({
-      tasks: [water, trash, bathroom],
-      currentTask: null,
-      selectedLevel: null,
-      uiVariant: 'deck',
-    });
+    useStore.setState({ tasks: [water, trash, bathroom], currentTask: null, selectedLevel: null });
   });
 
-  it('shows one deck per level, with empty levels disabled', () => {
+  it('shows one deck per level; a level without cards offers to add one', () => {
     renderHome();
 
-    expect(lowDeck()).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'High, 1 task available' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'Medium, no tasks available' })).toBeDisabled();
-    expect(screen.getByText('Medium · empty')).toBeInTheDocument();
-    expect(screen.getByText('Done today: 0')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'What can you handle?' })).toBeInTheDocument();
+    expect(lowDeck()).toHaveAccessibleName('Baixa, 2 cartas');
+    expect(screen.getByRole('button', { name: 'Alta, 1 carta' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Média, vazio. Pôr uma carta' })).toBeEnabled();
+    expect(screen.getByRole('heading', { level: 1, name: 'Como está sua energia?' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Feitas hoje: 0. Ver relatório' })).toHaveAttribute('href', '/report');
   });
 
   it('draws a card from the chosen deck', async () => {
@@ -45,54 +39,65 @@ describe('DeckHome', () => {
     fireEvent.click(lowDeck());
 
     const title = await screen.findByRole('heading', { level: 2 });
-    expect(['Water plants', 'Take out the recycling']).toContain(title.textContent);
-    expect(screen.getByText('Low energy')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Another' })).toBeEnabled();
+    expect(['Regar as plantas', 'Separar o lixo']).toContain(title.textContent);
+    expect(screen.getByText('Energia baixa')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Outra' })).toBeEnabled();
     expect(useStore.getState().selectedLevel).toBe(EffortLevel.LOW);
     expect(useStore.getState().currentTask?.title).toBe(title.textContent);
   });
 
-  it('completes the card, puts it on the pile and goes back to the decks', async () => {
+  it('completes the card, puts it on the pile and goes straight back to the decks', async () => {
     renderHome();
-    fireEvent.click(screen.getByRole('button', { name: 'High, 1 task available' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Done' }));
+    fireEvent.click(lowDeck());
+    fireEvent.click(await screen.findByRole('button', { name: 'Feito' }));
 
-    await waitFor(() => expect(screen.getByText('Done today: 1')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Feitas hoje: 1')).toBeInTheDocument());
     expect(screen.getAllByTestId('pile-card')).toHaveLength(1);
-    expect(useStore.getState().tasks.find((t) => t.id === 'high-1')?.isCompleted).toBe(true);
+    expect(useStore.getState().tasks.filter((t) => t.isCompleted)).toHaveLength(1);
     expect(useStore.getState().currentTask).toBeNull();
-    expect(screen.getByRole('button', { name: 'High, no tasks available' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Baixa, 1 carta' })).toBeEnabled();
+    expect(screen.getByRole('link', { name: 'Feitas hoje: 1. Ver relatório' })).toHaveAttribute('href', '/report');
   });
 
-  it('offers no "Another" when the deck has a single card', async () => {
+  it('turns a deck pale when its last card is done, saying when a card comes back', async () => {
     renderHome();
-    fireEvent.click(screen.getByRole('button', { name: 'High, 1 task available' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Alta, 1 carta' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Feito' }));
 
-    expect(await screen.findByRole('button', { name: 'Done' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Another' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Alta, volta em 7 dias. Pôr uma carta' })).toBeEnabled();
+    expect(screen.getByText('volta em 7 dias')).toBeInTheDocument();
+    expect(useStore.getState().tasks.find((t) => t.id === 'high-1')?.isCompleted).toBe(true);
+    expect(useStore.getState().selectedLevel).toBeNull();
   });
 
-  it('"Another" swaps the card, and offers to run the list again once all were seen', async () => {
+  it('keeps the place of "Outra" when the deck has a single card', async () => {
+    renderHome();
+    fireEvent.click(screen.getByRole('button', { name: 'Alta, 1 carta' }));
+
+    expect(await screen.findByRole('button', { name: 'Feito' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Outra' })).not.toBeInTheDocument();
+  });
+
+  it('"Outra" swaps the card, says when the whole deck was seen and starts it again', async () => {
     renderHome();
     fireEvent.click(lowDeck());
     const first = (await screen.findByRole('heading', { level: 2 })).textContent;
 
-    fireEvent.click(screen.getByRole('button', { name: 'Another' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Outra' }));
     await waitFor(() => expect(screen.getByRole('heading', { level: 2 }).textContent).not.toBe(first));
+    expect(screen.getByText('Você já viu as 2 cartas deste monte.')).toBeInTheDocument();
     // Clicks while a card is still turning are ignored; let it settle first.
     await new Promise((resolve) => setTimeout(resolve, 50));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Another' }));
-    expect(await screen.findByText("You've seen all tasks for this level.")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Run same list again' }));
-    expect(await screen.findByRole('heading', { level: 2 })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Recomeçar o monte' }));
+    await waitFor(() => expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(first));
+    expect(screen.getByRole('button', { name: 'Outra' })).toBeInTheDocument();
   });
 
-  it('"Back" puts the card away without completing it', async () => {
+  it('"Voltar" puts the card away without completing it', async () => {
     renderHome();
     fireEvent.click(lowDeck());
-    fireEvent.click(await screen.findByRole('button', { name: 'Back' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Voltar' }));
 
     expect(useStore.getState().currentTask).toBeNull();
     expect(useStore.getState().selectedLevel).toBeNull();
@@ -104,11 +109,11 @@ describe('DeckHome', () => {
     useStore.setState({ currentTask: bathroom, selectedLevel: EffortLevel.HIGH });
     renderHome();
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Clean the bathroom' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /^Low,/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Faxina no banheiro' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Baixa,/ })).not.toBeInTheDocument();
   });
 
-  it('only counts cards completed today in the pile, and says when everything is done', () => {
+  it('says when every deck is empty and when the next card comes back', () => {
     const tomorrow = addDays(new Date(), 1).getTime();
     useStore.setState({
       tasks: [
@@ -118,9 +123,64 @@ describe('DeckHome', () => {
     });
     renderHome();
 
-    expect(screen.getByText('Done today: 1')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Feito por hoje' })).toBeInTheDocument();
+    expect(screen.getByText('A próxima carta volta amanhã.')).toBeInTheDocument();
+    expect(screen.getByText('Feitas hoje: 1')).toBeInTheDocument();
     expect(screen.getAllByTestId('pile-card')).toHaveLength(1);
-    expect(screen.getByText('All done')).toBeInTheDocument();
-    expect(screen.getByText('Your next set of tasks will be ready in 1 day.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Baixa, volta amanhã. Pôr uma carta' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Alta, vazio. Pôr uma carta' }));
+    expect(screen.getByRole('dialog', { name: 'Nova carta' })).toBeInTheDocument();
+  });
+
+  it('says when no card will come back on its own', () => {
+    useStore.setState({ tasks: [{ ...water, isCompleted: true, lastCompletedAt: Date.now() }] });
+    renderHome();
+
+    expect(screen.getByText('Nenhuma carta volta sozinha.')).toBeInTheDocument();
+  });
+
+  describe('first time', () => {
+    beforeEach(() => {
+      useStore.setState({ tasks: [] });
+    });
+
+    it('shows the three decks empty', () => {
+      renderHome();
+
+      expect(screen.getByRole('heading', { level: 1, name: 'Montes vazios' })).toBeInTheDocument();
+      expect(screen.getByText('Toque num monte pra começar.')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Baixa, vazio. Pôr uma carta' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Média, vazio. Pôr uma carta' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Alta, vazio. Pôr uma carta' })).toBeInTheDocument();
+      expect(screen.queryByText(/Feitas hoje/)).not.toBeInTheDocument();
+    });
+
+    it('opens "Nova carta" on the tapped deck and puts the card in it', async () => {
+      renderHome();
+      fireEvent.click(screen.getByRole('button', { name: 'Média, vazio. Pôr uma carta' }));
+
+      const dialog = screen.getByRole('dialog', { name: 'Nova carta' });
+      expect(dialog).toBeInTheDocument();
+      expect(screen.getByRole('radio', { name: 'Média' })).toHaveAttribute('aria-checked', 'true');
+      expect(screen.getByRole('textbox', { name: 'Título' })).toHaveFocus();
+
+      fireEvent.change(screen.getByRole('textbox', { name: 'Título' }), { target: { value: 'Trocar a roupa de cama' } });
+      fireEvent.click(screen.getByRole('button', { name: 'Pôr no monte' }));
+
+      expect(await screen.findByRole('button', { name: 'Média, 1 carta' }, { timeout: 2000 })).toBeInTheDocument();
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(useStore.getState().tasks).toMatchObject([{ title: 'Trocar a roupa de cama', level: EffortLevel.MEDIUM }]);
+      expect(screen.getByRole('heading', { level: 1, name: 'Como está sua energia?' })).toBeInTheDocument();
+    });
+
+    it('closes "Nova carta" without saving', async () => {
+      renderHome();
+      fireEvent.click(screen.getByRole('button', { name: 'Baixa, vazio. Pôr uma carta' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(useStore.getState().tasks).toHaveLength(0);
+    });
   });
 });

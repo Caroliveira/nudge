@@ -1,39 +1,15 @@
-import { useNavigate } from 'react-router-dom';
 import { useStore } from '../store/useStore';
-import { EffortLevel } from '../types';
-import { getTasksForLevel, pickRandomTask, isTaskAvailable, calculateTaskCompletion } from '../utils/taskUtils';
-import { APP_ROUTES } from '../constants';
+import { isTaskAvailable, calculateTaskCompletion } from '../utils/taskUtils';
 
 export function useTaskActions() {
-  const navigate = useNavigate();
   const {
     tasks,
     selectedLevel,
     currentTask,
-    setSelectedLevel,
-    setCurrentTask,
     updateTask,
     recordTaskCompletion,
+    undoTaskCompletion,
   } = useStore();
-
-  const selectLevel = (level: EffortLevel) => {
-    const candidates = getTasksForLevel(tasks, level);
-
-    if (candidates.length > 0) {
-      const picked = pickRandomTask(candidates);
-      if (picked) {
-        setSelectedLevel(level);
-        setCurrentTask(picked);
-        navigate(APP_ROUTES.TASK);
-      }
-    }
-  };
-
-  const backToSelection = () => {
-    setSelectedLevel(null);
-    setCurrentTask(null);
-    navigate(APP_ROUTES.HOME);
-  };
 
   const toggleTask = (id: string) => {
     const task = tasks.find(t => t.id === id);
@@ -42,6 +18,8 @@ export function useTaskActions() {
       updateTask(id, updated);
       if (updated.isCompleted && updated.lastCompletedAt) {
         recordTaskCompletion(updated.lastCompletedAt);
+      } else if (!updated.isCompleted) {
+        undoTaskCompletion();
       }
     }
   };
@@ -69,10 +47,16 @@ export function useTaskActions() {
     return { levelCleared: false };
   };
 
+  // A card done earlier (waiting to come back, or a one-time card out of play) goes back in its deck now.
+  // The day it was done stays in the streak.
+  const restoreTask = (id: string) => {
+    const task = tasks.find(t => t.id === id);
+    if (task) updateTask(id, calculateTaskCompletion(task, false));
+  };
+
   return {
-    selectLevel,
     markTaskDone,
-    backToSelection,
-    toggleTask
+    toggleTask,
+    restoreTask
   };
 }

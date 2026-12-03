@@ -1,55 +1,21 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
-import { useTaskActions } from '../hooks/useTaskActions';
-import { CatalogView } from '../hooks/useCatalogFilter';
-import CatalogTabs from '../components/CatalogTabs';
-import CatalogReport from '../components/CatalogReport';
-import CatalogTasks from '../components/CatalogTasks';
+import { Navigate, useSearchParams } from 'react-router-dom';
+import { t } from '@/text';
+import { APP_ROUTES } from '../constants';
+import PageHeader from '../components/PageHeader';
+import DeckCards from '../components/deck/catalog/DeckCards';
 
+/** Every card, grouped by deck. */
 const CatalogPage: React.FC = () => {
-  const { t } = useTranslation();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const { backToSelection } = useTaskActions();
-  const view: CatalogView = searchParams.get('view') === 'report' ? 'report' : 'tasks';
+  const [searchParams] = useSearchParams();
 
-  const handleTabChange = (newView: CatalogView) => {
-    const nextParams = new URLSearchParams(searchParams);
-    if (newView === 'report') {
-      nextParams.set('view', 'report');
-    } else {
-      nextParams.delete('view');
-    }
-    setSearchParams(nextParams, { replace: true });
-  };
+  // The report used to be a tab here; old links still work.
+  if (searchParams.get('view') === 'report') return <Navigate to={APP_ROUTES.REPORT} replace />;
 
   return (
-    <section className="w-full max-w-2xl mx-auto p-6 fade-in flex flex-col h-[85dvh]">
-      <header className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl serif text-text">{t('catalog.title')}</h1>
-        <nav aria-label={t('aria.backNavigation')}>
-          <button
-            type="button"
-            onClick={backToSelection}
-            className="text-soft hover:text-accent transition-colors flex items-center gap-2 group"
-          >
-            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-            <span className="underline underline-offset-4">{t('catalog.back')}</span>
-          </button>
-        </nav>
-      </header>
-
-      <CatalogTabs view={view} onViewChange={handleTabChange} />
-
-      <div
-        id="catalog-panel"
-        role="tabpanel"
-        aria-labelledby={`tab-${view}`}
-        className="flex-1 overflow-y-auto pr-2 space-y-6 px-1"
-      >
-        {view === 'report' ? <CatalogReport /> : <CatalogTasks />}
-      </div>
+    <section className="w-full max-w-2xl mx-auto self-start min-h-[calc(100dvh-2rem)] pt-4 pb-6 fade-in">
+      <PageHeader title={t('deck.catalog.cards')} />
+      <DeckCards />
     </section>
   );
 };

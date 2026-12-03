@@ -1,4 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <path d="M256 32a224 224 0 1 0 224 224A224 224 0 0 0 256 32zm0 416a192 192 0 1 1 192-192 192 192 0 0 1-192 192z" fill="#b58900"/>
-  <path d="M368 192L224 336l-80-80" fill="none" stroke="#b58900" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Monochrome silhouette of the app icon (three cards in a fan, ✓ on the front one) for Safari pinned tabs. -->
+  <defs>
+    <mask id="m">
+      <rect width="512" height="512" fill="#fff"/>
+      <g transform="translate(256 256) scale(1.08) translate(-256 -256)">
+        <!-- gaps between the cards, so the three stay readable in one colour -->
+        <g transform="translate(256 430) translate(-90 -312)">
+          <rect x="-10" y="-10" width="200" height="280" rx="34" fill="#000"/>
+        </g>
+      </g>
+      <g transform="translate(256 256) scale(1.08) translate(-256 -256)">
+        <g transform="translate(256 430) translate(-90 -312)">
+          <rect width="180" height="260" rx="26" fill="#fff"/>
+          <path d="M52 128 L80 156 L132 100" fill="none" stroke="#000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#m)" fill="#000" transform="translate(256 256) scale(1.08) translate(-256 -256)">
+    <rect width="180" height="260" rx="26" transform="translate(256 430) rotate(-17) translate(-90 -300)"/>
+    <rect width="180" height="260" rx="26" transform="translate(256 430) rotate(17) translate(-90 -300)"/>
+    <rect width="180" height="260" rx="26" transform="translate(256 430) translate(-90 -312)"/>
+  </g>
 </svg>

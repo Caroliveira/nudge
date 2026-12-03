@@ -67,6 +67,23 @@ describe('useTaskAvailability', () => {
     expect(result.current.nextRefreshDays).toBe(2);
   });
 
+  it('says per level when the next done card comes back', () => {
+    const tasks: Task[] = [
+      { ...mockTasks[2], id: 'a', nextAvailableAt: addDays(new Date(), 5).getTime() },
+      { ...mockTasks[2], id: 'b', nextAvailableAt: addDays(new Date(), 3).getTime() },
+      { ...mockTasks[2], id: 'c', level: EffortLevel.HIGH, nextAvailableAt: new Date().getTime() },
+    ];
+    (useStore as any).mockImplementation((selector: any) => selector({ tasks }));
+
+    const { result } = renderHook(() => useTaskAvailability());
+
+    expect(result.current.nextRefreshByLevel).toEqual({
+      [EffortLevel.LOW]: 3,
+      [EffortLevel.MEDIUM]: null,
+      [EffortLevel.HIGH]: 1,
+    });
+  });
+
   it('returns null for nextRefreshDays if no recurring tasks', () => {
     const noRecurringTasks = mockTasks.map(t => ({ ...t, recurrenceUnit: 'none' as const }));
     (useStore as any).mockImplementation((selector: any) => selector({ tasks: noRecurringTasks }));

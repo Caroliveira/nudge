@@ -17,6 +17,8 @@ export interface Task {
   recurrenceUnit?: RecurrenceUnit;
   lastCompletedAt?: number;
   nextAvailableAt?: number;
+  /** How the card was before its last "done", so undoing that one brings the earlier time back instead of erasing it. */
+  beforeDone?: Pick<Task, 'isCompleted' | 'lastCompletedAt' | 'nextAvailableAt'>;
 }
 
 export interface StreakSnapshot {

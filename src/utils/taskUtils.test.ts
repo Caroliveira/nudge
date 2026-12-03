@@ -67,6 +67,20 @@ describe('taskUtils', () => {
   });
 
   describe('calculateTaskCompletion', () => {
+    it('undoing a done brings back how the card was before it', () => {
+      const earlier = { ...mockTask, isCompleted: true, lastCompletedAt: 1000, nextAvailableAt: 2000 };
+      const done = calculateTaskCompletion(earlier, true);
+      expect(done.beforeDone).toEqual({ isCompleted: true, lastCompletedAt: 1000, nextAvailableAt: 2000 });
+
+      const undone = calculateTaskCompletion(done, false);
+      expect(undone).toMatchObject({ isCompleted: true, lastCompletedAt: 1000, nextAvailableAt: 2000, beforeDone: undefined });
+    });
+
+    it('undoing a card with nothing before it leaves it never done', () => {
+      const undone = calculateTaskCompletion(calculateTaskCompletion(mockTask, true), false);
+      expect(undone).toMatchObject({ isCompleted: false, lastCompletedAt: undefined, nextAvailableAt: undefined });
+    });
+
     it('updates task as completed and sets nextAvailableAt for recurring task', () => {
       const result = calculateTaskCompletion(mockTask, true);
       

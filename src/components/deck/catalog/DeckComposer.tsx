@@ -14,6 +14,8 @@ interface DeckComposerProps {
   initialValues?: Task;
   /** Deck picked when writing a new card. */
   initialLevel?: EffortLevel;
+  /** A new card's title already written (from a search with no result). */
+  initialTitle?: string;
   /** Puts the cursor on the title when the composer opens. */
   autoFocus?: boolean;
   onSubmit: (task: Omit<Task, 'id'>) => void;
@@ -24,13 +26,21 @@ interface DeckComposerProps {
 
 /** Writing a card: the title goes straight onto the card, the deck is picked by its back. */
 const DeckComposer: React.FC<DeckComposerProps> = ({
-  initialValues, initialLevel, autoFocus = false, onSubmit, onCancel, onRemove,
+  initialValues, initialLevel, initialTitle, autoFocus = false, onSubmit, onCancel, onRemove,
 }) => {
   const {
     title, updateTitle, level, updateLevel, recurrenceInterval, updateRecurrenceInterval,
     recurrenceUnit, updateRecurrenceUnit, errors, isSuccess, handleSubmit,
-  } = useTaskForm({ onSubmit, initialValues: initialValues ?? (initialLevel ? { level: initialLevel } : undefined) });
+  } = useTaskForm({ onSubmit, initialValues: initialValues ?? { level: initialLevel, title: initialTitle } });
   const cardRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLTextAreaElement>(null);
+
+  // A title already written (from a search): the cursor starts after it, ready to keep typing.
+  useEffect(() => {
+    const el = titleRef.current;
+    if (el && autoFocus && initialTitle) el.setSelectionRange(el.value.length, el.value.length);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const interval = recurrenceInterval === '' ? 1 : recurrenceInterval;
   const [custom, setCustom] = useState(
     () => recurrenceUnit !== 'none' && !RECURRENCE_PRESETS.some((p) => p.unit === recurrenceUnit && interval === 1),
@@ -93,6 +103,7 @@ const DeckComposer: React.FC<DeckComposerProps> = ({
           rows={2}
           maxLength={TITLE_MAX}
           autoFocus={autoFocus}
+          ref={titleRef}
           placeholder={t('form.placeholder')}
           aria-label={t('deck.composer.title')}
           aria-invalid={!!errors.title}
@@ -139,7 +150,8 @@ const DeckComposer: React.FC<DeckComposerProps> = ({
             const selected = !custom && recurrenceUnit === preset.unit && (preset.unit === 'none' || interval === 1);
             return (
               <button key={preset.key} type="button" role="radio" aria-checked={selected} onClick={() => pickPreset(preset.unit)} className={chip(selected)}>
-                {t(`deck.composer.${preset.key}`)}
+                {/* Under "Volta pro monte", a one-time card reads "Não volta" ("Uma vez" read as "comes back once"). */}
+                {t(preset.key === 'once' ? 'deck.composer.noReturn' : `deck.composer.${preset.key}`)}
               </button>
             );
           })}

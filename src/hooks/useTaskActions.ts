@@ -1,5 +1,5 @@
 import { useStore } from '../store/useStore';
-import { isTaskAvailable, calculateTaskCompletion } from '../utils/taskUtils';
+import { isTaskAvailable, calculateTaskCompletion, putTaskBack } from '../utils/taskUtils';
 
 export function useTaskActions() {
   const {
@@ -48,15 +48,26 @@ export function useTaskActions() {
   };
 
   // A card done earlier (waiting to come back, or a one-time card out of play) goes back in its deck now.
-  // The day it was done stays in the streak.
+  // The last time it was done stays, and so does that day in the streak.
   const restoreTask = (id: string) => {
     const task = tasks.find(t => t.id === id);
-    if (task) updateTask(id, calculateTaskCompletion(task, false));
+    if (task) updateTask(id, putTaskBack(task));
+  };
+
+  // A card done on an earlier day, done again today: the earlier time stays (undoing today brings it back),
+  // and the card returns counting from today.
+  const doAgain = (id: string) => {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    const updated = calculateTaskCompletion(task, true);
+    updateTask(id, updated);
+    if (updated.lastCompletedAt) recordTaskCompletion(updated.lastCompletedAt);
   };
 
   return {
     markTaskDone,
     toggleTask,
-    restoreTask
+    restoreTask,
+    doAgain
   };
 }

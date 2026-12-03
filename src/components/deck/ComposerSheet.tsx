@@ -7,7 +7,7 @@ import DeckComposer from './catalog/DeckComposer';
 import { nextFrame, play } from './deckConfig';
 
 /** What the sheet is for: a new card (in `level`) or editing `task`. */
-export type ComposerTarget = { kind: 'new'; level: EffortLevel } | { kind: 'edit'; task: Task };
+export type ComposerTarget = { kind: 'new'; level: EffortLevel; title?: string } | { kind: 'edit'; task: Task };
 
 interface ComposerSheetProps {
   /** Null keeps the sheet closed. */
@@ -132,6 +132,7 @@ const ComposerSheet: React.FC<ComposerSheetProps> = ({ target, onClose, onSaved,
               key={editing ? editing.id : `new-${target.kind === 'new' ? target.level : ''}`}
               initialValues={editing}
               initialLevel={target.kind === 'new' ? target.level : undefined}
+              initialTitle={target.kind === 'new' ? target.title : undefined}
               autoFocus={!editing}
               onSubmit={save}
               onCancel={onClose}

@@ -89,7 +89,7 @@ export const useStore = create<StoreState>()(
         const now = Date.now();
         const tasks = state.tasks.map((t) => {
           if (t.isCompleted && t.nextAvailableAt && now >= t.nextAvailableAt) {
-            return { ...t, isCompleted: false, nextAvailableAt: undefined };
+            return { ...t, isCompleted: false, nextAvailableAt: undefined, beforeDone: undefined };
           }
           return t;
         });

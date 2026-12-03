@@ -9,12 +9,18 @@ import { APP_ROUTES } from '../../../constants';
 import { EffortLevel, Task } from '../../../types';
 import { DECK_COLORS, DECK_KEYS, DECK_LEVELS } from '../deckConfig';
 import ComposerSheet, { ComposerTarget } from '../ComposerSheet';
+import { TITLE_MAX } from './DeckComposer';
 import {
-  CARD_FILTERS, CardFilter, CardState, getCardState, matchesFilter, normalizeText, recurrenceText,
+  CARD_FILTERS, CardFilter, CardState, daysSinceDone, getCardState, matchesFilter, normalizeText, recurrenceText,
 } from './deckCatalogUtils';
 
 /** Cards shown per deck before "Ver mais". */
 const PREVIEW = 5;
+/** A search turned into a card title: trimmed, first letter up, within the title limit. */
+const newTitle = (query: string) => {
+  const q = query.trim().slice(0, TITLE_MAX);
+  return q.charAt(0).toUpperCase() + q.slice(1);
+};
 const STATE_ORDER: Record<CardState['kind'], number> = { deck: 0, today: 1, waiting: 2, out: 3 };
 
 /**
@@ -24,7 +30,7 @@ const STATE_ORDER: Record<CardState['kind'], number> = { deck: 0, today: 1, wait
 const DeckCards: React.FC = () => {
   const navigate = useNavigate();
   const tasks = useStore((state) => state.tasks);
-  const { toggleTask, restoreTask } = useTaskActions();
+  const { toggleTask, restoreTask, doAgain } = useTaskActions();
   const { sortedTasks } = useCatalogFilter(tasks);
 
   const [sheet, setSheet] = useState<ComposerTarget | null>(null);
@@ -85,6 +91,8 @@ const DeckCards: React.FC = () => {
           <span className={`block font-semibold leading-snug ${isAway ? 'text-soft' : 'text-text'}`}>{task.title}</span>
           <span className="block text-xs text-soft mt-0.5">
             {t(recKey, recOptions)}
+            {state.kind === 'deck' && task.lastCompletedAt !== undefined &&
+              ` · ${t('deck.catalog.lastDone', { count: daysSinceDone(task) })}`}
             {state.kind === 'today' && ` · ${t('deck.catalog.doneToday')}`}
             {state.kind === 'waiting' && ` · ${t('deck.returns', { count: state.days })}`}
             {state.kind === 'out' && ` · ${t('deck.catalog.outOfPlay')}`}
@@ -100,19 +108,21 @@ const DeckCards: React.FC = () => {
             {t('deck.catalog.putBack')}
           </button>
         )}
-        {(state.kind === 'deck' || state.kind === 'today') && (
-          <button
-            type="button"
-            onClick={() => toggleTask(task.id)}
-            aria-pressed={state.kind === 'today'}
-            aria-label={t(state.kind === 'today' ? 'deck.catalog.undo' : 'deck.catalog.complete', { title: task.title })}
-            className={`shrink-0 w-9 h-9 rounded-full border-2 flex items-center justify-center transition-colors cursor-pointer ${state.kind === 'today'
-              ? 'bg-success border-success text-white'
-              : 'bg-white border-surface text-transparent hover:border-success hover:text-success'}`}
-          >
-            <Check className="w-4 h-4" strokeWidth={3} aria-hidden="true" />
-          </button>
-        )}
+        {/* Away cards: the check is "done again today"; the earlier time stays and undoing today brings it back. */}
+        <button
+          type="button"
+          onClick={() => (isAway ? doAgain(task.id) : toggleTask(task.id))}
+          aria-pressed={state.kind === 'today'}
+          aria-label={t(
+            state.kind === 'today' ? 'deck.catalog.undo' : isAway ? 'deck.catalog.doAgain' : 'deck.catalog.complete',
+            { title: task.title },
+          )}
+          className={`shrink-0 w-9 h-9 rounded-full border-2 flex items-center justify-center transition-colors cursor-pointer ${state.kind === 'today'
+            ? 'bg-success border-success text-white'
+            : 'bg-white border-surface text-transparent hover:border-success hover:text-success'}`}
+        >
+          <Check className="w-4 h-4" strokeWidth={3} aria-hidden="true" />
+        </button>
       </li>
     );
   };
@@ -228,7 +238,22 @@ const DeckCards: React.FC = () => {
 
       <div className="flex flex-col gap-5">{decks}</div>
       {filtering && visible.length === 0 && (
-        <p className="text-sm text-soft text-center py-4">{t('deck.catalog.noCards')}</p>
+        query.trim() ? (
+          // Searched for a card that isn't there: write it, with the search as its title.
+          <div className="flex flex-col items-center gap-3 py-4">
+            <p className="text-sm text-soft text-center">{t('deck.catalog.noMatch', { query: query.trim() })}</p>
+            <button
+              type="button"
+              onClick={() => setSheet({ kind: 'new', level: EffortLevel.LOW, title: newTitle(query) })}
+              className="inline-flex items-center gap-1.5 rounded-full bg-accent text-warm px-4 py-2.5 text-sm font-semibold cursor-pointer"
+            >
+              <Plus className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
+              {t('deck.catalog.create', { title: newTitle(query) })}
+            </button>
+          </div>
+        ) : (
+          <p className="text-sm text-soft text-center py-4">{t('deck.catalog.noCards')}</p>
+        )
       )}
 
       {tasks.length === 0 && (

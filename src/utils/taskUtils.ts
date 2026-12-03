@@ -20,18 +20,36 @@ export function getNextAvailableDate(task: Task): Date | null {
   return startOfDay(nextDate);
 }
 
+/**
+ * Done: the card is marked today and remembers how it was before. Undone: it goes back to how it was before that
+ * "done" (an earlier time stays: it happened), or to never done if there is nothing to go back to.
+ */
 export function calculateTaskCompletion(task: Task, isCompleted: boolean): Task {
-  const lastCompletedAt = isCompleted ? Date.now() : undefined;
-  
-  const tempTask = { ...task, isCompleted, lastCompletedAt };
-  const nextDate = isCompleted ? getNextAvailableDate(tempTask) : null;
+  if (!isCompleted) {
+    const before = task.beforeDone;
+    return {
+      ...task,
+      isCompleted: before?.isCompleted ?? false,
+      lastCompletedAt: before?.lastCompletedAt,
+      nextAvailableAt: before?.nextAvailableAt,
+      beforeDone: undefined,
+    };
+  }
 
+  const lastCompletedAt = Date.now();
+  const nextDate = getNextAvailableDate({ ...task, lastCompletedAt });
   return {
     ...task,
-    isCompleted,
+    isCompleted: true,
     lastCompletedAt,
-    nextAvailableAt: nextDate ? nextDate.getTime() : undefined
+    nextAvailableAt: nextDate ? nextDate.getTime() : undefined,
+    beforeDone: { isCompleted: task.isCompleted, lastCompletedAt: task.lastCompletedAt, nextAvailableAt: task.nextAvailableAt },
   };
+}
+
+/** Back in its deck now, keeping the last time it was done. */
+export function putTaskBack(task: Task): Task {
+  return { ...task, isCompleted: false, nextAvailableAt: undefined, beforeDone: undefined };
 }
 
 export function isTaskAvailable(task: Task, now: Date = new Date()): boolean {

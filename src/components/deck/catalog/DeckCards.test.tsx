@@ -47,13 +47,42 @@ describe('DeckCards', () => {
     renderCards();
 
     fireEvent.click(screen.getByRole('button', { name: 'Pôr de volta no monte: Arrumar o armário' }));
-    expect(useStore.getState().tasks.find((t) => t.id === 'closet')).toMatchObject({ isCompleted: false, nextAvailableAt: undefined });
-    expect(screen.getByText('Uma vez')).toBeInTheDocument();
+    expect(useStore.getState().tasks.find((t) => t.id === 'closet')).toMatchObject({
+      isCompleted: false, nextAvailableAt: undefined, lastCompletedAt: closet.lastCompletedAt,
+    });
+    expect(screen.getByText('Uma vez · feita há 3 dias')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Pôr de volta no monte: Trocar a roupa de cama' }));
     expect(useStore.getState().tasks.find((t) => t.id === 'sheets')?.isCompleted).toBe(false);
-    expect(screen.getByText('Toda semana')).toBeInTheDocument();
+    expect(screen.getByText('Toda semana · feita há 4 dias')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Pôr de volta no monte/ })).not.toBeInTheDocument();
+  });
+
+  it('marks a card done on another day as done again, and undoing that brings the earlier time back', () => {
+    renderCards();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Fiz de novo: Trocar a roupa de cama' }));
+    const again = useStore.getState().tasks.find((t) => t.id === 'sheets')!;
+    expect(again.isCompleted).toBe(true);
+    expect(again.lastCompletedAt).toBeGreaterThan(sheets.lastCompletedAt!);
+    expect(screen.getByText('Toda semana · feita hoje')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer: Trocar a roupa de cama' }));
+    expect(useStore.getState().tasks.find((t) => t.id === 'sheets')).toMatchObject({
+      isCompleted: true, lastCompletedAt: sheets.lastCompletedAt, nextAvailableAt: sheets.nextAvailableAt,
+    });
+    expect(screen.getByText('Toda semana · volta em 3 dias')).toBeInTheDocument();
+  });
+
+  it('offers to write the card a search did not find', async () => {
+    renderCards();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Buscar cartas' }));
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar cartas' }), { target: { value: '  limpar a geladeira ' } });
+    expect(screen.getByText('Nenhuma carta com “limpar a geladeira”.')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Criar “Limpar a geladeira”' }));
+    await waitFor(() => expect(screen.getByDisplayValue('Limpar a geladeira')).toBeInTheDocument());
   });
 
   it('completes a card and undoes it', () => {

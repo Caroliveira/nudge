@@ -18,6 +18,10 @@ export function getCardState(task: Task, now: Date = new Date()): CardState {
   return { kind: 'out' };
 }
 
+/** Whole days since the card was last done (at least 1: today is "feita hoje"). */
+export const daysSinceDone = (task: Task, now: Date = new Date()) =>
+  task.lastCompletedAt === undefined ? undefined : Math.max(1, differenceInCalendarDays(now, task.lastCompletedAt));
+
 export type CardFilter = 'all' | 'deck' | 'done' | 'today';
 export const CARD_FILTERS: CardFilter[] = ['all', 'deck', 'done', 'today'];
 

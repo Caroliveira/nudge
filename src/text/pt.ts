@@ -121,6 +121,16 @@ export const pt = {
     },
     privacyLink: "Política de Privacidade"
   },
+  migrate: {
+    title: "Suas cartas da versão anterior",
+    found: "Encontramos {{count}} carta neste aparelho.",
+    found_other: "Encontramos {{count}} cartas neste aparelho.",
+    bring: "Levar {{count}} carta para o app",
+    bring_other: "Levar {{count}} cartas para o app",
+    nothing: "Nenhuma carta da versão anterior neste aparelho.",
+    closeTab: "Pode fechar esta aba e começar pelo app.",
+    openFromApp: "Abra esta página pelo app Nudge, em “Trazer minhas cartas da versão anterior”."
+  },
   notFound: {
     title: "Página não encontrada",
     subtitle: "O caminho que você buscou não existe ou foi movido.",

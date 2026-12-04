@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { differenceInCalendarDays, isSameDay, subDays } from 'date-fns';
+import { differenceInCalendarDays, isSameDay, startOfDay, subDays } from 'date-fns';
 import { StoreState } from '../types';
 import { STORAGE_KEY } from '../constants';
 
@@ -14,13 +14,20 @@ export const useStore = create<StoreState>()(
       currentStreak: 0,
       bestStreak: 0,
       streakLastUpdatedAt: undefined,
+      homeView: 'both',
 
       setTasks: (tasks) => set({ tasks }),
       resetAll: () => set({
         tasks: [], currentTask: null, selectedLevel: null, currentStreak: 0, bestStreak: 0,
-        streakLastUpdatedAt: undefined, streakBeforeToday: undefined,
+        streakLastUpdatedAt: undefined, streakBeforeToday: undefined, suggestionSkips: undefined, homeView: 'both',
       }),
       setCurrentTask: (currentTask) => set({ currentTask }),
+      setHomeView: (homeView) => set({ homeView }),
+      skipSuggestion: (id, now = Date.now()) => set((state) => {
+        const day = startOfDay(now).getTime();
+        const ids = state.suggestionSkips?.day === day ? state.suggestionSkips.ids : [];
+        return { suggestionSkips: { day, ids: ids.includes(id) ? ids : [...ids, id] } };
+      }),
       setSelectedLevel: (selectedLevel) => set({ selectedLevel }),
       setBestStreak: (bestStreak) => set({ bestStreak }),
       recordTaskCompletion: (completedAt = Date.now()) => set((state) => {
@@ -106,6 +113,8 @@ export const useStore = create<StoreState>()(
         bestStreak: state.bestStreak,
         streakLastUpdatedAt: state.streakLastUpdatedAt,
         streakBeforeToday: state.streakBeforeToday,
+        suggestionSkips: state.suggestionSkips,
+        homeView: state.homeView,
       }),
     }
   )

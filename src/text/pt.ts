@@ -97,6 +97,15 @@ export const pt = {
     cards: "Suas cartas",
     about: "Sobre",
     version: "Nudge {{version}}",
+    home: {
+      title: "Tela inicial",
+      both: "Montes e sugeridas",
+      bothDescription: "Escolha pela energia ou pela lista do dia.",
+      energy: "Só os montes de energia",
+      energyDescription: "Sem as sugeridas do dia.",
+      suggested: "Só as sugeridas do dia",
+      suggestedDescription: "A lista do dia direto na tela inicial."
+    },
     reset: {
       title: "Apagar tudo",
       description: "Tira todas as cartas e zera a sequência.",
@@ -193,6 +202,17 @@ export const pt = {
     allSeen: "Você já viu as {{total}} cartas deste monte.",
     back: "Voltar",
     doneToday: "Feitas hoje: {{count}}",
+    suggested: {
+      title: "Sugeridas do dia",
+      or: "ou",
+      since: "há {{count}} dia",
+      since_other: "há {{count}} dias",
+      never: "nunca feita",
+      swap: "Outra sugestão no lugar de {{title}}",
+      queueEmpty: "Não há mais cartas na fila.",
+      none: "Nenhuma sugestão por agora.",
+      close: "Fechar"
+    },
     catalog: {
       cards: "Cartas",
       newCard: "Nova carta",

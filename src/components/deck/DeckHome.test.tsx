@@ -21,7 +21,7 @@ const lowDeck = () => screen.getByRole('button', { name: /^Baixa, \d+ cartas?$/ 
 
 describe('DeckHome', () => {
   beforeEach(() => {
-    useStore.setState({ tasks: [water, trash, bathroom], currentTask: null, selectedLevel: null });
+    useStore.setState({ tasks: [water, trash, bathroom], currentTask: null, selectedLevel: null, homeView: 'both' });
   });
 
   it('shows one deck per level; a level without cards offers to add one', () => {
@@ -182,5 +182,37 @@ describe('DeckHome', () => {
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
       expect(useStore.getState().tasks).toHaveLength(0);
     });
+  });
+
+  it('shows "Sugeridas do dia" while some card is in a deck, and opens the list', async () => {
+    useStore.setState({ tasks: [{ ...water, isCompleted: true, lastCompletedAt: Date.now() }] });
+    renderHome();
+    expect(screen.queryByRole('button', { name: 'Sugeridas do dia' })).not.toBeInTheDocument();
+
+    useStore.setState({ tasks: [water, { ...bathroom, lastCompletedAt: subDays(new Date(), 20).getTime() }] });
+    fireEvent.click(await screen.findByRole('button', { name: 'Sugeridas do dia' }));
+    expect(await screen.findByRole('dialog', { name: 'Sugeridas do dia' })).toBeInTheDocument();
+    expect(screen.getByText('Faxina no banheiro')).toBeInTheDocument();
+  });
+
+  it('shows only the energy decks when Settings says so', () => {
+    useStore.setState({ homeView: 'energy' });
+    renderHome();
+    expect(lowDeck()).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Sugeridas do dia' })).not.toBeInTheDocument();
+  });
+
+  it('shows only the list of "Sugeridas do dia", straight on the home screen, when Settings says so', () => {
+    useStore.setState({ homeView: 'suggested' });
+    renderHome();
+    expect(screen.getByRole('heading', { level: 1, name: 'Sugeridas do dia' })).toBeInTheDocument();
+    expect(screen.getAllByTestId('suggested-card')).toHaveLength(3);
+    expect(screen.queryByRole('button', { name: /^Baixa/ })).not.toBeInTheDocument();
+  });
+
+  it('shows the decks before the first card, whatever Settings says', () => {
+    useStore.setState({ tasks: [], homeView: 'suggested' });
+    renderHome();
+    expect(screen.getByRole('button', { name: /^Baixa/ })).toBeInTheDocument();
   });
 });

@@ -5,11 +5,12 @@ import { APP_ROUTES } from '../constants';
 import { getVisiblePicks } from '../data/picks';
 import CsvExport from '@/components/CsvExport';
 import CsvImport from '@/components/CsvImport';
+import HomeViewSetting from '@/components/HomeViewSetting';
 import PageHeader from '@/components/PageHeader';
 import ResetData from '@/components/ResetData';
 import SettingsRow, { SettingsGroup } from '@/components/SettingsRow';
 
-/** Two short lists: what can be done with the cards, and about the app. */
+/** Short lists: what the home screen shows, what can be done with the cards, and about the app. */
 const SettingsPage: React.FC = () => {
   const hasPicks = getVisiblePicks().length > 0;
 
@@ -18,6 +19,8 @@ const SettingsPage: React.FC = () => {
       <PageHeader title={t('settings.title')} withIcons={false} />
 
       <div className="flex flex-col gap-6">
+        <HomeViewSetting />
+
         <SettingsGroup title={t('settings.cards')}>
           <CsvExport />
           <CsvImport />

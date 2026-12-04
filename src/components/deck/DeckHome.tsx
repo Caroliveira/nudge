@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { t } from '@/text';
 import { useStore } from '../../store/useStore';
 import { useTaskAvailability } from '../../hooks/useTaskAvailability';
@@ -8,6 +8,8 @@ import DeckStack, { DeckEntrance } from './DeckStack';
 import DeckTask from './DeckTask';
 import DayPile from './DayPile';
 import ComposerSheet from './ComposerSheet';
+import SuggestionsSheet, { SuggestionsList } from './SuggestionsSheet';
+import { skippedToday, suggestionQueue } from './suggestions';
 import { DECK_LEVELS, play } from './deckConfig';
 
 type Phase = 'home' | 'opening' | 'task';
@@ -25,7 +27,15 @@ const DeckHome: React.FC = () => {
   const currentTask = useStore((state) => state.currentTask);
   const setSelectedLevel = useStore((state) => state.setSelectedLevel);
   const setCurrentTask = useStore((state) => state.setCurrentTask);
+  const suggestionSkips = useStore((state) => state.suggestionSkips);
+  const homeView = useStore((state) => state.homeView);
   const { availableCounts, totalIncomplete, nextRefreshDays, nextRefreshByLevel } = useTaskAvailability();
+  // "Sugeridas do dia" shows only while there is something to suggest.
+  const hasSuggestions = useMemo(
+    () => suggestionQueue(tasks, skippedToday(suggestionSkips)).length > 0,
+    [tasks, suggestionSkips],
+  );
+  const [suggesting, setSuggesting] = useState(false);
 
   // A task left open (e.g. after a reload) comes back face up, without the opening animation.
   const [phase, setPhase] = useState<Phase>(() => (currentTask && selectedLevel ? 'task' : 'home'));
@@ -38,6 +48,9 @@ const DeckHome: React.FC = () => {
 
   const isFirstTime = tasks.length === 0;
   const allDone = !isFirstTime && totalIncomplete === 0 && phase === 'home';
+  // Before the first card the decks are the way to write one, whatever was picked in Settings.
+  const view = isFirstTime ? 'energy' : homeView;
+  const suggestedOnly = view === 'suggested';
 
   const handleSelect = (level: EffortLevel, topCard: HTMLElement, button: HTMLElement) => {
     if (phase !== 'home') return;
@@ -100,6 +113,8 @@ const DeckHome: React.FC = () => {
   if (isFirstTime) {
     title = t('home.firstTask.title');
     subtitle = t('home.firstTask.subtitle');
+  } else if (suggestedOnly && !allDone) {
+    title = t('deck.suggested.title');
   } else if (allDone) {
     title = t('home.allDone.title');
     subtitle = nextRefreshDays === null ? t('home.allDone.noReturn') : t('home.allDone.next', { count: nextRefreshDays });
@@ -121,38 +136,66 @@ const DeckHome: React.FC = () => {
         {subtitle && <p className="text-soft text-balance">{subtitle}</p>}
       </div>
 
-      {/* The decks keep their place while a card is open. */}
-      <div className="relative w-full max-w-xs short:max-w-[16rem] px-4">
-        <div
-          key={homeKey}
-          ref={decksRef}
-          className={`flex flex-col gap-4 short:gap-2 ${phase === 'task' ? 'invisible' : ''}`}
-          aria-hidden={phase === 'task'}
-          inert={phase !== 'home'}
-        >
-          {decks()}
-        </div>
-
-        {phase !== 'home' && selectedLevel && (
-          <div className="absolute inset-y-0 inset-x-4">
-            <DeckTask
-              key={opening?.key ?? 'restored'}
-              level={selectedLevel}
-              from={opening?.from ?? null}
-              pileRef={pileRef}
-              onOpened={() => setPhase('task')}
-              onDone={handleDone}
-              onClose={close}
-            />
+      {suggestedOnly ? (
+        // Only "Sugeridas do dia": the list straight on the home screen, no deck to open.
+        !allDone && (
+          <div className="w-full max-w-sm px-4">
+            <SuggestionsList />
           </div>
-        )}
-      </div>
+        )
+      ) : (
+        // The decks keep their place while a card is open.
+        <div className="relative w-full max-w-xs short:max-w-[16rem] px-4">
+          <div
+            key={homeKey}
+            ref={decksRef}
+            className={`flex flex-col gap-4 short:gap-2 ${phase === 'task' ? 'invisible' : ''}`}
+            aria-hidden={phase === 'task'}
+            inert={phase !== 'home'}
+          >
+            {decks()}
+
+            {/* Another way to pick: a few cards from every deck, as a list instead of a draw. */}
+            {view === 'both' && hasSuggestions && (
+              <>
+                <p className="flex items-center gap-3 text-sm text-soft before:flex-1 before:h-px before:bg-surface after:flex-1 after:h-px after:bg-surface" aria-hidden="true">
+                  {t('deck.suggested.or')}
+                </p>
+                <button
+                  type="button"
+                  data-deck="suggested"
+                  onClick={() => phase === 'home' && setSuggesting(true)}
+                  className="deck-back relative block w-full aspect-[11/3] rounded-2xl text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                  style={{ '--c': 'var(--nudge-ink)' } as React.CSSProperties}
+                >
+                  <span className="deck-back-name !text-white" style={{ fontSize: '7cqw' }}>{t('deck.suggested.title')}</span>
+                </button>
+              </>
+            )}
+          </div>
+
+          {phase !== 'home' && selectedLevel && (
+            <div className="absolute inset-y-0 inset-x-4">
+              <DeckTask
+                key={opening?.key ?? 'restored'}
+                level={selectedLevel}
+                from={opening?.from ?? null}
+                pileRef={pileRef}
+                onOpened={() => setPhase('task')}
+                onDone={handleDone}
+                onClose={close}
+              />
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-col items-center gap-6 short:gap-3">
         <DayPile ref={pileRef} />
       </div>
 
       {sheet}
+      <SuggestionsSheet open={suggesting} onClose={() => setSuggesting(false)} />
     </section>
   );
 };

@@ -22,7 +22,7 @@ export function getCardState(task: Task, now: Date = new Date()): CardState {
 export const daysSinceDone = (task: Task, now: Date = new Date()) =>
   task.lastCompletedAt === undefined ? undefined : Math.max(1, differenceInCalendarDays(now, task.lastCompletedAt));
 
-const DAYS_PER_UNIT: Record<Exclude<RecurrenceUnit, 'none'>, number> = { days: 1, weeks: 7, months: 30.4, years: 365 };
+export const DAYS_PER_UNIT: Record<Exclude<RecurrenceUnit, 'none'>, number> = { days: 1, weeks: 7, months: 30.4, years: 365 };
 
 /**
  * About how many cards a day keep every deck up to date: each card that comes back adds 1 ÷ its interval in days

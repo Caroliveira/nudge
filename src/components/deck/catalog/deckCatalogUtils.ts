@@ -1,4 +1,4 @@
-import { differenceInCalendarDays, isToday } from 'date-fns';
+import { differenceInCalendarDays, isSameDay, isToday } from 'date-fns';
 import { RecurrenceUnit, Task } from '../../../types';
 import { isOneTimeTask, isTaskAvailable } from '../../../utils/taskUtils';
 
@@ -11,7 +11,7 @@ export type CardState =
 
 export function getCardState(task: Task, now: Date = new Date()): CardState {
   if (isTaskAvailable(task, now)) return { kind: 'deck' };
-  if (task.lastCompletedAt !== undefined && isToday(task.lastCompletedAt)) return { kind: 'today' };
+  if (task.lastCompletedAt !== undefined && isSameDay(task.lastCompletedAt, now)) return { kind: 'today' };
   if (!isOneTimeTask(task) && task.nextAvailableAt !== undefined) {
     return { kind: 'waiting', days: Math.max(1, differenceInCalendarDays(task.nextAvailableAt, now)) };
   }

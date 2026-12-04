@@ -156,24 +156,32 @@ export const pt = {
   },
   privacy: {
     title: "Política de Privacidade",
-    updated: "Última atualização: 3 de dezembro de 2026",
-    summary: "O Nudge não coleta, não vende e não compartilha seus dados pessoais. Não existe conta nem login: tudo o que você cria fica só no seu aparelho.",
+    updated: "Última atualização: 4 de dezembro de 2026",
+    summary: "O Nudge não coleta, não vende e não compartilha seus dados pessoais. Não existe conta nem login: tudo o que você cria fica só no seu aparelho. Esta política vale para o app Nudge para Android e para este site.",
     sections: [
       {
         title: "Seus dados ficam no seu aparelho",
-        body: "Suas cartas e sua sequência são salvas apenas no armazenamento local do app, no seu próprio aparelho. Elas nunca são enviadas para servidores nossos. Se você exportar um arquivo CSV, ele é gerado no seu aparelho e só vai para onde você escolher."
+        body: "Suas cartas e sua sequência são salvas apenas no armazenamento do app, no seu próprio aparelho. Elas nunca são enviadas para servidores nossos. Se você guardar uma cópia em CSV, o arquivo é criado no seu aparelho e só vai para onde você escolher."
       },
       {
         title: "Sem rastreamento",
-        body: "O Nudge não usa ferramentas de análise, não exibe anúncios e não usa cookies de rastreamento. Não sabemos quem você é nem o que você faz no app."
+        body: "O Nudge não usa ferramentas de análise, não exibe anúncios e não usa cookies de rastreamento. O app para Android nem pede acesso à internet. Não sabemos quem você é nem o que você faz no app."
       },
       {
-        title: "Hospedagem",
-        body: "O app é servido pela Cloudflare. Como acontece com qualquer site, o provedor de hospedagem pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento do serviço. Não usamos esses dados para identificar você."
+        title: "Lembretes e widgets",
+        body: "Os lembretes são opcionais e ficam desligados até você ligar. Eles são agendados no próprio aparelho, sem passar por nenhum servidor. Os widgets mostram suas cartas na tela inicial lendo os mesmos dados locais do app."
+      },
+      {
+        title: "Trazer cartas da versão anterior",
+        body: "Enquanto o app estiver em teste, quem usava a versão anterior pode trazer as cartas para o app. A página abre no navegador do seu aparelho, lê as cartas que a versão anterior guardou ali e entrega direto ao app. Nada é enviado para servidores nossos."
+      },
+      {
+        title: "Hospedagem do site",
+        body: "Este site é servido pela Cloudflare. Como acontece com qualquer site, o provedor de hospedagem pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento do serviço. Não usamos esses dados para identificar você."
       },
       {
         title: "Links de afiliado",
-        body: "A tela Achadinhos tem links de associado para lojas como a Amazon. Ao tocar em um deles, você sai do Nudge e passa a valer a política de privacidade da loja, que pode usar cookies para registrar que a compra veio do nosso link. O Nudge não registra esses cliques."
+        body: "A página Achadinhos deste site tem links de associado para lojas como a Amazon. Ao tocar em um deles, você sai do Nudge e passa a valer a política de privacidade da loja, que pode usar cookies para registrar que a compra veio do nosso link. O Nudge não registra esses cliques."
       },
       {
         title: "Como apagar seus dados",

@@ -26,6 +26,7 @@ describe('SettingsPage', () => {
     renderPage();
 
     expect(screen.getByRole('heading', { name: 'Suas cartas' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Jeitos de usar/ })).toHaveAttribute('href', '/ways');
     expect(screen.getByRole('button', { name: 'Exportar cartas para CSV' })).toBeEnabled();
     expect(screen.getByRole('button', { name: /Trazer cartas de um arquivo/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Baixar exemplo/ })).toBeInTheDocument();

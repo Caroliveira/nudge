@@ -54,6 +54,8 @@ export interface StoreState {
   undoTaskCompletion: (now?: number) => void;
 
   addTask: (task: Task) => void;
+  /** Several new cards at once, in the order given, ahead of the others. */
+  addTasks: (tasks: Task[]) => void;
   updateTask: (id: string, updates: Partial<Omit<Task, 'id'>>) => void;
   deleteTask: (id: string) => void;
   refreshRecurringTasks: () => void;

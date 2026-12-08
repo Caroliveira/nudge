@@ -6,6 +6,7 @@ export const APP_ROUTES = {
   REPORT: '/report',
   SETTINGS: '/settings',
   PICKS: '/picks',
+  WAYS: '/ways',
   PRIVACY: '/privacy',
 } as const;
 

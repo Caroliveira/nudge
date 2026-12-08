@@ -7,6 +7,8 @@ const CatalogPage = lazy(() => import('./pages/CatalogPage'));
 const ReportPage = lazy(() => import('./pages/ReportPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const PicksPage = lazy(() => import('./pages/PicksPage'));
+const WaysPage = lazy(() => import('./pages/WaysPage'));
+const WayPage = lazy(() => import('./pages/WayPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 import { APP_ROUTES } from './constants';
@@ -32,6 +34,8 @@ const App: React.FC = () => {
             <Route path={APP_ROUTES.REPORT} element={<ReportPage />} />
             <Route path={APP_ROUTES.SETTINGS} element={<SettingsPage />} />
             <Route path={APP_ROUTES.PICKS} element={<PicksPage />} />
+            <Route path={APP_ROUTES.WAYS} element={<WaysPage />} />
+            <Route path={`${APP_ROUTES.WAYS}/:id`} element={<WayPage />} />
             <Route path={APP_ROUTES.PRIVACY} element={<PrivacyPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

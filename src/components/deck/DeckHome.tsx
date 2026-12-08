@@ -1,6 +1,8 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { t } from '@/text';
 import { useStore } from '../../store/useStore';
+import { APP_ROUTES } from '../../constants';
 import { useTaskAvailability } from '../../hooks/useTaskAvailability';
 import { getTasksForLevel, pickRandomTask } from '../../utils/taskUtils';
 import { EffortLevel } from '../../types';
@@ -154,6 +156,16 @@ const DeckHome: React.FC = () => {
             inert={phase !== 'home'}
           >
             {decks()}
+
+            {/* Nothing in the decks yet: example decks to borrow from. */}
+            {isFirstTime && (
+              <Link
+                to={APP_ROUTES.WAYS}
+                className="self-center text-sm font-semibold text-accent underline underline-offset-4 hover:text-ink"
+              >
+                {t('ways.link')}
+              </Link>
+            )}
 
             {/* Another way to pick: a few cards from every deck, as a list instead of a draw. */}
             {view === 'both' && hasSuggestions && (

@@ -100,6 +100,14 @@ describe('useStore', () => {
     expect(tasks[0]).toMatchObject(taskData);
   });
 
+  it('adds several cards at once, in order, ahead of the others', () => {
+    const card = (id: string) => ({ id, title: id, level: EffortLevel.LOW });
+    useStore.getState().addTask(card('old'));
+    useStore.getState().addTasks([card('a'), card('b')]);
+
+    expect(useStore.getState().tasks.map((task) => task.id)).toEqual(['a', 'b', 'old']);
+  });
+
   it('updates a task correctly', () => {
     const taskData = {
       id: 'test-uuid',

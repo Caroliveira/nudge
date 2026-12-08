@@ -79,6 +79,10 @@ export const useStore = create<StoreState>()(
         tasks: [task, ...state.tasks]
       })),
 
+      addTasks: (tasks) => set((state) => ({
+        tasks: [...tasks, ...state.tasks]
+      })),
+
       updateTask: (id, updates) => set((state) => ({
         tasks: state.tasks.map((t) => {
           if (t.id !== id) return t;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Gift, ShieldCheck } from 'lucide-react';
+import { Gift, Lightbulb, ShieldCheck } from 'lucide-react';
 import { t } from '@/text';
 import { APP_ROUTES } from '../constants';
 import { getVisiblePicks } from '../data/picks';
@@ -22,6 +22,9 @@ const SettingsPage: React.FC = () => {
         <HomeViewSetting />
 
         <SettingsGroup title={t('settings.cards')}>
+          <li>
+            <SettingsRow icon={Lightbulb} title={t('settings.ways.title')} description={t('settings.ways.description')} to={APP_ROUTES.WAYS} />
+          </li>
           <CsvExport />
           <CsvImport />
           <ResetData />

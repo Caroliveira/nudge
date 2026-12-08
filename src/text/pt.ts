@@ -115,6 +115,10 @@ export const pt = {
       no: "Cancelar",
       done: "Tudo apagado."
     },
+    ways: {
+      title: "Jeitos de usar",
+      description: "Montes de exemplo para se inspirar."
+    },
     picks: {
       title: "Achadinhos",
       description: "Coisas que eu uso e recomendo."
@@ -142,6 +146,84 @@ export const pt = {
     subtitle: "Um erro momentâneo ocorreu ao carregar a página. Você pode tentar novamente ou retornar ao início.",
     retry: "Tentar novamente",
     backHome: "Início"
+  },
+  ways: {
+    title: "Jeitos de usar",
+    subtitle: "Montes de exemplo para se inspirar. Ponha um jeito inteiro ou só as cartas que servirem.",
+    link: "Sem ideias? Ver jeitos de usar",
+    pickHint: "Toque numa carta para tirar ou pôr de volta.",
+    tip: "Dica",
+    inDeck: "já está no baralho",
+    add: "Pôr {{count}} carta nos montes",
+    add_other: "Pôr {{count}} cartas nos montes",
+    addNone: "Nenhuma carta escolhida",
+    creator: "Como eu uso",
+    items: {
+      home: {
+        title: "A casa em dia",
+        description: "Tarefas que se repetem, cada uma no seu tempo.",
+        tip: "Ponha a frequência real. A louça volta todo dia, a geladeira só uma vez por mês.",
+        cards: {
+          dishes: "Lavar a louça",
+          trash: "Tirar o lixo",
+          plants: "Regar as plantas",
+          laundry: "Lavar roupa",
+          groceries: "Fazer mercado",
+          sheets: "Trocar a roupa de cama",
+          bathroom: "Faxina no banheiro",
+          fridge: "Limpar a geladeira",
+          closet: "Organizar um armário"
+        }
+      },
+      study: {
+        title: "Estudos",
+        description: "Do flashcard de 5 minutos ao trabalho grande.",
+        tip: "Nos dias sem energia, uma carta da Baixa já mantém o ritmo.",
+        cards: {
+          flashcards: "Revisar os flashcards",
+          material: "Separar o material da semana",
+          notes: "Passar as anotações a limpo",
+          lecture: "Ver uma aula gravada",
+          chapter: "Ler um capítulo",
+          exercises: "Fazer uma lista de exercícios",
+          summary: "Fazer o resumo da matéria",
+          essay: "Escrever o trabalho",
+          exam: "Estudar para a prova"
+        }
+      },
+      self: {
+        title: "Cuidar de mim",
+        description: "Remédio, corpo, consultas e gente querida.",
+        tip: "Cuidar de si também é tarefa. Ponha aqui o que costuma ficar para depois.",
+        cards: {
+          medicine: "Tomar o remédio",
+          stretch: "Alongar 5 minutos",
+          message: "Mandar mensagem para alguém querido",
+          walk: "Caminhar 20 minutos",
+          cook: "Cozinhar uma refeição de verdade",
+          haircut: "Cortar o cabelo",
+          gym: "Ir à academia",
+          mealPrep: "Preparar as marmitas da semana",
+          checkup: "Marcar a consulta de rotina"
+        }
+      },
+      steps: {
+        title: "Em passos pequenos",
+        description: "Uma tarefa grande quebrada pelos três montes.",
+        tip: "É assim que eu uso o Nudge. Quando uma tarefa grande trava, quebro em partes e ponho cada uma no monte da energia que ela pede. Num dia ruim, ainda dá pra fazer a parte da Baixa.",
+        cards: {
+          sortLaundry: "Separar a roupa suja",
+          window: "Abrir a janela",
+          gatherPapers: "Juntar os papéis",
+          washLaundry: "Pôr a roupa para lavar",
+          desk: "Arrumar só a mesa",
+          readPapers: "Ler os papéis",
+          hangLaundry: "Estender e guardar a roupa",
+          bedroom: "Arrumar o quarto",
+          filePapers: "Pagar e arquivar os papéis"
+        }
+      }
+    }
   },
   picks: {
     title: "Achadinhos",

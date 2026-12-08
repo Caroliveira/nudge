@@ -32,6 +32,7 @@ describe('DeckHome', () => {
     expect(screen.getByRole('button', { name: 'Média, vazio. Pôr uma carta' })).toBeEnabled();
     expect(screen.getByRole('heading', { level: 1, name: 'Como está sua energia?' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Feitas hoje: 0. Ver relatório' })).toHaveAttribute('href', '/report');
+    expect(screen.queryByRole('link', { name: /jeitos de usar/ })).not.toBeInTheDocument();
   });
 
   it('draws a card from the chosen deck', async () => {
@@ -154,6 +155,7 @@ describe('DeckHome', () => {
       expect(screen.getByRole('button', { name: 'Média, vazio. Pôr uma carta' })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Alta, vazio. Pôr uma carta' })).toBeInTheDocument();
       expect(screen.queryByText(/Feitas hoje/)).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Sem ideias? Ver jeitos de usar' })).toHaveAttribute('href', '/ways');
     });
 
     it('opens "Nova carta" on the tapped deck and puts the card in it', async () => {

@@ -254,6 +254,10 @@ export const pt = {
         body: "Os lembretes são opcionais e ficam desligados até você ligar. Eles são agendados no próprio aparelho, sem passar por nenhum servidor. Os widgets mostram suas cartas na tela inicial lendo os mesmos dados locais do app."
       },
       {
+        title: "Formulário de sugestões",
+        body: "É opcional e abre no navegador, no Google Formulários. Só recebemos o que você escrever lá. Não pedimos seu nome nem seu e-mail, e nada das suas cartas vai junto."
+      },
+      {
         title: "Trazer cartas da versão anterior",
         body: "Enquanto o app estiver em teste, quem usava a versão anterior pode trazer as cartas para o app. A página abre no navegador do seu aparelho, lê as cartas que a versão anterior guardou ali e entrega direto ao app. Nada é enviado para servidores nossos."
       },

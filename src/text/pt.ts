@@ -238,7 +238,7 @@ export const pt = {
   },
   privacy: {
     title: "Política de Privacidade",
-    updated: "Última atualização: 4 de dezembro de 2026",
+    updated: "Última atualização: 10 de dezembro de 2026",
     summary: "O Nudge não coleta, não vende e não compartilha seus dados pessoais. Não existe conta nem login: tudo o que você cria fica só no seu aparelho. Esta política vale para o app Nudge para Android e para este site.",
     sections: [
       {
@@ -247,7 +247,7 @@ export const pt = {
       },
       {
         title: "Sem rastreamento",
-        body: "O Nudge não usa ferramentas de análise, não exibe anúncios e não usa cookies de rastreamento. O app para Android nem pede acesso à internet. Não sabemos quem você é nem o que você faz no app."
+        body: "O Nudge não usa ferramentas de análise, não exibe anúncios e não usa cookies de rastreamento. O app para Android nem pede acesso à internet. Não sabemos quem você é nem o que você faz no app. Para saber se há uma versão nova, o app para Android pergunta à Play Store do próprio aparelho."
       },
       {
         title: "Lembretes e widgets",

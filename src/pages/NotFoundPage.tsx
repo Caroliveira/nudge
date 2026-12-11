@@ -7,7 +7,7 @@ import { APP_ROUTES } from '../constants';
 const NotFoundPage: React.FC = () => {
 
   return (
-    <section className="min-h-[80dvh] flex flex-col items-center justify-center px-6 text-center fade-in">
+    <section className="min-h-[80dvh] flex flex-col items-center justify-center px-6 text-center">
       <div className="w-16 h-16 rounded-3xl bg-surface/60 border border-surface flex items-center justify-center text-accent mb-6 shadow-sm">
         <Compass className="w-8 h-8" aria-hidden="true" />
       </div>

@@ -1,129 +1,37 @@
-# Nudge
+# Nudge (site)
 
-**Nudge** é um aplicativo focado em transformar pequenas ações
-recorrentes em hábitos sustentáveis.
+Site do **Nudge**, o app Android que organiza afazeres e hábitos em três
+montes de cartas, um para cada nível de energia. O app nativo fica em outro
+repositório (`nudge-android`).
 
-A proposta é ajudar o usuário a manter consistência em tarefas
-obrigatórias do dia a dia --- desde cuidados pessoais até
-micro-compromissos de longo prazo --- através de uma experiência
-simples, fluida e mobile-first.
+Até dezembro de 2026 este repositório era o próprio app (PWA, e na Play Store
+via TWA). Agora o site tem só:
 
-O projeto é construído como **Progressive Web App (PWA)** e pode ser
-distribuído como aplicativo Android via **Trusted Web Activity (TWA)**.
+| Endereço | O que é |
+|---|---|
+| `/` | Landing page. Aberta pelo app antigo (TWA), vira o aviso para atualizar na Play Store |
+| `/privacy` | Política de privacidade |
+| `/migrar` | Entrega ao app nativo as cartas da versão anterior (só durante o teste) |
 
-------------------------------------------------------------------------
+## O que não pode sair por enquanto
 
-## ✨ Funcionalidades
+-   `public/sw.js`: substitui o service worker da versão web, que servia o app
+    antigo do cache. Sem ele, quem usava a versão antiga não vê o aviso.
+-   `public/.well-known/assetlinks.json`: liga o site ao app na Play Store.
+-   As cartas no `localStorage` (`nudge_tasks`): o site só lê, nunca escreve.
 
--   Organização de micro-hábitos recorrentes
--   Sistema leve de acompanhamento diário
--   Experiência mobile-first
--   Instalação como aplicativo no Android
--   Suporte offline (PWA)
-
-------------------------------------------------------------------------
-
-## 🛠 Stack Técnica
-
--   **React 19 + Vite**
--   **TypeScript (strict mode)**
--   **Zustand** (state management)
--   **React Router v7**
--   **Tailwind CSS**
--   **Framer Motion**
--   **Vitest + Testing Library**
--   **vite-plugin-pwa**
--   **Bubblewrap (TWA Android)**
-
-------------------------------------------------------------------------
-
-## 🚀 Como Rodar Localmente
-
-### Pré-requisitos
-
--   Node.js 18+
-
-### Instalar dependências
+## Rodar
 
 ``` bash
 npm install
-```
-
-### Rodar em modo desenvolvimento
-
-``` bash
 npm run dev
-```
-
-### Rodar testes
-
-``` bash
 npm run test
-```
-
-Para cobertura de testes:
-
-``` bash
-npm run test:coverage
-```
-
-### Gerar build de produção
-
-``` bash
 npm run build
 ```
 
-Visualizar build local:
+Para ver o aviso do app antigo, abra `/?source=twa`. O aviso vale até fechar a aba.
 
-``` bash
-npm run preview
-```
-
-------------------------------------------------------------------------
-
-## 📱 Distribuição Android (TWA)
-
-O projeto pode ser empacotado como aplicativo Android utilizando
-**Trusted Web Activity (TWA)** via Bubblewrap.
-
-### Configuração
-
-As configurações do aplicativo Android (nome, packageId, tema, ícones,
-etc.) estão no:
-
-`twa-manifest.template.json`
-
-O arquivo real `twa-manifest.json` (que contém dados sensíveis como
-`signingKey`) **não é versionado**, por segurança.
-
-Em ambientes locais ou CI/CD, o `twa-manifest.json` deve ser gerado a
-partir do template com as credenciais apropriadas.
-
-### Gerar APK / AAB
-
-Instale o CLI:
-
-``` bash
-npm install -g @google/bubblewrap
-```
-
-Depois, utilize o Bubblewrap para inicializar ou atualizar o projeto
-Android com base no `twa-manifest.json`.
-
-------------------------------------------------------------------------
-
-## 🌐 PWA
-
-O Nudge é um Progressive Web App com:
-
--   Cache de assets
--   Atualização automática
--   Suporte offline
--   Instalação nativa em dispositivos compatíveis
-
-------------------------------------------------------------------------
-
-## 📄 Licença
+## Licença
 
 © 2026 Carolina Oliveira. Todos os direitos reservados.
 

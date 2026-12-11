@@ -1,9 +1,7 @@
 import React from 'react';
-import { Mail } from 'lucide-react';
 import { t, tList } from '@/text';
-import { APP_ROUTES, CONTACT_EMAIL } from '../constants';
+import { CONTACT_EMAIL } from '../constants';
 import PageHeader from '../components/PageHeader';
-import SettingsRow, { SettingsGroup } from '../components/SettingsRow';
 
 interface PolicySection {
   title: string;
@@ -15,8 +13,8 @@ const PrivacyPage: React.FC = () => {
   const sections = tList<PolicySection[]>('privacy.sections');
 
   return (
-    <article className="w-full max-w-2xl mx-auto self-start min-h-[calc(100dvh-2rem)] pt-4 pb-6 fade-in flex flex-col">
-      <PageHeader title={t('privacy.title')} backTo={APP_ROUTES.SETTINGS} withIcons={false} />
+    <article className="w-full max-w-2xl mx-auto pt-4 pb-6">
+      <PageHeader title={t('privacy.title')} />
 
       <p className="bg-white rounded-2xl shadow-sm p-5 text-text font-medium leading-relaxed mb-7">{t('privacy.summary')}</p>
 
@@ -28,13 +26,13 @@ const PrivacyPage: React.FC = () => {
           </section>
         ))}
 
-        {CONTACT_EMAIL && (
-          <SettingsGroup title={t('privacy.contactTitle')}>
-            <li>
-              <SettingsRow icon={Mail} title={CONTACT_EMAIL} description={t('privacy.contactBody')} href={`mailto:${CONTACT_EMAIL}`} />
-            </li>
-          </SettingsGroup>
-        )}
+        <section>
+          <h2 className="text-lg font-semibold tracking-tight text-text mb-1.5">{t('privacy.contactTitle')}</h2>
+          <p className="text-[15px] text-text/80 leading-relaxed">
+            {t('privacy.contactBody')}{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent underline underline-offset-4">{CONTACT_EMAIL}</a>
+          </p>
+        </section>
 
         <p className="text-xs text-soft">{t('privacy.updated')}</p>
       </div>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 98 348 316">
+  <!-- The app icon (three cards in a fan, a check on the front one) without its background. -->
+  <defs>
+    <clipPath id="card"><rect width="180" height="260" rx="26"/></clipPath>
+  </defs>
+  <g transform="translate(256 430) rotate(-17) translate(-90 -300)" clip-path="url(#card)">
+    <rect width="180" height="260" fill="#7ea8cc"/>
+    <circle cx="168" cy="262" r="90" fill="#b8cfe3"/>
+  </g>
+  <g transform="translate(256 430) rotate(17) translate(-90 -300)" clip-path="url(#card)">
+    <rect width="180" height="260" fill="#e5805e"/>
+    <circle cx="168" cy="262" r="90" fill="#f1b9a7"/>
+  </g>
+  <g transform="translate(256 430) translate(-90 -312)">
+    <g clip-path="url(#card)">
+      <rect width="180" height="260" fill="#ebb04f"/>
+      <circle cx="168" cy="262" r="90" fill="#f4d4a0"/>
+    </g>
+    <path d="M52 128 L80 156 L132 100" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

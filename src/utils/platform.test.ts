@@ -1,43 +1,52 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { detectAppLaunch, isRunningInApp } from './platform';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { isPreviousApp } from './platform';
 
-const fakeWindow = (url: string) => {
-  const u = new URL(url);
-  const replaced: string[] = [];
-  return {
-    win: {
-      location: { search: u.search, pathname: u.pathname, hash: u.hash } as Location,
-      history: { state: null, replaceState: (_s: unknown, _t: string, next: string) => replaced.push(next) } as unknown as History,
-      sessionStorage: window.sessionStorage,
-    },
-    replaced,
-  };
-};
+const APP = 'android-app://com.lina_oliveira.nudge.twa/';
 
-describe('detectAppLaunch', () => {
+const fakeWindow = (search: string, { standalone = false } = {}) => ({
+  location: { search } as Location,
+  sessionStorage: window.sessionStorage,
+  matchMedia: vi.fn((query: string) => ({ matches: standalone && query === '(display-mode: standalone)' }) as MediaQueryList),
+});
+
+describe('isPreviousApp', () => {
   beforeEach(() => window.sessionStorage.clear());
 
-  it('is false for a normal browser visit', () => {
-    const { win } = fakeWindow('https://nudge.test/');
-    expect(detectAppLaunch(win, 'https://google.com/')).toBe(false);
-    expect(isRunningInApp()).toBe(false);
+  it('is false for a visit in the browser', () => {
+    expect(isPreviousApp(fakeWindow(''), 'https://google.com/')).toBe(false);
+    expect(isPreviousApp(fakeWindow('?source=other'), '')).toBe(false);
   });
 
-  it('detects the app from ?source=twa and strips the param', () => {
-    const { win, replaced } = fakeWindow('https://nudge.test/?source=twa&x=1#top');
-    expect(detectAppLaunch(win, '')).toBe(true);
-    expect(replaced).toEqual(['/?x=1#top']);
-    expect(isRunningInApp()).toBe(true);
+  it('is false for the site installed from the browser', () => {
+    expect(isPreviousApp(fakeWindow('', { standalone: true }), '')).toBe(false);
   });
 
-  it('detects the app from the android-app referrer', () => {
-    const { win, replaced } = fakeWindow('https://nudge.test/');
-    expect(detectAppLaunch(win, 'android-app://com.lina_oliveira.nudge.twa/')).toBe(true);
-    expect(replaced).toEqual([]);
+  it('knows the app by ?source=twa', () => {
+    expect(isPreviousApp(fakeWindow('?source=twa'), '')).toBe(true);
   });
 
-  it('remembers the app launch for the rest of the session', () => {
-    detectAppLaunch(fakeWindow('https://nudge.test/?source=twa').win, '');
-    expect(detectAppLaunch(fakeWindow('https://nudge.test/picks').win, '')).toBe(true);
+  it('knows its first releases by the referrer on a standalone display', () => {
+    expect(isPreviousApp(fakeWindow('', { standalone: true }), APP)).toBe(true);
+  });
+
+  it('is false for a tab the native app opened, which has the same package', () => {
+    expect(isPreviousApp(fakeWindow(''), APP)).toBe(false);
+  });
+
+  it('is false for a link tapped in another app', () => {
+    expect(isPreviousApp(fakeWindow('', { standalone: true }), 'android-app://com.google.android.gm/')).toBe(false);
+    expect(isPreviousApp(fakeWindow('', { standalone: true }), 'android-app://com.lina_oliveira.nudge.twa.other/')).toBe(false);
+  });
+
+  it('remembers the answer for the session', () => {
+    isPreviousApp(fakeWindow('?source=twa'), '');
+    expect(isPreviousApp(fakeWindow(''), '')).toBe(true);
+  });
+
+  it('still answers when storage is off limits', () => {
+    const blocked = () => { throw new Error('blocked'); };
+    const win = { ...fakeWindow('?source=twa'), sessionStorage: { getItem: blocked, setItem: blocked } as unknown as Storage };
+    expect(isPreviousApp(win, '')).toBe(true);
+    expect(isPreviousApp({ ...win, location: { search: '' } as Location }, '')).toBe(false);
   });
 });

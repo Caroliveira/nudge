@@ -11,7 +11,7 @@ interface ErrorViewProps {
 export const ErrorView: React.FC<ErrorViewProps> = ({ onRetry }) => {
 
   return (
-    <section className="min-h-[80dvh] flex flex-col items-center justify-center px-6 text-center fade-in">
+    <section className="min-h-[80dvh] flex flex-col items-center justify-center px-6 text-center">
       <div className="w-16 h-16 rounded-3xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-700 mb-6 shadow-sm">
         <AlertTriangle className="w-8 h-8" aria-hidden="true" />
       </div>

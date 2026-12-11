@@ -1,9 +1,6 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
-/* Short viewports (e.g. 360×640 phones): compact the home screen so nothing overlaps. */
-@custom-variant short (@media (max-height: 700px));
-
 /*
  * Palette. Text colours meet WCAG AA 4.5:1 on `warm` and `surface`, and `warm` text meets it on
  * `accent`/`success` buttons; keep it that way when tweaking (tailwind.config.js maps the names).
@@ -67,7 +64,7 @@
   color: color-mix(in srgb, var(--c) 30%, #1f2622);
 }
 
-/* An empty deck: a pale card of the level colour. Sized in cqw like the back, so it scales with the column. */
+/* A deck whose cards are done: a pale card of the level colour. */
 .deck-ghost {
   container-type: inline-size;
   background: color-mix(in srgb, var(--c) 13%, var(--nudge-warm));
@@ -76,8 +73,8 @@
 .deck-ghost-name {
   position: absolute;
   left: 6cqw;
-  bottom: 12cqw;
-  font-size: 7.5cqw;
+  bottom: 13cqw;
+  font-size: 9cqw;
   font-weight: 700;
   line-height: 1;
   color: color-mix(in srgb, var(--c) 45%, #1f2622);
@@ -86,7 +83,7 @@
   position: absolute;
   left: 6cqw;
   bottom: 4.5cqw;
-  font-size: 5.6cqw;
+  font-size: max(6cqw, 0.75rem);
   line-height: 1.2;
   color: var(--nudge-soft);
 }
@@ -104,22 +101,6 @@
 }
 .deck-ghost-mark svg { width: 55%; height: 55%; }
 
-/* A deck's back as a wide banner (the cards page): same colour and corner circle as the card back. */
-.deck-banner {
-  background:
-    radial-gradient(circle at 96% 190%, color-mix(in srgb, var(--c) 55%, #fff) 0 62px, transparent 63px),
-    var(--c);
-  color: color-mix(in srgb, var(--c) 30%, #1f2622);
-  box-shadow: 0 1px 2px rgb(43 48 45 / 0.12), 0 6px 14px -8px rgb(43 48 45 / 0.35);
-}
-.deck-banner-add {
-  background: rgb(255 255 255 / 0.75);
-  color: color-mix(in srgb, var(--c) 30%, #1f2622);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
-}
-.deck-banner-add:hover { background: #fff; }
-button.deck-ghost { color: color-mix(in srgb, var(--c) 45%, #1f2622); }
-
 /* Every now and then the top card of a deck slides a little to the side: the nudge. */
 @keyframes deck-peek {
   0%, 74%, 100% { transform: translateX(0); }
@@ -131,13 +112,8 @@ button.deck-ghost { color: color-mix(in srgb, var(--c) 45%, #1f2622); }
   animation: deck-peek 5s ease-in-out infinite;
   animation-delay: var(--peek-delay, 0s);
 }
-.deck-button:not(:disabled):hover .deck-peek,
-.deck-button:focus-visible .deck-peek {
-  animation-play-state: paused;
-  transform: translateX(10px) rotate(1deg);
-  transition: transform 0.25s;
-}
 
+/* A card with two sides, face up at rest. */
 .deck-slot { perspective: 1200px; }
 .deck-card { transform-style: preserve-3d; }
 .deck-face {
@@ -145,22 +121,32 @@ button.deck-ghost { color: color-mix(in srgb, var(--c) 45%, #1f2622); }
   -webkit-backface-visibility: hidden;
 }
 .deck-face-back { transform: rotateY(180deg); }
+
+/* Drawn: it leaves its deck (`--from`, in decks from the middle) face down and turns over. */
+@keyframes deck-draw {
+  from { transform: translateY(calc(var(--from) * 115%)) rotateY(180deg); }
+  45% { transform: translateY(-8px) rotateY(180deg); }
+  to { transform: none; }
+}
+.deck-draw { animation: deck-draw 0.8s ease-in-out; }
+
+/* Done: the card shrinks from where it was onto the pile. */
+@keyframes pile-drop {
+  from { transform: translateY(-13rem) scale(4); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+.pile-card { animation: pile-drop 0.55s cubic-bezier(0.45, 0, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-peek, .deck-draw, .pile-card { animation: none; }
+}
+
+/* A card face washed with its level colour from the top. */
 .deck-front-tint {
   background: linear-gradient(color-mix(in srgb, var(--c) 22%, #fff), #fff);
 }
 
-/* A card just written or edited flashes once in its deck. */
-@keyframes deck-flash {
-  0%, 100% { box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
-  30% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--nudge-accent) 45%, transparent); }
-}
-.deck-flash { animation: deck-flash 1.2s ease; }
-
-@media (prefers-reduced-motion: reduce) {
-  .deck-peek, .deck-flash { animation: none; }
-}
-
-/* One keyboard focus look for every control (the decks add their own offset). */
+/* One keyboard focus look for every control. */
 @layer base {
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--nudge-accent);

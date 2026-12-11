@@ -4,27 +4,25 @@ import { BrowserRouter } from 'react-router-dom';
 import './index.css';
 import App from './App';
 import MigratePage from './pages/MigratePage';
-import { detectAppLaunch } from './utils/platform';
-import { MIGRATION_PATH, savedStore } from './utils/migration';
-
-// Must run before the router reads the URL (it strips ?source=twa).
-detectAppLaunch();
+import { isPreviousApp } from './utils/platform';
+import { MIGRATION_PATH, savedCardCount, savedStore } from './utils/migration';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
   throw new Error("Could not find root element to mount to");
 }
 
-const root = ReactDOM.createRoot(rootElement);
-// The hand-off to the native app reads the saved cards untouched, so it never mounts the app (testing only).
+const saved = savedStore();
+// The hand-off to the native app (testing only).
 const onMigrationPage = window.location.pathname === MIGRATION_PATH;
-root.render(
+
+ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     {onMigrationPage ? (
-      <MigratePage saved={savedStore()} hash={window.location.hash} />
+      <MigratePage saved={saved} hash={window.location.hash} />
     ) : (
       <BrowserRouter>
-        <App />
+        <App previousApp={isPreviousApp()} cardCount={savedCardCount(saved)} />
       </BrowserRouter>
     )}
   </React.StrictMode>

@@ -1,9 +1,0 @@
-{
-  "name": "Nudge",
-  "short_name": "Nudge",
-  "start_url": "/",
-  "display": "standalone",
-
-  "theme_color": "#f6f5f1",
-  "background_color": "#f6f5f1"
-}  

@@ -1,41 +1,48 @@
+import { ANDROID_PACKAGE } from '../constants';
+
 /**
- * Detects whether Nudge is running inside the Play Store app (a Trusted Web Activity).
+ * Tells whether the site was opened by the previous version of the Android app, the one that only wrapped
+ * this site (a Trusted Web Activity). It is the one that has to be updated on the Play Store.
  *
- * The app opens the site with `?source=twa`, and Chrome also sets an `android-app://` referrer
- * on that first load. Either signal is remembered for the session (sessionStorage is per tab,
- * so it never leaks into normal browsing in Chrome, which shares storage with the app).
+ * It opens `/?source=twa`. Its first releases opened `/`, and those are told apart by the referrer Chrome
+ * sets (`android-app://<package>`) plus the standalone display: the native app has the same package, but
+ * opens pages in a browser tab. Other apps' referrers (a link tapped in Gmail, say) don't count.
+ *
+ * The answer is kept for the session (per tab, so it never leaks into Chrome, which shares storage with
+ * the app). The web version used the same key, so it survives the reload public/sw.js asks for.
  */
 const SESSION_KEY = 'nudge_in_app';
 const SOURCE_PARAM = 'source';
 const SOURCE_VALUE = 'twa';
+const APP_REFERRER = `android-app://${ANDROID_PACKAGE}`;
 
-export const detectAppLaunch = (
-  win: Pick<Window, 'location' | 'history' | 'sessionStorage'> = window,
-  referrer: string = document.referrer,
-): boolean => {
+type AppWindow = Pick<Window, 'location' | 'sessionStorage' | 'matchMedia'>;
+
+const remembered = (win: AppWindow): boolean => {
   try {
-    if (win.sessionStorage.getItem(SESSION_KEY) === '1') return true;
-
-    const params = new URLSearchParams(win.location.search);
-    const fromApp = referrer.startsWith('android-app://') || params.get(SOURCE_PARAM) === SOURCE_VALUE;
-    if (!fromApp) return false;
-
-    win.sessionStorage.setItem(SESSION_KEY, '1');
-    if (params.has(SOURCE_PARAM)) {
-      params.delete(SOURCE_PARAM);
-      const query = params.toString();
-      win.history.replaceState(win.history.state, '', `${win.location.pathname}${query ? `?${query}` : ''}${win.location.hash}`);
-    }
-    return true;
+    return win.sessionStorage.getItem(SESSION_KEY) === '1';
   } catch {
     return false;
   }
 };
 
-export const isRunningInApp = (): boolean => {
+const remember = (win: AppWindow) => {
   try {
-    return window.sessionStorage.getItem(SESSION_KEY) === '1';
+    win.sessionStorage.setItem(SESSION_KEY, '1');
   } catch {
-    return false;
+    // Storage is off limits: this page still knows, the next one will ask again.
   }
+};
+
+export const isPreviousApp = (win: AppWindow = window, referrer: string = document.referrer): boolean => {
+  if (remembered(win)) return true;
+
+  const fromParam = new URLSearchParams(win.location.search).get(SOURCE_PARAM) === SOURCE_VALUE;
+  const fromReferrer =
+    (referrer === APP_REFERRER || referrer.startsWith(`${APP_REFERRER}/`)) &&
+    win.matchMedia('(display-mode: standalone)').matches;
+  if (!fromParam && !fromReferrer) return false;
+
+  remember(win);
+  return true;
 };

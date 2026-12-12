@@ -47,6 +47,22 @@ test.describe('home', () => {
   });
 });
 
+test('a channel link carries the channel to the store button, also on a guide', async ({
+  page,
+}) => {
+  await page.goto('/?ref=instagram');
+  await expect(page.getByRole('link', { name: 'Baixar na Google Play' })).toHaveAttribute(
+    'href',
+    `${PLAY_STORE.replace('utm_source%3Dsite', 'utm_source%3Dinstagram')}`,
+  );
+
+  await page.goto('/app-de-tarefas-para-tdah');
+  await expect(page.getByRole('link', { name: 'Baixar o Nudge na Google Play' })).toHaveAttribute(
+    'href',
+    `${PLAY_STORE.replace('utm_source%3Dsite', 'utm_source%3Dinstagram')}%26utm_campaign%3Dtdah`,
+  );
+});
+
 test.describe('privacy', () => {
   test('opens from the footer, with the text in the HTML', async ({ page }) => {
     await page.goto('/');

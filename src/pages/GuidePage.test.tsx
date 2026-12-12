@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import GuidePage from './GuidePage';
 import { GUIDES } from '../guides';
-import { PLAY_STORE_SITE_URL } from '../constants';
+import { playStoreUrl } from '../utils/channel';
 
 const renderGuide = (index: number) =>
   render(
@@ -25,7 +25,7 @@ describe('GuidePage', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Baixar o Nudge na Google Play' })).toHaveAttribute(
       'href',
-      `${PLAY_STORE_SITE_URL}%26utm_campaign%3Dcasa`,
+      playStoreUrl({ campaign: 'casa' }),
     );
   });
 

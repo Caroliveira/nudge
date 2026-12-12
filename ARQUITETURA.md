@@ -22,7 +22,7 @@ Cada página é um arquivo próprio, com o `<head>` dela e o texto já no HTML, 
 ## Pastas
 - `src/pages/`: uma página por arquivo. `src/components/`: o que é compartilhado; `preview/` é a prévia do baralho da página inicial.
 - `src/text/pt.ts`: todos os textos. `src/seo.ts`: título, descrição, prévia de link, JSON-LD e sitemap.
-- `src/utils/platform.ts`: reconhece a versão antiga do app. `src/utils/migration.ts`: a passagem das cartas.
+- `src/utils/platform.ts`: reconhece a versão antiga do app. `src/utils/migration.ts`: a passagem das cartas. `src/utils/channel.ts`: o canal do `?ref=` que vai no botão da loja.
 - `public/`: arquivos servidos como estão. `_headers` (cabeçalhos de segurança e cache), `sw.js` (aposenta o service worker da versão web), `.well-known/assetlinks.json` (liga o site ao app), `og-image.png` (prévia de link, a mesma arte da Play Store), `robots.txt`.
 - `e2e/`: testes no navegador. `scripts/`: build, `smoke` e o guarda da publicação.
 

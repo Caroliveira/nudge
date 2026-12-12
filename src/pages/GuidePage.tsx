@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { t, tList } from '@/text';
 import { GUIDES, type Guide, type GuideQuestion } from '../guides';
-import { playStoreGuideUrl } from '../constants';
 import PageHeader from '../components/PageHeader';
 import PlayStoreLink from '../components/PlayStoreLink';
 import SiteFooter from '../components/SiteFooter';
@@ -48,7 +47,7 @@ const GuidePage: React.FC<{ guide: Guide }> = ({ guide }) => {
       </section>
 
       <div className="flex flex-col items-start gap-3 mb-10">
-        <PlayStoreLink href={playStoreGuideUrl(guide.id)}>{t('guides.download')}</PlayStoreLink>
+        <PlayStoreLink campaign={guide.id}>{t('guides.download')}</PlayStoreLink>
         <p className="text-sm text-soft">{t('guides.free')}</p>
       </div>
 

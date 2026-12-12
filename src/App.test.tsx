@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
-import { PLAY_STORE_SITE_URL } from './constants';
+import { playStoreUrl } from './utils/channel';
 
 vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 
@@ -20,7 +20,7 @@ describe('App in the browser', () => {
     renderAt('/');
 
     expect(screen.getByRole('heading', { level: 1, name: /Uma carta por vez/ })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Baixar na Google Play' })).toHaveAttribute('href', PLAY_STORE_SITE_URL);
+    expect(screen.getByRole('link', { name: 'Baixar na Google Play' })).toHaveAttribute('href', playStoreUrl());
     expect(screen.getByRole('link', { name: 'Política de Privacidade' })).toHaveAttribute('href', '/privacy');
     expect(screen.getByRole('link', { name: 'nudge@linaoliveira.dev' })).toHaveAttribute('href', 'mailto:nudge@linaoliveira.dev');
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
@@ -43,7 +43,7 @@ describe('App in the previous Android version', () => {
     renderAt(path, { previousApp: true, cardCount: 12 });
 
     expect(screen.getByRole('heading', updateTitle)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Atualizar na Play Store' })).toHaveAttribute('href', PLAY_STORE_SITE_URL);
+    expect(screen.getByRole('link', { name: 'Atualizar na Play Store' })).toHaveAttribute('href', playStoreUrl());
     expect(screen.getByText('Suas 12 cartas continuam neste aparelho')).toBeInTheDocument();
     expect(screen.getByText(/Trazer minhas cartas da versão anterior/)).toBeInTheDocument();
   });

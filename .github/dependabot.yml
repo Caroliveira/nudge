@@ -12,6 +12,10 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: '@eslint/js'
         update-types: [version-update:semver-major]
+      # The types follow the Node the site builds and tests on (22: .nvmrc, CI, Cloudflare). Remove this
+      # when that moves up, and update @types/node to the same major.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
     groups:
       dev-tools:
         dependency-type: development

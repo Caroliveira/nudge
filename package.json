@@ -21,7 +21,7 @@
     "check": "npm audit --audit-level=high && npm run lint && npm run typecheck && vitest run"
   },
   "dependencies": {
-    "lucide-react": "^0.564.0",
+    "lucide-react": "^1.89.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.13.0"

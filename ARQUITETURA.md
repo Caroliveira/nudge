@@ -8,6 +8,7 @@ Site estático na Cloudflare (Workers static assets, sem código no servidor, se
 |---|---|---|
 | `/` | `index.html` | Página de apresentação, com a prévia do baralho. Aberta pela versão antiga do app (`/?source=twa` ou o referrer do app), vira o aviso para atualizar |
 | `/privacy` | `privacy.html` | Política de privacidade (o app e o site) |
+| `/organizar-tarefas-de-casa`, `/app-de-tarefas-diarias-gratis`, `/app-de-tarefas-para-tdah` | `<endereço>.html` | Guias, um por busca real (`src/guides.ts`, textos em `guides.*` no `pt.ts`), com `FAQPage` e `BreadcrumbList` no JSON-LD |
 | `/migrar` | `migrar.html` | Entrega ao app nativo as cartas da versão web (só durante o teste). Renderizada só no navegador |
 | qualquer outro | `404.html`, com status 404 | Página não encontrada |
 
@@ -16,7 +17,7 @@ Cada página é um arquivo próprio, com o `<head>` dela e o texto já no HTML, 
 ## Build (`npm run build`)
 1. `vite build`: o app em `dist/`, com hash no nome dos arquivos.
 2. `vite build --ssr src/entry-server.tsx`: a versão para gerar HTML no build.
-3. `node scripts/prerender.mjs`: grava `index.html`, `privacy.html`, `404.html` e `migrar.html`, cada um com seu `<head>` e seu texto, e o `sitemap.xml` (só as páginas de busca).
+3. `node scripts/prerender.mjs`: grava `index.html`, `privacy.html`, um arquivo por guia, `404.html` e `migrar.html`, cada um com seu `<head>` e seu texto, e o `sitemap.xml` (só as páginas de busca).
 
 ## Pastas
 - `src/pages/`: uma página por arquivo. `src/components/`: o que é compartilhado; `preview/` é a prévia do baralho da página inicial.

@@ -5,6 +5,18 @@ const SITE = 'https://nudge.linaoliveira.dev';
 const SEARCH_PAGES = [
   { path: '/', title: 'Nudge: uma carta por vez, no ritmo da sua energia' },
   { path: '/privacy', title: 'Política de Privacidade | Nudge' },
+  {
+    path: '/organizar-tarefas-de-casa',
+    title: 'Como organizar as tarefas de casa sem cronograma | Nudge',
+  },
+  {
+    path: '/app-de-tarefas-diarias-gratis',
+    title: 'App de tarefas diárias grátis e sem cadastro | Nudge',
+  },
+  {
+    path: '/app-de-tarefas-para-tdah',
+    title: 'App de tarefas para TDAH: uma tarefa por vez | Nudge',
+  },
 ];
 
 for (const { path, title } of SEARCH_PAGES) {

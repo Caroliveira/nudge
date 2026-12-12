@@ -12,5 +12,9 @@ export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${A
 /** The site's buttons: the store records installs that came from here (Play Console → user acquisition, by UTM). */
 export const PLAY_STORE_SITE_URL = `${PLAY_STORE_URL}&referrer=utm_source%3Dsite`;
 
+/** A guide's button also names the guide, so Play Console shows which page brought the install. */
+export const playStoreGuideUrl = (guideId: string) =>
+  `${PLAY_STORE_SITE_URL}${encodeURIComponent(`&utm_campaign=${guideId}`)}`;
+
 /** Where the web version kept the cards. The site only reads it, so /migrar can still hand them over. */
 export const STORAGE_KEY = 'nudge_tasks';

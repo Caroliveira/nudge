@@ -70,8 +70,113 @@ export const pt = {
     title_other: "Suas {{count}} cartas continuam neste aparelho",
     body: "No app atualizado, abra Configurações e toque em “Trazer minhas cartas da versão anterior”. Até lá, não limpe os dados do Chrome."
   },
+  guides: {
+    stepsTitle: "Passo a passo",
+    faqTitle: "Perguntas frequentes",
+    download: "Baixar o Nudge na Google Play",
+    free: "Grátis, sem anúncios e sem conta. Para Android.",
+    related: "Outros guias",
+    home: "Início",
+    casa: {
+      seoTitle: "Como organizar as tarefas de casa sem cronograma | Nudge",
+      description: "Um jeito de manter a casa em dia sem planilha: cada tarefa vira uma carta que volta sozinha no dia dela, e você faz uma por vez.",
+      title: "Como organizar as tarefas de casa sem cronograma de limpeza",
+      link: "Tarefas de casa",
+      answer: "Em vez de um cronograma de limpeza fixo, anote cada tarefa uma vez e diga de quanto em quanto tempo ela volta: a louça todo dia, a roupa de cama toda semana, a geladeira todo mês. No Nudge, cada tarefa vira uma carta que volta sozinha para o monte no dia dela, e você só faz a que aparece.",
+      steps: [
+        "Liste o que precisa ser feito na casa, sem pensar em dia da semana: lavar a louça, regar as plantas, trocar a roupa de cama, limpar a geladeira.",
+        "Para cada tarefa, escolha quando ela volta: todo dia, toda semana, todo mês ou a cada tantos dias.",
+        "Separe pela energia que cada uma pede: baixa (regar as plantas), média (pôr a roupa para lavar) ou alta (faxina no banheiro).",
+        "Na hora de fazer, toque no monte que combina com o seu momento. Aparece uma carta só. Fez? Ela sai do monte até o dia de voltar.",
+        "Ficou alguma para trás? As Sugeridas do dia mostram as cartas que mais pedem atenção hoje."
+      ],
+      faq: [
+        {
+          question: "Preciso de um cronograma de limpeza semanal?",
+          answer: "Não. O cronograma fixo desanda na primeira semana corrida. Com cartas que voltam sozinhas, o que ficou para trás continua no monte, e você retoma de onde parou, sem refazer a planilha."
+        },
+        {
+          question: "Por onde começo se não sei o que pôr?",
+          answer: "O app tem montes de exemplo em “Jeitos de usar”. O “A casa em dia” já traz tarefas da casa separadas por energia: é só escolher as que servem para você."
+        },
+        {
+          question: "Dá para dividir as tarefas com quem mora comigo?",
+          answer: "Ainda não. O Nudge funciona num aparelho só, sem conta e sem sincronizar. Cada pessoa pode ter as próprias cartas no celular dela."
+        },
+        {
+          question: "Funciona no iPhone?",
+          answer: "Ainda não: por enquanto, só Android."
+        }
+      ]
+    },
+    diarias: {
+      seoTitle: "App de tarefas diárias grátis e sem cadastro | Nudge",
+      description: "Organize as tarefas e os hábitos do dia sem criar conta: grátis, sem anúncios e tudo guardado no seu celular. Uma tarefa por vez.",
+      title: "App de tarefas diárias grátis, sem cadastro",
+      link: "Tarefas diárias",
+      answer: "O Nudge é um app de tarefas diárias e hábitos para Android, grátis, sem anúncios e sem cadastro: você abre e já usa, e as cartas ficam só no seu celular. Em vez de uma lista comprida, ele mostra uma tarefa por vez, do monte de energia que você escolher.",
+      steps: [
+        "Instale o Nudge pela Google Play e abra. Não tem cadastro nem login.",
+        "Crie as cartas do seu dia: tomar o remédio, ler 10 páginas, alongar. Cada uma pode voltar todo dia, toda semana, todo mês ou a cada tantos dias.",
+        "Toque no monte da sua energia e faça a carta que aparecer. Não é a hora dela? Peça outra.",
+        "Veja no Relatório as cartas feitas hoje e a sua sequência de dias.",
+        "Se quiser, ligue um lembrete diário e ponha os widgets na tela inicial do celular."
+      ],
+      faq: [
+        {
+          question: "Precisa criar conta?",
+          answer: "Não. O Nudge não tem conta nem login. Tudo fica no seu aparelho, e dá para guardar uma cópia das cartas num arquivo quando quiser."
+        },
+        {
+          question: "Serve como app de hábitos?",
+          answer: "Serve. Um hábito é uma carta que volta todo dia, ou no intervalo que você escolher, e o Relatório mostra quantos dias seguidos você fez alguma carta."
+        },
+        {
+          question: "Tem anúncio?",
+          answer: "Não. O Nudge é grátis e sem anúncios."
+        },
+        {
+          question: "Precisa de internet?",
+          answer: "Não. O app funciona sem internet e não manda suas cartas para lugar nenhum."
+        }
+      ]
+    },
+    tdah: {
+      seoTitle: "App de tarefas para TDAH: uma tarefa por vez | Nudge",
+      description: "Para quem trava diante de uma lista enorme: o Nudge mostra uma tarefa só, do tamanho da energia que você tem agora. Grátis e sem conta.",
+      title: "App de tarefas para TDAH e dias de pouca energia",
+      link: "TDAH e pouca energia",
+      answer: "Lista comprida paralisa quem tem TDAH ou está sem energia: tudo parece urgente e nada começa. O Nudge esconde a lista e mostra uma tarefa só, do monte de energia que você escolher (baixa, média ou alta), para o próximo passo ser pequeno o bastante para começar.",
+      steps: [
+        "Ponha no app as tarefas que costumam travar, uma por carta.",
+        "Separe pela energia que cada uma pede. Na dúvida, energia baixa: dá para mudar depois.",
+        "Num dia ruim, toque no monte da energia baixa. Uma carta pequena feita já conta para a sequência de dias.",
+        "Não dá para fazer essa? Toque em Outra. Nenhuma carta fica vermelha nem vira cobrança: a carta esquecida só envelhece, amarela e ganha uma marca de caneca.",
+        "Se ajudar, deixe o widget do Baralho na tela inicial: ele já abre uma carta da energia que você tocar."
+      ],
+      faq: [
+        {
+          question: "O Nudge trata TDAH?",
+          answer: "Não. O Nudge é um app de tarefas, não um tratamento. Ele só tira da frente a lista inteira, que é o que costuma travar. Para o TDAH, procure um profissional de saúde."
+        },
+        {
+          question: "E se eu passar dias sem abrir o app?",
+          answer: "Nada some e ninguém dá bronca. As cartas continuam no monte, e as Sugeridas do dia mostram por onde recomeçar."
+        },
+        {
+          question: "Por que escolher pela energia, e não pela prioridade?",
+          answer: "Porque, num dia de pouca energia, a tarefa mais importante costuma ser justamente a que não sai. Escolher pela energia ajuda a fazer alguma coisa em vez de nada."
+        },
+        {
+          question: "É grátis?",
+          answer: "Sim: grátis, sem anúncios e sem conta. Para Android."
+        }
+      ]
+    }
+  },
   footer: {
-    privacy: "Política de Privacidade"
+    privacy: "Política de Privacidade",
+    guides: "Guias"
   },
   migrate: {
     title: "Suas cartas da versão anterior",

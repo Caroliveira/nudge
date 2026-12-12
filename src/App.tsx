@@ -5,6 +5,8 @@ import LandingPage from './pages/LandingPage';
 import NotFoundPage from './pages/NotFoundPage';
 import PrivacyPage from './pages/PrivacyPage';
 import UpdatePage from './pages/UpdatePage';
+import GuidePage from './pages/GuidePage';
+import { GUIDES } from './guides';
 import { APP_ROUTES } from './constants';
 import { useScrollToTop } from './hooks/useScrollToTop';
 
@@ -27,6 +29,9 @@ const App: React.FC<AppProps> = ({ previousApp, cardCount }) => {
         <Routes>
           <Route path={APP_ROUTES.HOME} element={previousApp ? updatePage : <LandingPage cardCount={cardCount} />} />
           <Route path={APP_ROUTES.PRIVACY} element={<PrivacyPage />} />
+          {GUIDES.map((guide) => (
+            <Route key={guide.id} path={guide.path} element={<GuidePage guide={guide} />} />
+          ))}
           <Route path="*" element={previousApp ? updatePage : <NotFoundPage />} />
         </Routes>
       </ErrorBoundary>

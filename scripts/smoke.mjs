@@ -43,6 +43,7 @@ check(headers.get('content-security-policy')?.includes("default-src 'self'"), 'C
 check(headers.get('x-content-type-options') === 'nosniff', 'nosniff header');
 
 check((await get('/privacy')).status === 200, '/privacy answers 200');
+check((await get('/organizar-tarefas-de-casa')).status === 200, '/organizar-tarefas-de-casa answers 200');
 check((await get('/migrar')).status === 200, '/migrar answers 200');
 check((await get('/sw.js')).status === 200, '/sw.js answers 200 (retires the old app)');
 check((await get('/.well-known/assetlinks.json')).status === 200, 'assetlinks.json answers 200');

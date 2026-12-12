@@ -3,9 +3,10 @@
  * and structured data. scripts/prerender.mjs writes it into each page's HTML, so it is there before any
  * JavaScript runs.
  */
-import { t } from './text';
+import { t, tList } from './text';
 import { APP_ROUTES, CONTACT_EMAIL, PLAY_STORE_URL } from './constants';
 import { MIGRATION_PATH } from './utils/migration';
+import { GUIDES, type Guide, type GuideQuestion } from './guides';
 
 export const SITE_URL = 'https://nudge.linaoliveira.dev';
 
@@ -23,6 +24,8 @@ export interface PageMeta {
   prerender: boolean;
   /** For sitemap.xml: when the page's content last changed (YYYY-MM-DD). */
   updated?: string;
+  /** Set on a guide: its FAQ and breadcrumb go into the structured data. */
+  guide?: Guide;
 }
 
 export const HOME: PageMeta = {
@@ -63,7 +66,19 @@ export const MIGRATE: PageMeta = {
   prerender: false,
 };
 
-export const PAGES: readonly PageMeta[] = [HOME, PRIVACY, NOT_FOUND, MIGRATE];
+/** One page per guide, written as `<path>.html` (Cloudflare serves /x from x.html). */
+export const GUIDE_PAGES: readonly PageMeta[] = GUIDES.map((guide) => ({
+  path: guide.path,
+  file: `${guide.path.slice(1)}.html`,
+  title: t(`guides.${guide.id}.seoTitle`),
+  description: t(`guides.${guide.id}.description`),
+  indexable: true,
+  prerender: true,
+  updated: guide.updated,
+  guide,
+}));
+
+export const PAGES: readonly PageMeta[] = [HOME, PRIVACY, ...GUIDE_PAGES, NOT_FOUND, MIGRATE];
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -100,6 +115,27 @@ export function structuredData(): object[] {
     publisher: { '@id': organization['@id'] },
   };
   return [{ '@context': 'https://schema.org', '@graph': [organization, website, app] }];
+}
+
+/** A guide's questions (FAQPage) and where it sits (BreadcrumbList), the types AI assistants and Google quote. */
+export function guideStructuredData(guide: Guide): object[] {
+  const faq = {
+    '@type': 'FAQPage',
+    inLanguage: 'pt-BR',
+    mainEntity: tList<GuideQuestion[]>(`guides.${guide.id}.faq`).map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('guides.home'), item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: t(`guides.${guide.id}.title`), item: `${SITE_URL}${guide.path}` },
+    ],
+  };
+  return [{ '@context': 'https://schema.org', '@graph': [faq, breadcrumb] }];
 }
 
 /** JSON inside <script>: `<` escaped so the text can never close the tag. */
@@ -140,6 +176,7 @@ export function renderHead(page: PageMeta): string {
     `<meta name="twitter:image" content="${image}" />`,
   );
   if (page === HOME) lines.push(...structuredData().map(jsonLd));
+  if (page.guide) lines.push(...guideStructuredData(page.guide).map(jsonLd));
   return lines.join('\n    ');
 }
 

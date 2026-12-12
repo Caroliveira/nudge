@@ -2,6 +2,7 @@ import React from 'react';
 import { t, tList } from '@/text';
 import { CONTACT_EMAIL } from '../constants';
 import PageHeader from '../components/PageHeader';
+import SiteFooter from '../components/SiteFooter';
 
 interface PolicySection {
   title: string;
@@ -13,7 +14,7 @@ const PrivacyPage: React.FC = () => {
   const sections = tList<PolicySection[]>('privacy.sections');
 
   return (
-    <article className="w-full max-w-2xl mx-auto pt-4 pb-6">
+    <article className="w-full max-w-2xl mx-auto pt-4">
       <PageHeader title={t('privacy.title')} />
 
       <p className="bg-white rounded-2xl shadow-sm p-5 text-text font-medium leading-relaxed mb-7">{t('privacy.summary')}</p>
@@ -36,6 +37,8 @@ const PrivacyPage: React.FC = () => {
 
         <p className="text-xs text-soft">{t('privacy.updated')}</p>
       </div>
+
+      <SiteFooter />
     </article>
   );
 };

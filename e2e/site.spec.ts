@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { collectConsoleErrors, expectAccessible } from './helpers';
 
-const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.lina_oliveira.nudge.twa&referrer=utm_source%3Dsite';
+const PLAY_STORE =
+  'https://play.google.com/store/apps/details?id=com.lina_oliveira.nudge.twa&referrer=utm_source%3Dsite';
 
 test.describe('home', () => {
   test('tries the deck and ends on the Play Store button', async ({ page }) => {
@@ -64,6 +65,48 @@ test.describe('privacy', () => {
     await page.goto('/privacy');
     await expectAccessible(page);
   });
+});
+
+const GUIDES = [
+  {
+    path: '/organizar-tarefas-de-casa',
+    title: 'Como organizar as tarefas de casa sem cronograma de limpeza',
+  },
+  { path: '/app-de-tarefas-diarias-gratis', title: 'App de tarefas diárias grátis, sem cadastro' },
+  { path: '/app-de-tarefas-para-tdah', title: 'App de tarefas para TDAH e dias de pouca energia' },
+];
+
+test.describe('guides', () => {
+  test('open from the footer of the home page', async ({ page }) => {
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: 'Guias' })
+      .getByRole('link', { name: 'Tarefas de casa' })
+      .click();
+    await expect(page).toHaveURL('/organizar-tarefas-de-casa');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(GUIDES[0].title);
+  });
+
+  for (const guide of GUIDES) {
+    test(`${guide.path} sends its text and questions in the HTML`, async ({ browser }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false });
+      const page = await context.newPage();
+      const response = await page.goto(guide.path);
+      expect(response?.status()).toBe(200);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(guide.title);
+      await expect(page.getByRole('heading', { name: 'Perguntas frequentes' })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Baixar o Nudge na Google Play' })).toBeVisible();
+      expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain(
+        'FAQPage',
+      );
+      await context.close();
+    });
+
+    test(`${guide.path} meets WCAG 2.2 AA`, async ({ page }) => {
+      await page.goto(guide.path);
+      await expectAccessible(page);
+    });
+  }
 });
 
 test.describe('pages that do not exist', () => {

@@ -5,6 +5,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # eslint-plugin-react 7.37 does not accept eslint 10 yet. Remove this when a version that does is out
+      # (npm view eslint-plugin-react peerDependencies), and update eslint and @eslint/js together.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      - dependency-name: '@eslint/js'
+        update-types: [version-update:semver-major]
     groups:
       dev-tools:
         dependency-type: development

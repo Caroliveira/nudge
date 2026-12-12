@@ -1,7 +1,7 @@
 /**
  * What search engines and AI assistants read in each page's <head>: title, description, link preview
- * and structured data. The build writes it into the HTML (vite.config.ts and scripts/prerender.mjs),
- * so it is there before any JavaScript runs. Plain TypeScript: vite.config.ts imports it too.
+ * and structured data. scripts/prerender.mjs writes it into each page's HTML, so it is there before any
+ * JavaScript runs.
  */
 import { t } from './text';
 import { APP_ROUTES, CONTACT_EMAIL, PLAY_STORE_URL } from './constants';

@@ -1,7 +1,7 @@
 # Arquitetura
 
 ## Visão geral
-Site estático na Cloudflare (Workers static assets, sem código no servidor, sem banco e sem API) em **https://nudge.linaoliveira.dev**. Feito com Vite, React 19, TypeScript e Tailwind 4. O app de verdade é o `nudge-android` (Kotlin + Compose), que não usa a internet.
+Site estático na Cloudflare (Workers static assets, sem código no servidor, sem banco e sem API) em **https://nudge.linaoliveira.dev**. Feito com Vite 8, React 19, TypeScript e Tailwind 4. O app de verdade é o `nudge-android` (Kotlin + Compose), que não usa a internet.
 
 ## Páginas
 | Endereço | Arquivo servido | O que é |
@@ -14,7 +14,7 @@ Site estático na Cloudflare (Workers static assets, sem código no servidor, se
 Cada página é um arquivo próprio, com o `<head>` dela e o texto já no HTML, para o Google e as IAs lerem sem JavaScript. No navegador, o `main.tsx` desenha a página por cima (`createRoot`, não `hydrate`, porque a versão antiga do app vê outra tela no mesmo endereço).
 
 ## Build (`npm run build`)
-1. `vite build`: o app em `dist/`, com hash no nome dos arquivos. Um plugin em `vite.config.ts` escreve no `index.html` o `<head>` da página inicial (`src/seo.ts`).
+1. `vite build`: o app em `dist/`, com hash no nome dos arquivos.
 2. `vite build --ssr src/entry-server.tsx`: a versão para gerar HTML no build.
 3. `node scripts/prerender.mjs`: grava `index.html`, `privacy.html`, `404.html` e `migrar.html`, cada um com seu `<head>` e seu texto, e o `sitemap.xml` (só as páginas de busca).
 

@@ -44,8 +44,10 @@ manifest-checksum.txt
 *.idsig
 twa-manifest.json
 
-# Coverage
+# Coverage and browser tests
 coverage/
+test-results/
+playwright-report/
 
 # Agent Config
 .agents/
@@ -57,3 +59,12 @@ coverage/
 # Local QA reviews and data backups
 review/
 backup/
+
+# Market research and planned prices: never in this public repository
+docs/*-pesquisa-de-mercado.md
+
+# TypeScript incremental build
+*.tsbuildinfo
+
+# Claude Code (local)
+.claude/

@@ -1,0 +1,91 @@
+import { expect, test } from '@playwright/test';
+import { collectConsoleErrors, expectAccessible } from './helpers';
+
+const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.lina_oliveira.nudge.twa';
+
+test.describe('home', () => {
+  test('tries the deck and ends on the Play Store button', async ({ page }) => {
+    const errors = collectConsoleErrors(page);
+    await page.goto('/');
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Uma carta por vez, no ritmo da sua energia',
+    );
+    await page.getByRole('button', { name: /^Baixa, 3 cartas/ }).click();
+    await expect(page.getByText('Regar as plantas')).toBeVisible();
+    await page.getByRole('button', { name: 'Feito' }).click();
+    await expect(page.getByText('Feitas hoje: 1')).toBeVisible();
+
+    await expect(page.getByRole('link', { name: 'Baixar na Google Play' })).toHaveAttribute(
+      'href',
+      PLAY_STORE,
+    );
+    expect(errors).toEqual([]);
+  });
+
+  test('meets WCAG 2.2 AA', async ({ page }) => {
+    await page.goto('/');
+    await expectAccessible(page);
+  });
+
+  test('sends the text in the HTML, for search engines and AI assistants', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/');
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Uma carta por vez, no ritmo da sua energia',
+    );
+    await expect(page.getByRole('link', { name: 'Baixar na Google Play' })).toBeVisible();
+    await context.close();
+  });
+
+  test('shows the notice to update when the old Android app opens it', async ({ page }) => {
+    await page.goto('/?source=twa');
+    await expect(page.getByRole('heading', { name: 'O Nudge tem uma versão nova' })).toBeVisible();
+  });
+});
+
+test.describe('privacy', () => {
+  test('opens from the footer, with the text in the HTML', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Política de Privacidade' }).click();
+    await expect(page).toHaveURL(/\/privacy$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Política de Privacidade' }),
+    ).toBeVisible();
+
+    const response = await page.request.get('/privacy');
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain('Seus dados ficam no seu aparelho');
+  });
+
+  test('meets WCAG 2.2 AA', async ({ page }) => {
+    await page.goto('/privacy');
+    await expectAccessible(page);
+  });
+});
+
+test.describe('pages that do not exist', () => {
+  test('answer 404 with a way back home', async ({ page }) => {
+    const response = await page.goto('/nao-existe');
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { name: 'Página não encontrada' })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+
+    await page.getByRole('link', { name: 'Voltar ao início' }).click();
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('meet WCAG 2.2 AA', async ({ page }) => {
+    await page.goto('/nao-existe');
+    await expectAccessible(page);
+  });
+});
+
+test('the hand-off page opens, and asks to come from the app', async ({ page }) => {
+  const response = await page.goto('/migrar');
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole('heading', { name: 'Suas cartas da versão anterior' })).toBeVisible();
+  await expect(page.getByText(/Abra esta página pelo app Nudge/)).toBeVisible();
+});

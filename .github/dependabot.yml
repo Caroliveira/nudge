@@ -12,6 +12,10 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: '@eslint/js'
         update-types: [version-update:semver-major]
+      # typescript-eslint 8 accepts TypeScript up to 6.0. Remove this when a version that takes 7 is out
+      # (npm view typescript-eslint peerDependencies).
+      - dependency-name: typescript
+        versions: ['>=7.0.0']
       # The types follow the Node the site builds and tests on (22: .nvmrc, CI, Cloudflare). Remove this
       # when that moves up, and update @types/node to the same major.
       - dependency-name: '@types/node'

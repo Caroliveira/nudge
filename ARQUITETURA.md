@@ -1,7 +1,7 @@
 # Arquitetura
 
 ## Visão geral
-Site estático na Cloudflare (Workers static assets, sem código no servidor, sem banco e sem API) em **https://nudge.linaoliveira.dev**. Feito com Vite 8, React 19, TypeScript e Tailwind 4. O app de verdade é o `nudge-android` (Kotlin + Compose), que não usa a internet.
+Site estático na Cloudflare (Workers static assets, sem código no servidor, sem banco e sem API) em **https://nudge.linaoliveira.dev**. Feito com Vite 8, React 19, TypeScript 6 e Tailwind 4. O app de verdade é o `nudge-android` (Kotlin + Compose), que não usa a internet.
 
 ## Páginas
 | Endereço | Arquivo servido | O que é |

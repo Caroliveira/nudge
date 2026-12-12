@@ -6,6 +6,19 @@
  */
 export const pt = {
   back: "Voltar",
+  seo: {
+    home: {
+      title: "Nudge: uma carta por vez, no ritmo da sua energia",
+      description: "Seus afazeres e hábitos viram cartas em três montes, um para cada nível de energia. Você escolhe o monte do momento e o Nudge vira uma carta por vez."
+    },
+    privacy: {
+      title: "Política de Privacidade | Nudge",
+      description: "O Nudge não coleta, não vende e não compartilha seus dados. Sem conta e sem login: suas cartas ficam só no seu aparelho."
+    },
+    notFound: { title: "Página não encontrada | Nudge" },
+    migrate: { title: "Suas cartas da versão anterior | Nudge" },
+    imageAlt: "Nudge: três cartas em leque e a frase “Uma carta por vez, do tamanho da sua energia”."
+  },
   landing: {
     title: "Uma carta por vez, no ritmo da sua energia",
     subtitle: "Seus afazeres e hábitos viram cartas em três montes: energia baixa, média e alta. Você escolhe o monte do momento e o Nudge vira uma carta.",

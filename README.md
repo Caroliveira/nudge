@@ -13,6 +13,8 @@ via TWA). Agora o site tem só:
 | `/privacy` | Política de privacidade |
 | `/migrar` | Entrega ao app nativo as cartas da versão anterior (só durante o teste) |
 
+Como funciona e como publicar: [ARQUITETURA.md](ARQUITETURA.md). Regras para agentes: [AGENTS.md](AGENTS.md).
+
 ## O que não pode sair por enquanto
 
 -   `public/sw.js`: substitui o service worker da versão web, que servia o app
@@ -24,10 +26,14 @@ via TWA). Agora o site tem só:
 
 ``` bash
 npm install
-npm run dev
-npm run test
-npm run build
+npm run dev          # http://localhost:3000
+npm test             # testes unitários
+npm run build        # gera dist/, com o texto de cada página no HTML
+npm run test:e2e     # testes no navegador (rode o build antes)
+npm run smoke        # confere o site no ar
 ```
+
+Push na `main` publica sozinho na Cloudflare. Precisa do Node 22.19 ou mais novo.
 
 Para ver o aviso do app antigo, abra `/?source=twa`. O aviso vale até fechar a aba.
 

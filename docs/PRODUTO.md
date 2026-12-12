@@ -1,0 +1,40 @@
+# Produto: para quem é e o que o site faz
+
+## Para quem e por quê
+O Nudge é para quem se perde em listas de tarefas longas e quer algo que respeite o dia de pouca energia. Afazeres e hábitos viram cartas em três montes (energia baixa, média e alta): a pessoa escolhe o monte do momento e o app vira uma carta por vez.
+
+O site existe para a pessoa entender isso em 5 segundos e baixar o app na Play Store. A ação principal do site é o toque em "Baixar na Google Play".
+
+## Diferenciais reais (os únicos que a divulgação pode usar)
+- **Escolha pela energia:** três montes, uma carta por vez. Não é a hora dela? Peça outra.
+- **As cartas voltam sozinhas:** cada carta pode voltar todo dia, toda semana ou todo mês, no intervalo que a pessoa escolher.
+- **Tudo fica no aparelho:** sem conta, sem login, sem rastreamento e sem acesso à internet no app. Dá para guardar uma cópia das cartas (CSV).
+- **Grátis e sem anúncios**, só para Android.
+- Widgets na tela inicial e lembretes opcionais, agendados no próprio aparelho.
+
+Não prometer o que o app não faz: não tem iPhone, não sincroniza entre aparelhos, não tem casa compartilhada.
+
+## Páginas
+### Início (`/`)
+- Título, frase, botão da Play Store e "Grátis, sem anúncios e sem conta. Para Android."
+- Prévia do baralho que dá para tocar (três montes, "Feito", "Outra", "Voltar aos montes"). Não grava nada.
+- Três cartões com os diferenciais e o rodapé (privacidade e e-mail).
+- Quem tinha a versão web e ainda tem cartas no aparelho vê, só no celular, quantas cartas continuam ali e como levá-las ao app.
+- Aberta pela versão antiga do app: vira o aviso "O Nudge tem uma versão nova", com o botão para atualizar.
+- Até o app ser publicado, o botão da Play Store só abre para os testadores.
+
+### Política de privacidade (`/privacy`)
+Resumo num cartão e uma seção por assunto. Vale para o app e para o site. Data da última atualização no fim.
+
+### Passagem das cartas (`/migrar`, só durante o teste)
+Aberta pelo app nativo, em "Trazer minhas cartas da versão anterior", com um código no endereço. Mostra quantas cartas o aparelho guarda e as entrega ao app num toque. Sem o código, pede para abrir pelo app.
+
+### Página não encontrada
+Qualquer outro endereço: "Página não encontrada", com o link para o início. Responde 404.
+
+## Busca (Google e IAs)
+- Hoje só a página inicial e a privacidade estão no `sitemap.xml`. Próximo passo, quando a divulgação começar: uma página por busca real (ver as buscas que já aparecem no Search Console), no formato da casa (resposta no topo, passo a passo, perguntas frequentes) e terminando no botão da Play Store.
+- JSON-LD na página inicial: `Organization`, `WebSite` e `MobileApplication`.
+
+## Medição
+O app não coleta nada, por escolha. As visitas do site vêm do Web Analytics da Cloudflare; instalações, aparelhos ativos e travamentos vêm da Play Console.

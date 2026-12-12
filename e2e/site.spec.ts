@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { collectConsoleErrors, expectAccessible } from './helpers';
 
-const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.lina_oliveira.nudge.twa';
+const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.lina_oliveira.nudge.twa&referrer=utm_source%3Dsite';
 
 test.describe('home', () => {
   test('tries the deck and ends on the Play Store button', async ({ page }) => {

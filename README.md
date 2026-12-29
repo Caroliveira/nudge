@@ -11,7 +11,7 @@ via TWA). Agora o site tem só:
 |---|---|
 | `/` | Landing page. Aberta pelo app antigo (TWA), vira o aviso para atualizar na Play Store |
 | `/privacy` | Política de privacidade |
-| `/migrar` | Entrega ao app nativo as cartas da versão anterior (só durante o teste) |
+| `/migrar` | Entrega ao app nativo as cartas da versão anterior (enquanto o app publicado tiver "Trazer minhas cartas da versão anterior") |
 
 Como funciona e como publicar: [ARQUITETURA.md](ARQUITETURA.md). Regras para agentes: [AGENTS.md](AGENTS.md).
 

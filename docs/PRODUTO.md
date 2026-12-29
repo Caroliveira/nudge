@@ -21,7 +21,6 @@ Não prometer o que o app não faz: não tem iPhone, não sincroniza entre apare
 - Três cartões com os diferenciais e o rodapé (privacidade e e-mail).
 - Quem tinha a versão web e ainda tem cartas no aparelho vê, só no celular, quantas cartas continuam ali e como levá-las ao app.
 - Aberta pela versão antiga do app: vira o aviso "O Nudge tem uma versão nova", com o botão para atualizar.
-- Até o app ser publicado, o botão da Play Store só abre para os testadores.
 
 ### Política de privacidade (`/privacy`)
 Resumo num cartão e uma seção por assunto. Vale para o app e para o site. Data da última atualização no fim, e o rodapé com os guias.
@@ -36,8 +35,8 @@ Escolhidos pelas sugestões do Google em 12/12/2026. Cada um: a resposta em 2 ou
 
 Todas as páginas abertas (início, privacidade, guias) levam aos guias pelo rodapé. Passando de 5 guias, o rodapé troca a lista por um link só, "Guias", para uma página com todos. Guia não tem data: é texto que vale o ano inteiro.
 
-### Passagem das cartas (`/migrar`, só durante o teste)
-Aberta pelo app nativo, em "Trazer minhas cartas da versão anterior", com um código no endereço. Mostra quantas cartas o aparelho guarda e as entrega ao app num toque. Sem o código, pede para abrir pelo app.
+### Passagem das cartas (`/migrar`)
+Aberta pelo app nativo, em "Trazer minhas cartas da versão anterior", com um código no endereço. Mostra quantas cartas o aparelho guarda e as entrega ao app num toque. Sem o código, pede para abrir pelo app. A página fica enquanto a versão do app na loja tiver esse botão.
 
 ### Página não encontrada
 Qualquer outro endereço: "Página não encontrada", com o link para o início. Responde 404.

@@ -202,7 +202,7 @@ export const pt = {
   },
   privacy: {
     title: "Política de Privacidade",
-    updated: "Última atualização: 12 de dezembro de 2026",
+    updated: "Última atualização: 29 de dezembro de 2026",
     summary: "O Nudge não coleta, não vende e não compartilha seus dados pessoais. Não existe conta nem login: tudo o que você cria fica só no seu aparelho. Esta política vale para o app Nudge para Android e para este site.",
     sections: [
       {
@@ -223,7 +223,7 @@ export const pt = {
       },
       {
         title: "Trazer cartas da versão anterior",
-        body: "Enquanto o app estiver em teste, quem usava a versão anterior pode trazer as cartas para o app. A página abre no navegador do seu aparelho, lê as cartas que a versão anterior guardou ali e entrega direto ao app. Nada é enviado para servidores nossos."
+        body: "Quem usava a versão anterior pode trazer as cartas para o app. A página abre no navegador do seu aparelho, lê as cartas que a versão anterior guardou ali e entrega direto ao app. Nada é enviado para servidores nossos."
       },
       {
         title: "Hospedagem do site",

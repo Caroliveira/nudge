@@ -202,7 +202,7 @@ export const pt = {
   },
   privacy: {
     title: "Política de Privacidade",
-    updated: "Última atualização: 29 de dezembro de 2026",
+    updated: "Última atualização: 1º de janeiro de 2027",
     summary: "O Nudge não coleta, não vende e não compartilha seus dados pessoais. Não existe conta nem login: tudo o que você cria fica só no seu aparelho. Esta política vale para o app Nudge para Android e para este site.",
     sections: [
       {
@@ -227,7 +227,7 @@ export const pt = {
       },
       {
         title: "Hospedagem do site",
-        body: "Este site é servido pela Cloudflare. Como acontece com qualquer site, o provedor de hospedagem pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento do serviço. Para saber quantas pessoas visitam o site, usamos o Web Analytics da Cloudflare, que conta as visitas sem cookies e sem identificar quem visita. Não usamos esses dados para identificar você."
+        body: "Este site é servido pela Cloudflare. Como acontece com qualquer site, o provedor de hospedagem pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento do serviço. Para saber quantas pessoas visitam o site, usamos o Web Analytics da Cloudflare, que conta as visitas sem cookies e sem identificar quem visita. Também contamos quantas vezes o botão da Play Store é tocado e por qual link a visita chegou, só o total, sem saber quem tocou. Não usamos esses dados para identificar você."
       },
       {
         title: "Como apagar seus dados",

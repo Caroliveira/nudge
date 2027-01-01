@@ -12,7 +12,7 @@ const UpdatePage: React.FC<{ cardCount: number }> = ({ cardCount }) => (
       <h1 className="text-[1.7rem] leading-tight text-ink font-semibold tracking-tight text-balance">{t('update.title')}</h1>
       <p className="text-soft max-w-sm text-balance">{t('update.body')}</p>
     </div>
-    <PlayStoreLink>{t('update.button')}</PlayStoreLink>
+    <PlayStoreLink source="update">{t('update.button')}</PlayStoreLink>
     <SavedCardsNote count={cardCount} />
   </section>
 );

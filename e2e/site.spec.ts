@@ -63,6 +63,33 @@ test('a channel link carries the channel to the store button, also on a guide', 
   );
 });
 
+test('a tap on the store button is counted once, by channel, and still opens the store', async ({
+  page,
+}) => {
+  const errors = collectConsoleErrors(page);
+  await page.route('https://play.google.com/**', (route) => route.fulfill({ body: 'store' }));
+  await page.goto('/?ref=instagram');
+  const taps: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/taps/')) taps.push(new URL(request.url()).pathname);
+  });
+
+  await page.getByRole('link', { name: 'Baixar na Google Play' }).click();
+  await expect(page).toHaveURL(/^https:\/\/play\.google\.com\//);
+  expect(taps).toEqual(['/taps/instagram.txt']);
+  // The page is gone before the answer, so the file is checked on its own.
+  expect((await page.request.get('/taps/instagram.txt')).status()).toBe(200);
+  expect(errors).toEqual([]);
+});
+
+test('the store still opens when the count fails', async ({ page }) => {
+  await page.route('https://play.google.com/**', (route) => route.fulfill({ body: 'store' }));
+  await page.route('**/taps/**', (route) => route.abort());
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Baixar na Google Play' }).click();
+  await expect(page).toHaveURL(/^https:\/\/play\.google\.com\//);
+});
+
 test.describe('privacy', () => {
   test('opens from the footer, with the text in the HTML', async ({ page }) => {
     await page.goto('/');

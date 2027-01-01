@@ -6,8 +6,8 @@ import { PLAY_STORE_URL } from '../constants';
  * button passes the channel on as the install's UTM source, so Play Console shows installs by channel.
  * Without one, the source is `site`.
  *
- * Nothing leaves the device: the channel is kept for the session (per tab), so it survives a click to a
- * guide, and goes only into the store link.
+ * The channel is kept for the session (per tab), so it survives a click to a guide. It goes into the store
+ * link and picks which count a tap on the button adds to (`storeTap.ts`).
  */
 export const CHANNEL_PARAM = 'ref';
 const SESSION_KEY = 'nudge_ref';

@@ -46,9 +46,9 @@ Qualquer outro endereço: "Página não encontrada", com o link para o início. 
 - JSON-LD na página inicial: `Organization`, `WebSite` e `MobileApplication`.
 
 ## Medição
-O app não coleta nada, por escolha. As visitas do site vêm do Web Analytics da Cloudflare; instalações, aparelhos ativos e travamentos vêm da Play Console.
+O app não coleta nada, por escolha. As visitas do site vêm do Web Analytics da Cloudflare; instalações, aparelhos ativos e travamentos vêm da Play Console. Os toques no botão da Play Store são contados por canal, só o total (`src/utils/storeTap.ts`); o aviso de atualização da versão antiga conta à parte (`update`).
 
 ## Divulgação e origem das instalações
 - Cada lugar de divulgação tem o seu link do site: `https://nudge.linaoliveira.dev/?ref=<canal>` (minúsculas, números e hífen, até 30 caracteres). A lista fica em `central/nudge/marketing/README.md`.
-- O site guarda o canal durante a visita (`sessionStorage`, só naquela aba) e o botão da loja manda para a Play Store como `utm_source`; num guia, o guia vai como `utm_campaign`. Sem canal, a origem é `site`. O canal não vai para nenhum outro lugar (`src/utils/channel.ts`).
+- O site guarda o canal durante a visita (`sessionStorage`, só naquela aba) e o botão da loja manda para a Play Store como `utm_source`; num guia, o guia vai como `utm_campaign`. Sem canal, a origem é `site`. Fora isso, o canal só escolhe em qual contagem de toques entra (`src/utils/channel.ts`).
 - A Play Console mostra as instalações por origem (Aquisição de usuários, por campanha UTM), mas só a partir da publicação: o link de teste não leva origem.

@@ -15,7 +15,7 @@ Se uma regra destes arquivos mudar durante o trabalho, **atualize o arquivo na m
 - **Quem ainda tem a versão antiga** (o site dentro do app, TWA) abre este site e precisa ver o aviso para atualizar. Não remova `public/sw.js`, `public/.well-known/assetlinks.json` nem o aviso (`/?source=twa`) enquanto houver gente nessa versão.
 - **As cartas da versão web ficam no `localStorage` do aparelho** (`nudge_tasks`). O site só lê, nunca escreve nem apaga.
 - `/migrar` e "Trazer minhas cartas da versão anterior" são temporários. O app publicado (2.2.0) ainda abre essa página: ela só sai depois que uma versão sem o botão estiver na loja.
-- **Sem dado de ninguém:** nada de login, banco, formulário próprio ou ferramenta de análise no código. As visitas são contadas pelo Web Analytics da Cloudflare, ligado na zona (não está no código).
+- **Sem dado de ninguém:** nada de login, banco, formulário próprio ou ferramenta de análise no código. As visitas são contadas pelo Web Analytics da Cloudflare, ligado na zona (não está no código). A única contagem no código é a de toques no botão da Play Store (`src/utils/storeTap.ts`): só o total por canal, sem cookie nem identificador.
 - O repositório é **público**: pesquisa de mercado e preços planejados nunca entram nele (`docs/*-pesquisa-de-mercado.md` está no `.gitignore`).
 - Converse com a Lina em **português do Brasil**, direto e sem jargão. Código e comentários em inglês; textos da interface em português, todos em `src/text/pt.ts`.
 
